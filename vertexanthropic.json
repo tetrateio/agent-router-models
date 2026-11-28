@@ -836,7 +836,11 @@
           "us-east5",
           "global"
         ],
-        "launch_stage": "Generally available"
+        "launch_stage": "Deprecated",
+        "deprecated": true,
+        "deprecated_date": "2026-11-23",
+        "retirement_date": "2027-01-22",
+        "deprecated_reason": "Deprecated on November 23, 2026. Google shuts it down on January 22, 2027. It is available to existing customers only. Google names no replacement."
       }
     },
     {
@@ -980,7 +984,8 @@
           "us-east5",
           "europe-west1"
         ],
-        "launch_stage": "Generally available"
+        "launch_stage": "Generally available",
+        "retirement_date": "2027-02-28"
       }
     }
   ]

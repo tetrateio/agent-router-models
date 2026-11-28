@@ -142,6 +142,77 @@
       }
     },
     {
+      "model": "gemini-4-neon",
+      "provider": "gemini",
+      "mode": "chat",
+      "isEnabled": true,
+      "inputTokensPricePerMillion": "3.0000000000",
+      "outputTokensPricePerMillion": "15.0000000000",
+      "cachedTokensPricePerMillion": "0.1500000000",
+      "cachingTokensPricePerMillion": "0.1500000000",
+      "additionalPricePerMillion": {
+        "grounding_google_search_per_thousand": 14,
+        "grounding_google_maps_per_thousand": 14,
+        "batch_input_tokens_price_per_million": 1.5,
+        "batch_output_tokens_price_per_million": 7.5,
+        "batch_cached_tokens_price_per_million": 0.075,
+        "flex_input_tokens_price_per_million": 1.5,
+        "flex_output_tokens_price_per_million": 7.5,
+        "flex_cached_tokens_price_per_million": 0.075,
+        "priority_input_tokens_price_per_million": 5.4,
+        "priority_output_tokens_price_per_million": 27,
+        "priority_cached_tokens_price_per_million": 0.27
+      },
+      "contextWindow": 1048576,
+      "capabilities": [
+        "code_execution",
+        "computer_use",
+        "file_upload",
+        "pdf_support",
+        "prompt_caching",
+        "reasoning",
+        "speech_recognition",
+        "structured_outputs",
+        "tool_choice",
+        "url_context",
+        "vision",
+        "web_search"
+      ],
+      "modalities": {
+        "input": [
+          "audio",
+          "document",
+          "image",
+          "text",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "backendUrls": [
+        "https://generativelanguage.googleapis.com/v1beta/openai/"
+      ],
+      "limits": {
+        "max_output_tokens": 65536
+      },
+      "metadata": {
+        "aliases": [
+          "gemini-4-neon"
+        ],
+        "source_url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-neon",
+        "description": "Brings frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows, featuring a unified 1M-token context window and long decode up to 1M tokens.",
+        "display_name": "Gemini 4 Neon",
+        "release_date": "2026-11-18",
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ]
+      }
+    },
+    {
       "model": "gemini-4-hydrogen",
       "provider": "gemini",
       "mode": "chat",

@@ -442,40 +442,6 @@
       }
     },
     {
-      "model": "deepinfra/ByteDance/Seed-1.8",
-      "provider": "deepinfra",
-      "mode": "chat",
-      "isEnabled": true,
-      "updatedAt": "2026-03-17T08:24:05.000Z",
-      "inputTokensPricePerMillion": "0.250",
-      "outputTokensPricePerMillion": "2.000",
-      "cachedTokensPricePerMillion": "0.050",
-      "cachingTokensPricePerMillion": null,
-      "contextWindow": 256000,
-      "capabilities": [
-        "prompt_caching",
-        "reasoning",
-        "structured_outputs",
-        "tool_choice",
-        "vision"
-      ],
-      "modalities": {
-        "input": ["image", "text"],
-        "output": ["text"]
-      },
-      "backendUrls": ["https://api.deepinfra.com/v1/openai/"],
-      "additionalPricePerMillion": {
-        "batch_input_tokens_price_per_million": 0.2,
-        "batch_output_tokens_price_per_million": 1.6
-      },
-      "limits": {},
-      "metadata": {
-        "source_url": "https://deepinfra.com/ByteDance/Seed-1.8",
-        "description": "Optimized specifically for multimodal agent scenarios. It features enhanced agent capabilities, upgraded multimodal comprehension, and more flexible context management.",
-        "display_name": "ByteDance/Seed-1.8"
-      }
-    },
-    {
       "model": "deepinfra/ByteDance/Seed-2.0-code",
       "provider": "deepinfra",
       "mode": "chat",
@@ -500,40 +466,6 @@
         "source_url": "https://deepinfra.com/ByteDance/Seed-2.0-code",
         "description": "A coding model optimized for real-world development environments, with reliable tool use in common IDEs such as Claude Code. It delivers strong front-end performance and supports Skills.",
         "display_name": "ByteDance/Seed-2.0-code"
-      }
-    },
-    {
-      "model": "deepinfra/ByteDance/Seed-2.0-mini",
-      "provider": "deepinfra",
-      "mode": "chat",
-      "isEnabled": true,
-      "updatedAt": "2026-03-17T08:24:05.000Z",
-      "inputTokensPricePerMillion": "0.100",
-      "outputTokensPricePerMillion": "0.400",
-      "cachedTokensPricePerMillion": "0.020",
-      "cachingTokensPricePerMillion": null,
-      "contextWindow": 256000,
-      "capabilities": [
-        "prompt_caching",
-        "reasoning",
-        "structured_outputs",
-        "tool_choice",
-        "vision"
-      ],
-      "modalities": {
-        "input": ["image", "text"],
-        "output": ["text"]
-      },
-      "backendUrls": ["https://api.deepinfra.com/v1/openai/"],
-      "additionalPricePerMillion": {
-        "batch_input_tokens_price_per_million": 0.08,
-        "batch_output_tokens_price_per_million": 0.32
-      },
-      "limits": {},
-      "metadata": {
-        "source_url": "https://deepinfra.com/ByteDance/Seed-2.0-mini",
-        "description": "Built for low-latency, high-concurrency, cost-sensitive use cases, with flexible deployment, four-tier thinking, and multimodal",
-        "display_name": "ByteDance/Seed-2.0-mini"
       }
     },
     {
@@ -1697,7 +1629,10 @@
       "metadata": {
         "source_url": "https://deepinfra.com/ibm-granite/granite-4.2-8b",
         "description": "Granite-4.2-8B is the mid-size reasoning model in the Granite 4.2 family. It delivers strong performance on reasoning-intensive tasks by leveraging built-in <think>...</think> chain-of-thought. It supports flexible thinking modes — full thinking (default), non-thinking, and low-effort — allowing users to balance depth vs. latency on a per-query basis.",
-        "display_name": "ibm-granite/granite-4.2-8b"
+        "display_name": "ibm-granite/granite-4.2-8b",
+        "deprecated": true,
+        "retirement_date": "2026-12-03",
+        "deprecated_reason": "Scheduled for retirement on DeepInfra on 2026-12-03. Replacement: Qwen/Qwen3.5-9B."
       }
     },
     {
@@ -1770,6 +1705,42 @@
         "retirement_date": "2026-11-11",
         "deprecated_reason": "Retired on DeepInfra on 2026-11-11. Replacement: deepseek-ai/DeepSeek-V4.1-Flash-1017.",
         "deprecated_date": "2026-11-11"
+      }
+    },
+    {
+      "model": "deepinfra/inclusionAI/LingSante-3.1-air-VL",
+      "provider": "deepinfra",
+      "mode": "chat",
+      "isEnabled": true,
+      "inputTokensPricePerMillion": "0.0600000000",
+      "outputTokensPricePerMillion": "0.1800000000",
+      "cachedTokensPricePerMillion": "0.0120000000",
+      "cachingTokensPricePerMillion": null,
+      "contextWindow": 131072,
+      "capabilities": [
+        "prompt_caching",
+        "reasoning",
+        "structured_outputs",
+        "tool_choice",
+        "vision"
+      ],
+      "modalities": {
+        "input": ["image", "text", "video"],
+        "output": ["text"]
+      },
+      "backendUrls": ["https://api.deepinfra.com/v1/openai/"],
+      "additionalPricePerMillion": {
+        "batch_input_tokens_price_per_million": 0.048,
+        "batch_output_tokens_price_per_million": 0.144
+      },
+      "limits": {
+        "max_output_tokens": 32768
+      },
+      "metadata": {
+        "source_url": "https://deepinfra.com/inclusionAI/LingSante-3.1-air-VL",
+        "display_name": "inclusionAI/LingSante-3.1-air-VL",
+        "description": "A medical vision-language model from Ant Group: send text and up to 16 images (scans, skin and meal photos, lab reports) and get careful, structured answers. Use it to draft imaging reports, assess health questions from photos, answer clinical questions and run medical agents with tool calling and JSON output. 124B MoE with 5.5B active parameters, 131K context, thinking on by default. A research model, not a medical device: have qualified professionals review its output.",
+        "quantization": "fp4"
       }
     },
     {
@@ -2145,7 +2116,8 @@
       "metadata": {
         "source_url": "https://deepinfra.com/meta-models/Muse-Glimmer-30B",
         "description": "Muse Glimmer is a 30B multimodal agentic model distilled from Muse Spark — reasoning, tool use, and failure recovery in a single model that runs locally on consumer hardware.",
-        "display_name": "meta-models/Muse-Glimmer-30B"
+        "display_name": "meta-models/Muse-Glimmer-30B",
+        "quantization": "bfloat16"
       }
     },
     {
@@ -3030,7 +3002,10 @@
         "source_url": "https://deepinfra.com/nvidia/Nemotron-Content-Safety-3.5",
         "description": "Nemotron Content Safety 3.5 is a multimodal safety classifier developed by NVIDIA. A  compact safety model that handles text, images, and custom policies. It outputs a safe/unsafe classification plus a reasoning trace, and can be used as an inference-time guardrail, as a judge for LLM safety testing and evaluation, or with the accompanying training dataset to post-train models for safer behavior.",
         "display_name": "nvidia/Nemotron-Content-Safety-3.5",
-        "quantization": "bfloat16"
+        "quantization": "bfloat16",
+        "deprecated": true,
+        "retirement_date": "2026-11-30",
+        "deprecated_reason": "Scheduled for retirement on DeepInfra on 2026-11-30."
       }
     },
     {
@@ -3256,10 +3231,15 @@
       "updatedAt": "2026-03-17T08:24:05.000Z",
       "inputTokensPricePerMillion": "0.037",
       "outputTokensPricePerMillion": "0.170",
-      "cachedTokensPricePerMillion": null,
+      "cachedTokensPricePerMillion": "0.0185000000",
       "cachingTokensPricePerMillion": null,
       "contextWindow": 131072,
-      "capabilities": ["reasoning", "structured_outputs", "tool_choice"],
+      "capabilities": [
+        "prompt_caching",
+        "reasoning",
+        "structured_outputs",
+        "tool_choice"
+      ],
       "modalities": {
         "input": ["text"],
         "output": ["text"]
@@ -3353,10 +3333,15 @@
       "updatedAt": "2026-03-17T08:24:05.000Z",
       "inputTokensPricePerMillion": "0.030",
       "outputTokensPricePerMillion": "0.140",
-      "cachedTokensPricePerMillion": null,
+      "cachedTokensPricePerMillion": "0.0150000000",
       "cachingTokensPricePerMillion": null,
       "contextWindow": 131072,
-      "capabilities": ["reasoning", "structured_outputs", "tool_choice"],
+      "capabilities": [
+        "prompt_caching",
+        "reasoning",
+        "structured_outputs",
+        "tool_choice"
+      ],
       "modalities": {
         "input": ["text"],
         "output": ["text"]
@@ -3365,11 +3350,11 @@
       "additionalPricePerMillion": {
         "priority_input_tokens_price_per_million": 0.045,
         "priority_output_tokens_price_per_million": 0.21,
-        "priority_cached_tokens_price_per_million": null,
+        "priority_cached_tokens_price_per_million": 0.0225,
         "priority_caching_tokens_price_per_million": null,
         "flex_input_tokens_price_per_million": 0.024,
         "flex_output_tokens_price_per_million": 0.112,
-        "flex_cached_tokens_price_per_million": null,
+        "flex_cached_tokens_price_per_million": 0.012,
         "flex_caching_tokens_price_per_million": null,
         "batch_input_tokens_price_per_million": 0.024,
         "batch_output_tokens_price_per_million": 0.112
@@ -3665,7 +3650,9 @@
         "batch_input_tokens_price_per_million": 0.064,
         "batch_output_tokens_price_per_million": 0.224
       },
-      "limits": {},
+      "limits": {
+        "max_output_tokens": 16384
+      },
       "metadata": {
         "source_url": "https://deepinfra.com/Qwen/Qwen3-32B",
         "description": "Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models. Built upon extensive training, Qwen3 delivers groundbreaking advancements in reasoning, instruction-following, agent capabilities, and multilingual support",
@@ -4328,7 +4315,8 @@
       "metadata": {
         "source_url": "https://deepinfra.com/Qwen/Qwen3.8-27B",
         "description": "Qwen3.8 27B is an open-weight dense vision-language model from Qwen. It is suited for coding, professional workflows, research, multimodal interaction, and long-running agent tasks, with flexible thinking that can be enabled or disabled.",
-        "display_name": "Qwen/Qwen3.8-27B"
+        "display_name": "Qwen/Qwen3.8-27B",
+        "quantization": "fp8"
       }
     },
     {
@@ -4385,6 +4373,73 @@
         "source_url": "https://deepinfra.com/Qwen/Qwen3.8-Max",
         "description": "Qwen's latest 2.4-trillion-parameter MoE flagship model delivering a comprehensive leap in coding and professional work.",
         "display_name": "Qwen/Qwen3.8-Max"
+      }
+    },
+    {
+      "model": "deepinfra/Qwen/Qwen4-Max",
+      "provider": "deepinfra",
+      "mode": "chat",
+      "isEnabled": true,
+      "inputTokensPricePerMillion": "1.4130000000",
+      "outputTokensPricePerMillion": "4.2400000000",
+      "cachedTokensPricePerMillion": "0.0710000000",
+      "cachingTokensPricePerMillion": null,
+      "contextWindow": 1000000,
+      "capabilities": [
+        "prompt_caching",
+        "reasoning",
+        "structured_outputs",
+        "tool_choice",
+        "vision"
+      ],
+      "modalities": {
+        "input": ["image", "text", "video"],
+        "output": ["text"]
+      },
+      "backendUrls": ["https://api.deepinfra.com/v1/openai/"],
+      "additionalPricePerMillion": {
+        "batch_input_tokens_price_per_million": 1.1304,
+        "batch_output_tokens_price_per_million": 3.392
+      },
+      "limits": {},
+      "metadata": {
+        "source_url": "https://deepinfra.com/Qwen/Qwen4-Max",
+        "display_name": "Qwen/Qwen4-Max",
+        "description": "Qwen's next-generation flagship multimodal model, combining text, image and video understanding with deep reasoning for coding, office work and complex agentic tasks."
+      }
+    },
+    {
+      "model": "deepinfra/RadixArk/DaisyRose-27B",
+      "provider": "deepinfra",
+      "mode": "chat",
+      "isEnabled": true,
+      "inputTokensPricePerMillion": "0.1500000000",
+      "outputTokensPricePerMillion": "1.8750000000",
+      "cachedTokensPricePerMillion": "0.0375000000",
+      "cachingTokensPricePerMillion": null,
+      "contextWindow": 262144,
+      "capabilities": [
+        "prompt_caching",
+        "reasoning",
+        "structured_outputs",
+        "tool_choice",
+        "vision"
+      ],
+      "modalities": {
+        "input": ["image", "text"],
+        "output": ["text"]
+      },
+      "backendUrls": ["https://api.deepinfra.com/v1/openai/"],
+      "additionalPricePerMillion": {
+        "batch_input_tokens_price_per_million": 0.12,
+        "batch_output_tokens_price_per_million": 1.5
+      },
+      "limits": {},
+      "metadata": {
+        "source_url": "https://deepinfra.com/RadixArk/DaisyRose-27B",
+        "display_name": "RadixArk/DaisyRose-27B",
+        "description": "DaisyRose-27B is RadixArk's multimodal reasoning model, trained from Qwen3.8-27B with reinforcement learning only on long-horizon agent tasks. It improves on the base model in agentic coding, reasoning and instruction following, with thinking that can be enabled or disabled, image understanding and a 256K-token context.",
+        "quantization": "fp8"
       }
     },
     {
@@ -4566,7 +4621,7 @@
       "model": "deepinfra/tencent/Hy4-preview",
       "provider": "deepinfra",
       "mode": "chat",
-      "isEnabled": true,
+      "isEnabled": false,
       "inputTokensPricePerMillion": "0.8340000000",
       "outputTokensPricePerMillion": "2.5010000000",
       "cachedTokensPricePerMillion": "0.0420000000",
@@ -4594,6 +4649,82 @@
         "source_url": "https://deepinfra.com/tencent/Hy4-preview",
         "description": "Hy4 preview is a 770B-parameter Mixture-of-Experts flagship model from the Tencent Hy Team, with 49B parameters activated per token and a 1M-token context window. It uses Gated DeepSeek Sparse Attention with IndexCache, and is post-trained for software engineering, office and data analysis, game development, and scientific research.",
         "display_name": "tencent/Hy4-preview",
+        "quantization": "fp4",
+        "deprecated": true,
+        "deprecated_date": "2026-11-27",
+        "retirement_date": "2026-11-27",
+        "deprecated_reason": "Retired on DeepInfra on 2026-11-27. Replacement: tencent/Hy4."
+      }
+    },
+    {
+      "model": "deepinfra/tencent/Hy4",
+      "provider": "deepinfra",
+      "mode": "chat",
+      "isEnabled": true,
+      "inputTokensPricePerMillion": "0.7089000000",
+      "outputTokensPricePerMillion": "2.1258500000",
+      "cachedTokensPricePerMillion": "0.0357000000",
+      "cachingTokensPricePerMillion": null,
+      "contextWindow": 1048576,
+      "capabilities": [
+        "prompt_caching",
+        "reasoning",
+        "structured_outputs",
+        "tool_choice",
+        "vision"
+      ],
+      "modalities": {
+        "input": ["image", "text"],
+        "output": ["text"]
+      },
+      "backendUrls": ["https://api.deepinfra.com/v1/openai/"],
+      "additionalPricePerMillion": {
+        "batch_input_tokens_price_per_million": 0.56712,
+        "batch_output_tokens_price_per_million": 1.70068
+      },
+      "limits": {
+        "max_output_tokens": 131072
+      },
+      "metadata": {
+        "source_url": "https://deepinfra.com/tencent/Hy4",
+        "display_name": "tencent/Hy4",
+        "description": "Hy4 is a 770B-parameter Mixture-of-Experts flagship model from the Tencent Hy Team, with 49B parameters activated per token, a 1M-token context window and image understanding. It uses Gated DeepSeek Sparse Attention with IndexCache, and improves on Hy4 preview in instruction following, long-context reasoning, long-horizon agentic tasks, computer use, coding and deep research.",
+        "quantization": "fp4"
+      }
+    },
+    {
+      "model": "deepinfra/tencent/Hy4-flash",
+      "provider": "deepinfra",
+      "mode": "chat",
+      "isEnabled": true,
+      "inputTokensPricePerMillion": "0.0700000000",
+      "outputTokensPricePerMillion": "0.2810000000",
+      "cachedTokensPricePerMillion": "0.0030000000",
+      "cachingTokensPricePerMillion": null,
+      "contextWindow": 1048576,
+      "capabilities": [
+        "prompt_caching",
+        "reasoning",
+        "structured_outputs",
+        "tool_choice",
+        "vision"
+      ],
+      "modalities": {
+        "input": ["image", "text"],
+        "output": ["text"]
+      },
+      "backendUrls": ["https://api.deepinfra.com/v1/openai/"],
+      "additionalPricePerMillion": {
+        "batch_input_tokens_price_per_million": 0.056,
+        "batch_output_tokens_price_per_million": 0.2248
+      },
+      "limits": {
+        "max_output_tokens": 131072
+      },
+      "metadata": {
+        "source_url": "https://deepinfra.com/tencent/Hy4-flash",
+        "display_name": "tencent/Hy4-flash",
+        "description": "Hy4 flash is the most cost-effective model from the Tencent Hy Team, with 220B total parameters (including 64B Engram n-gram embedding parameters), 12B activated per token, text and image input, and a 1M-token context window. It combines hybrid sparse and sliding-window attention, LatentMoE and Engram, and scores slightly above Hy4 preview on everyday productivity tasks at a fraction of the cost.",
         "quantization": "fp4"
       }
     },
@@ -4705,6 +4836,40 @@
         "source_url": "https://deepinfra.com/thinkingmachines/Inkling-2-Small",
         "display_name": "thinkingmachines/Inkling-2-Small",
         "description": "Inkling 2 Small is a general-purpose multimodal model that accepts text and image inputs and generates text outputs. It is intended for use in English and other languages, and across multiple coding languages.",
+        "quantization": "fp4"
+      }
+    },
+    {
+      "model": "deepinfra/thinkingmachines/Inkling-2-Mini",
+      "provider": "deepinfra",
+      "mode": "chat",
+      "isEnabled": true,
+      "inputTokensPricePerMillion": "0.0750000000",
+      "outputTokensPricePerMillion": "0.3000000000",
+      "cachedTokensPricePerMillion": "0.0150000000",
+      "cachingTokensPricePerMillion": null,
+      "contextWindow": 1048576,
+      "capabilities": [
+        "prompt_caching",
+        "reasoning",
+        "structured_outputs",
+        "tool_choice",
+        "vision"
+      ],
+      "modalities": {
+        "input": ["image", "text"],
+        "output": ["text"]
+      },
+      "backendUrls": ["https://api.deepinfra.com/v1/openai/"],
+      "additionalPricePerMillion": {
+        "batch_input_tokens_price_per_million": 0.06,
+        "batch_output_tokens_price_per_million": 0.24
+      },
+      "limits": {},
+      "metadata": {
+        "source_url": "https://deepinfra.com/thinkingmachines/Inkling-2-Mini",
+        "display_name": "thinkingmachines/Inkling-2-Mini",
+        "description": "Inkling 2 Mini is a general-purpose multimodal model that accepts text and image inputs and generates text outputs. It is intended for use in English and other languages, and across multiple coding languages. ",
         "quantization": "fp4"
       }
     },
@@ -5165,9 +5330,9 @@
       "provider": "deepinfra",
       "mode": "chat",
       "isEnabled": true,
-      "inputTokensPricePerMillion": "0.1500000000",
-      "outputTokensPricePerMillion": "0.5000000000",
-      "cachedTokensPricePerMillion": "0.0300000000",
+      "inputTokensPricePerMillion": "0.0900000000",
+      "outputTokensPricePerMillion": "0.3000000000",
+      "cachedTokensPricePerMillion": "0.0180000000",
       "cachingTokensPricePerMillion": null,
       "contextWindow": 1048576,
       "capabilities": [
@@ -5183,8 +5348,8 @@
       },
       "backendUrls": ["https://api.deepinfra.com/v1/openai/"],
       "additionalPricePerMillion": {
-        "batch_input_tokens_price_per_million": 0.12,
-        "batch_output_tokens_price_per_million": 0.4
+        "batch_input_tokens_price_per_million": 0.072,
+        "batch_output_tokens_price_per_million": 0.24
       },
       "limits": {
         "max_output_tokens": 1048576
@@ -5351,7 +5516,7 @@
       "model": "deepinfra/google/embeddinggemma-300m",
       "provider": "deepinfra",
       "mode": "embedding",
-      "isEnabled": true,
+      "isEnabled": false,
       "updatedAt": "2026-03-17T08:24:05.000Z",
       "inputTokensPricePerMillion": "0.002",
       "outputTokensPricePerMillion": null,
@@ -5374,7 +5539,11 @@
       "metadata": {
         "source_url": "https://deepinfra.com/google/embeddinggemma-300m",
         "description": "EmbeddingGemma is a 300M parameter multilingual open embedding model from Google DeepMind, designed for efficient deployment even on low-resource devices, producing high-quality text vector representations for tasks such as search, classification, clustering, and semantic similarity.",
-        "display_name": "google/embeddinggemma-300m"
+        "display_name": "google/embeddinggemma-300m",
+        "deprecated": true,
+        "deprecated_date": "2026-11-23",
+        "retirement_date": "2026-11-23",
+        "deprecated_reason": "Retired on DeepInfra on 2026-11-23. Replacement: google/embeddinggemma-2."
       }
     },
     {
@@ -7974,33 +8143,6 @@
       }
     },
     {
-      "model": "deepinfra/Qwen/Qwen-Image-Max",
-      "provider": "deepinfra",
-      "mode": "image_generation",
-      "isEnabled": false,
-      "inputTokensPricePerMillion": null,
-      "outputTokensPricePerMillion": null,
-      "cachedTokensPricePerMillion": null,
-      "cachingTokensPricePerMillion": null,
-      "contextWindow": null,
-      "capabilities": ["image_generation"],
-      "modalities": {
-        "input": ["text"],
-        "output": ["image"]
-      },
-      "backendUrls": ["https://api.deepinfra.com/v1/openai/"],
-      "additionalPricePerMillion": {},
-      "limits": {
-        "num_images_minimum": 1,
-        "num_images_maximum": 4
-      },
-      "metadata": {
-        "source_url": "https://deepinfra.com/Qwen/Qwen-Image-Max",
-        "display_name": "Qwen/Qwen-Image-Max",
-        "description": "Compared with the Plus series, it significantly reduces the “AI-like” feel in generated images, enhancing their realism. It delivers more lifelike material textures for human subjects, finer and more detailed natural textures, and more visually appealing text rendering."
-      }
-    },
-    {
       "model": "deepinfra/Wan-AI/Wan2.6-Image-Edit",
       "provider": "deepinfra",
       "mode": "image_generation",
@@ -8177,40 +8319,6 @@
           "mask_type": ["manual", "automatic"]
         },
         "catalog_note": "The provider lists a native inference endpoint but does not mark this model as OpenAI-compatible."
-      }
-    },
-    {
-      "model": "deepinfra/Qwen/Qwen-Image-Edit",
-      "provider": "deepinfra",
-      "mode": "image_generation",
-      "isEnabled": false,
-      "inputTokensPricePerMillion": null,
-      "outputTokensPricePerMillion": null,
-      "cachedTokensPricePerMillion": null,
-      "cachingTokensPricePerMillion": null,
-      "contextWindow": null,
-      "capabilities": ["image_generation", "vision"],
-      "modalities": {
-        "input": ["text", "image"],
-        "output": ["image"]
-      },
-      "backendUrls": ["https://api.deepinfra.com/v1/openai/"],
-      "additionalPricePerMillion": {},
-      "limits": {
-        "num_images_minimum": 1,
-        "num_images_maximum": 4,
-        "num_images_default": 1,
-        "num_inference_steps_minimum": 1,
-        "num_inference_steps_maximum": 50,
-        "num_inference_steps_default": 28
-      },
-      "metadata": {
-        "source_url": "https://deepinfra.com/Qwen/Qwen-Image-Edit",
-        "display_name": "Qwen/Qwen-Image-Edit",
-        "description": "Qwen-Image-Edit is a next-generation image editing model built on top of Qwen-Image, designed for both semantic and appearance-level edits. It excels at tasks like precise text modifications, style transfers, viewpoint transformations, and element adjustments while preserving overall visual consistency.",
-        "deprecated": true,
-        "deprecated_reason": "Retired on DeepInfra on 2026-10-08. Replacement: Qwen/Qwen-Image-Edit-Max.",
-        "retirement_date": "2026-10-08"
       }
     },
     {
@@ -9325,34 +9433,6 @@
         "deprecated": true,
         "retirement_date": "2025-11-06",
         "deprecated_reason": "Retired on DeepInfra on 2025-11-06. Replacement: meta-llama/Llama-3.3-70B-Instruct-Turbo."
-      }
-    },
-    {
-      "model": "deepinfra/Qwen/Qwen-Image-Edit-Max",
-      "provider": "deepinfra",
-      "mode": "image_generation",
-      "isEnabled": false,
-      "inputTokensPricePerMillion": null,
-      "outputTokensPricePerMillion": null,
-      "cachedTokensPricePerMillion": null,
-      "cachingTokensPricePerMillion": null,
-      "contextWindow": null,
-      "capabilities": ["image_generation", "vision"],
-      "modalities": {
-        "input": ["text", "image"],
-        "output": ["image"]
-      },
-      "backendUrls": [],
-      "additionalPricePerMillion": {},
-      "limits": {
-        "num_images_minimum": 1,
-        "num_images_maximum": 4
-      },
-      "metadata": {
-        "source_url": "https://deepinfra.com/Qwen/Qwen-Image-Edit-Max",
-        "display_name": "Qwen/Qwen-Image-Edit-Max",
-        "description": "Enhanced industrial design and geometric reasoning, improved character consistency, reduced offset issues, and integrated LoRA capabilities",
-        "catalog_note": "The provider lists a native inference endpoint but does not mark this model as OpenAI-compatible."
       }
     },
     {

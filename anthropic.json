@@ -1388,7 +1388,11 @@
         "fallback_policies": [
           "vertexanthropic/claude-opus-4-5"
         ],
-        "provider_override": "autofallback"
+        "provider_override": "autofallback",
+        "deprecated": true,
+        "deprecated_date": "2026-11-23",
+        "retirement_date": "2027-01-22",
+        "deprecated_reason": "replaced by claude-opus-5-5"
       }
     },
     {
@@ -1464,7 +1468,11 @@
         "fallback_policies": [
           "vertexanthropic/claude-opus-4-5"
         ],
-        "provider_override": "autofallback"
+        "provider_override": "autofallback",
+        "deprecated": true,
+        "deprecated_date": "2026-11-23",
+        "retirement_date": "2027-01-22",
+        "deprecated_reason": "replaced by claude-opus-5-5"
       }
     },
     {

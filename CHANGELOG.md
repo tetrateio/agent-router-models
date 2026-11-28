@@ -1,3 +1,210 @@
+# 2026-11-28 TARS MODEL UPDATE
+
+This update covers all eight catalogs. The catalogs now contain 546 records. The run read the provider change feeds from November 16 to November 28, 2026.
+
+## New Models:
+
+- [OpenAI] GPT-6.2 Astra (`gpt-6.2-astra`) is the most capable OpenAI model, for demanding reasoning and coding work. OpenAI released it on November 17, 2026. The context window holds 1,050,000 tokens. A request holds up to 922,000 input tokens, and one response holds up to 128,000 output tokens. The model accepts text and images, and it returns text. The knowledge cutoff is May 18, 2026. It works on the Responses API and Chat Completions, but tool calls need the Responses API. It does not take the `none` reasoning effort, and it does not support Flex. Web search costs $10 per 1,000 calls. Regional data residency costs 1.1 times the price. Prices are USD per million tokens. The long-context rows apply to prompts of more than 272,000 tokens.
+
+| `gpt-6.2-astra` service | Input | Cached input | Cache write (30 minutes) | Output |
+| --- | --- | --- | --- | --- |
+| Standard | $8 | $0.40 | $10 | $40 |
+| Standard, long context | $16 | $0.80 | $20 | $60 |
+| Batch | $4 | $0.20 | $5 | $20 |
+| Batch, long context | $8 | $0.40 | $10 | $30 |
+| Fast | $16 | $0.80 | $20 | $80 |
+| Fast, long context | $32 | $1.60 | $40 | $120 |
+
+- [OpenAI] GPT-6.2 Sol (`gpt-6.2-sol`) is for everyday coding and agent work. OpenAI released it on November 17, 2026. It has the same limits, input types, and rules as GPT-6.2 Astra. The knowledge cutoff is June 1, 2026. Prices are USD per million tokens.
+
+| `gpt-6.2-sol` service | Input | Cached input | Cache write (30 minutes) | Output |
+| --- | --- | --- | --- | --- |
+| Standard | $2 | $0.10 | $2.50 | $10 |
+| Standard, long context | $4 | $0.20 | $5 | $15 |
+| Batch | $1 | $0.05 | $1.25 | $5 |
+| Batch, long context | $2 | $0.10 | $2.50 | $7.50 |
+| Fast | $4 | $0.20 | $5 | $20 |
+| Fast, long context | $8 | $0.40 | $10 | $30 |
+
+- [Gemini] Gemini 4 Neon (`gemini-4-neon`) is a frontier model for fast work on complex software engineering, knowledge work, and science tasks. Google released it on November 18, 2026. The context window holds 1,048,576 tokens, and one response holds up to 65,536 output tokens. It supports the low, medium, high, and xhigh thinking levels. The default level is high. It is on the paid tier only. Grounding with Google Search and Google Maps costs $14 per 1,000 queries. Prices are USD per million tokens.
+
+| `gemini-4-neon` service | Input | Cached input | Output |
+| --- | --- | --- | --- |
+| Standard | $3 | $0.15 | $15 |
+| Batch and Flex | $1.50 | $0.075 | $7.50 |
+| Priority | $5.40 | $0.27 | $27 |
+
+- [Vertex] DeepSeek-V4.1-Flash-1017 on Google Cloud (`vertex/deepseek-ai/deepseek-v4.1-flash-1017-maas`) is in Public Preview from November 16, 2026. It is an update to DeepSeek-V4.1-Flash with better reasoning, coding, agent, and visual results. It accepts text and images, and it returns text. The context window holds 1,048,576 tokens. It runs on the global endpoint only, and it has no Batch price. It costs $0.30 for input, $0.006 for cached input, and $1.20 for output per million tokens.
+- [DeepInfra] Qwen4 Max (`Qwen/Qwen4-Max`) is the next flagship Qwen model, for coding, office work, and complex agent tasks. It accepts text, images, and video, and it returns text. The context window holds 1,000,000 tokens. It supports reasoning, tool calls, structured outputs, and prompt caching.
+- [DeepInfra] DaisyRose 27B (`RadixArk/DaisyRose-27B`) is a reasoning model from RadixArk, trained from Qwen3.8-27B for long agent tasks. It accepts text and images, and it returns text. The context window holds 262,144 tokens. You can turn reasoning off. It supports tool calls, structured outputs, and prompt caching. A 25 percent promotion with no published end date applies, so the record uses the promotional price. The list price is $0.20 for input, $0.05 for cached input, and $2.50 for output.
+- [DeepInfra] LingSante 3.1 Air VL (`inclusionAI/LingSante-3.1-air-VL`) is a medical vision-language model from Ant Group. It accepts text, up to 16 images, and video, and it returns text. The context window holds 131,072 tokens, and one response holds up to 32,768 output tokens. It supports reasoning, tool calls, structured outputs, and prompt caching.
+- [DeepInfra] Hy4 (`tencent/Hy4`) is the 770-billion-parameter flagship model from Tencent. It replaces Hy4 preview. It accepts text and images, and it returns text. The context window holds 1,048,576 tokens, and one response holds up to 131,072 output tokens. It supports reasoning, tool calls, structured outputs, and prompt caching. A 15 percent promotion with no published end date applies, so the record uses the promotional price. The list price is $0.834 for input, $0.042 for cached input, and $2.501 for output.
+- [DeepInfra] Hy4 Flash (`tencent/Hy4-flash`) is the lowest-cost Tencent Hy model. It has the same limits, input types, and abilities as Hy4.
+- [DeepInfra] Inkling 2 Mini (`thinkingmachines/Inkling-2-Mini`) is a small multimodal model from Thinking Machines Lab. It accepts text and images, and it returns text. The context window holds 1,048,576 tokens. It supports reasoning, tool calls, structured outputs, and prompt caching.
+
+Prices of the new DeepInfra models are USD per million tokens. Batch has no cached input price.
+
+| DeepInfra model | Input | Cached input | Output | Batch input | Batch output |
+| --- | --- | --- | --- | --- | --- |
+| `Qwen/Qwen4-Max` | $1.413 | $0.071 | $4.24 | $1.1304 | $3.392 |
+| `RadixArk/DaisyRose-27B` | $0.15 | $0.0375 | $1.875 | $0.12 | $1.50 |
+| `inclusionAI/LingSante-3.1-air-VL` | $0.06 | $0.012 | $0.18 | $0.048 | $0.144 |
+| `tencent/Hy4` | $0.7089 | $0.0357 | $2.12585 | $0.56712 | $1.70068 |
+| `tencent/Hy4-flash` | $0.07 | $0.003 | $0.281 | $0.056 | $0.2248 |
+| `thinkingmachines/Inkling-2-Mini` | $0.075 | $0.015 | $0.30 | $0.06 | $0.24 |
+
+## Price Changes:
+
+- [DeepInfra] GLM-5.3-Flash (`zai-org/GLM-5.3-Flash`) has a new 40 percent promotion with no published end date. Input goes from $0.15 to $0.09, cached input from $0.03 to $0.018, and output from $0.50 to $0.30 per million tokens. Batch input goes from $0.12 to $0.072, and Batch output from $0.40 to $0.24.
+- [DeepInfra] gpt-oss-120b and gpt-oss-20b now support prompt caching. Cached input costs half the input price: $0.0185 for gpt-oss-120b and $0.015 for gpt-oss-20b per million tokens. For gpt-oss-20b, cached input costs $0.0225 on Priority and $0.012 on Flex.
+
+## Deprecated Models:
+
+- [Anthropic] Anthropic deprecated Claude Opus 4.5 (`claude-opus-4-5` and `claude-opus-4-5-20251101`) on November 23, 2026. It retires on January 22, 2027. The replacement is `claude-opus-5-5`. The records stay enabled until then.
+- [VertexAnthropic] Google deprecated Claude Opus 4.5 on Google Cloud on November 23, 2026. It shuts down on January 22, 2027. Only existing customers can use it. Google names no replacement. The record stays enabled until then.
+- [Vertex] Gemini 3.6 Flash on Google Cloud now shuts down on January 28, 2027. From November 19, 2026, new and inactive projects cannot use it, but active projects keep access until the shutdown. The replacement is now `gemini-4-hydrogen`. The record stays enabled.
+- [DeepInfra] Granite 4.2 8B (`ibm-granite/granite-4.2-8b`) retires on December 3, 2026. The replacement is `Qwen/Qwen3.5-9B`. The record stays enabled until then.
+- [DeepInfra] Nemotron Content Safety 3.5 (`nvidia/Nemotron-Content-Safety-3.5`) retires on November 30, 2026. DeepInfra names no replacement. The record stays enabled until then.
+
+## Retired Models:
+
+- [xAI] Grok Build 0.1 (`grok-build-0.1`) reached end of life on November 19, 2026, and xAI no longer serves it. The models index and the pricing page no longer list it, and its model page returns 404. The record is removed.
+- [DeepInfra] Hy4 preview (`tencent/Hy4-preview`) retired on November 27, 2026. The replacement is `tencent/Hy4`. The index still lists it, so the record is disabled.
+- [DeepInfra] EmbeddingGemma 300M (`google/embeddinggemma-300m`) retired on November 23, 2026. The replacement is `google/embeddinggemma-2`. The index still lists it, so the record is disabled.
+- [DeepInfra] Seed 1.8 and Seed 2.0 Mini (`ByteDance/Seed-1.8` and `ByteDance/Seed-2.0-mini`) retired on November 26, 2026. DeepInfra removed them from its index, so the records are removed.
+- [DeepInfra] DeepInfra removed Qwen Image Max, Qwen Image Edit Max, and Qwen Image Edit from its index. The first two retired on November 26, 2026, and Qwen Image Edit on October 8, 2026. The three records were already disabled, and they are now removed.
+
+## Other Updates:
+
+- [OpenAI] OpenAI changed the description of GPT-6 Astra (`gpt-6-astra`). It is now a reasoning model for complex coding and professional work.
+- [OpenAI] Flex processing is ending. GPT-6.2 and later models do not support Flex. Flex stays on the models that support it now, and OpenAI gives no end date.
+- [OpenAI] From January 11, 2027, GPT-5.2, GPT-5.4, and GPT-5.4 mini do not support fast mode with EU data residency.
+- [VertexAnthropic] Claude Haiku 4.5 on Google Cloud now has a firm shutdown date of February 28, 2027. Before, Google said "not sooner than December 7, 2026".
+- [VertexAnthropic] From December 2, 2026, Google Cloud turns off web search by default for Claude Opus 4.5, Claude Sonnet 4.5, and Claude Haiku 4.5 in projects that belong to an organization. An administrator must allow it in the organization policy. If not, web search requests fail with HTTP 400 `FAILED_PRECONDITION`.
+- [Vertex] Gemini 3.7 Flash on Google Cloud now names `gemini-4-hydrogen` as its replacement.
+- [Vertex] Gemini Robotics-ER 2 on Google Cloud no longer supports computer use. Its page lists computer use as not supported, and the record removes it. The Gemini API record keeps it.
+- [xAI] Grok 4.7 and Grok 4.6 now have the aliases `grok-4.7-latest` and `grok-4.6-latest`.
+- [xAI] For image understanding, each image can now be up to 25 MiB, up from 20 MiB. WebP and ICO files are now accepted, and images must be at least 8 pixels on each side.
+- [xAI] Grok Imagine Image and Grok Imagine Image 2.0 no longer list the `us-saltlake-2` region. They run in `us-east-1` and `us-west-2`.
+- [DeepInfra] Qwen3 32B now gives a maximum output of 16,384 tokens.
+- [DeepInfra] Muse Glimmer 30B now runs in BF16 precision, and Qwen3.8-27B runs in FP8.
+
+## Notes:
+
+### Models that are added but not enabled
+
+- [Vertex] Gemini 4 Neon on Google Cloud (`vertex/gemini-4-neon`) is generally available from November 18, 2026. Only verified enterprise customers in some regions can use it, so the record stays off, as for Gemini 4 Carbon. It has the same token prices as on the Gemini API, with no Flex price. It runs on the global, `us`, and `eu` endpoints. Grounding with Google Search and Google Maps costs $14 per 1,000 queries, and grounding with your data costs $2.50 per 1,000 prompts. Regional endpoints cost 1.1 times the global price. The knowledge cutoff is March 2026.
+- [Vertex] Gemini 4 Neon for cyber (`vertex/gemini-4-neon-cyber-permissive`) is a version of Gemini 4 Neon for defensive security work. It is generally available from November 23, 2026. Access needs an allowlist through the Fairwind Program, so the record stays off. Unlike Gemini 4 Carbon for cyber, it supports computer use. It runs on the global, `us`, and `eu` endpoints, and it has the same prices as Gemini 4 Neon.
+
+### Corrections to earlier updates
+
+- [Vertex] The 2026-11-16 update said that Gemini 3.6 Flash on Google Cloud retires on November 19, 2026, and that this update disables the record. On that date, Google blocked only new and inactive projects. The shutdown is now January 28, 2027, so the record stays enabled.
+
+### Follow-up work
+
+- [Anthropic/VertexAnthropic] Claude Sonnet 4.5 retires on both platforms on November 30, 2026. Fast mode for Claude Opus 4.8 ends on the same date. The next update disables the Sonnet 4.5 records and removes the Opus 4.8 fast mode prices.
+- [Anthropic] Claude Haiku 4.5 on the Claude API still says "not sooner than October 15, 2026". That date has passed, and the deprecations page still lists the model as active. The record holds no date.
+- [VertexAnthropic] The global Google Cloud table still has no one-hour cache write price for Claude Opus 4.5. The record keeps $10, the regional $11 divided by 1.1, as in earlier updates.
+- [VertexAnthropic] The new Enterprise Frontier Safeguards page on Google Cloud, a data retention program in Preview, names Claude Mythos as supported. Google Cloud has no Mythos model page or price, so no record is added.
+- [OpenAI] OpenAI does not publish the reasoning effort levels of GPT-6.2 Astra and GPT-6.2 Sol, so the records list none.
+- [OpenAI] Background completion windows are in beta in the Responses API for GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, and GPT-6 Luna. Token prices are 30 percent below Standard for the two-hour window and 40 percent below for the eight-hour window. The catalog has no field for these windows.
+- [OpenAI] GPT-6.2 Ultrafast costs 3 times the Standard price through February 28, 2027, and 6 times after that ($24 and $120 for Astra, $6 and $30 for Sol). It needs US data residency. The catalog has no field for it.
+- [OpenAI] GPT-6.2 has a 12-hour cache write price: $20 for Astra and $5 for Sol per million tokens. The catalog has no field for it.
+- [OpenAI] The open OpenAI items of earlier updates stay open: the Batch conflict of GPT Image 2.6, the GPT-5.6 Sol promotion that ends on November 30, the GPT-4o snapshots, the alias names of the deprecated GPT-4o and GPT-4.1 models, `gpt-daybreak-blue-latest`, and the search preview and audio preview records.
+- [Gemini/Vertex] From December 1, 2026, Gemini 4 Carbon and Gemini 4 Argon cost $4 for input, $0.20 for cached input, and $20 for output per million tokens. The Google Cloud 50 percent credit ends on the same date. It does not apply to the three cyber models.
+- [Vertex] From January 12, 2027, a cache write on Gemini 4 Hydrogen and later models costs 1.25 times the standard input price. For Gemini 4 Neon, this is $3.75 per million tokens. Until then, the records hold the standard input price.
+- [Gemini/Vertex] Gemini 4 Neon supports long decodes of up to 1,048,576 output tokens, as Gemini 4 Carbon and Gemini 4 Hydrogen do. The records keep 65,536 output tokens for the standard endpoints.
+- [Gemini/Vertex] New prices for Gemini 3.8 Flash, Gemini 3.6 Flash, and Gemini Robotics-ER 2 apply from January 1, 2027. The pricing pages already showed them on November 16.
+- [Vertex] Google Cloud added a Deferred tier for the Interactions API. It costs 50 percent less than Standard. The catalog has no field for it, and the records do not use the Interactions API.
+- [Vertex] The regional output cell of Gemini 4 Argon for cyber now reads "Global $20.00". It read "Non-global $22.00" before. The record keeps the 1.1 regional multiplier.
+- [Gemini] The invite-only Contributor tier now covers Gemini 4 Hydrogen and Gemini 4 Argon. The catalog has no field for this tier.
+- [Gemini] The Flex and Priority conflict of Gemini 2.5 Flash Image stays open.
+- [Vertex] `glm-5.2-maas` is still "available until at least November 30, 2026", so the record holds no retirement date. `deepseek-v4.1-flash-1017-maas` is "available until at least December 31, 2026".
+- [xAI] The two Grok Imagine records keep `max_image_size_mb: 20`. The image generation page gives no input image size, and the 25 MiB limit covers only image understanding.
+- [Groq] `groq.com/pricing` still returns a page with no price table. Prices come from the console model index.
+- [DeepInfra] The Inkling 2 Small context window conflict stays open. The index and detail endpoint give 1,048,576 tokens, and the model card gives 262,144. The record keeps 262,144.
+- [DeepInfra] 15 promotions stay active with no published end date. GLM-5.3-Flash (40 percent), DaisyRose 27B (25 percent), and Hy4 (15 percent) are new. The others are Kimi K3.1 Pro, Qwen3.8-27B, Step-3.7-Flash, Inkling 2 Small, MiMo-V2.5, MiMo-V2.5-Pro, MiMo-V2.6-Pro, GLM-5.2, GLM-5.3, DeepSeek-V4-Flash-Vision-Exp, DeepSeek-V4.1-Flash, and DeepSeek-V4.1-Flash-1017.
+- [DeepInfra] The index now gives Hy3 a deprecation time of November 27, 2026, with `tencent/Hy4` as the replacement. Hy3 retired on October 8, 2026, so the disabled record keeps its first date and replacement.
+- [DeepInfra] DeepInfra gives no notice date for Granite 4.2 8B or Nemotron Content Safety 3.5, so neither record has a deprecation date.
+- [DeepInfra] The four rerank records stay outside the accepted modes and do not change.
+- [All] Earlier unresolved items stay open.
+
+### Schema and catalog changes
+
+- [All] The catalogs grew from 540 to 546 records. This update adds 12 records and removes 6.
+- [Anthropic] `claude-opus-4-5` and `claude-opus-4-5-20251101` set `deprecated: true`, `deprecated_date: 2026-11-23`, `retirement_date: 2027-01-22`, and `deprecated_reason`.
+- [VertexAnthropic] `claude-opus-4-5` sets `launch_stage: Deprecated`, `deprecated: true`, the same two dates, and `deprecated_reason`. `claude-haiku-4-5` sets `retirement_date: 2027-02-28`. Its page still says generally available, so `deprecated` stays unset.
+- [OpenAI] `gpt-6.2-astra` and `gpt-6.2-sol` copy the capabilities of `gpt-6.1-sol`. Each sets Standard, Batch, and fast mode cells with `_high_context` cells above 272,000 tokens, a 30-minute cache write price, web search at $10 per 1,000 calls, and a 1.1 regional multiplier. Neither sets `flex_*` cells or `metadata.reasoning_efforts`. `gpt-6-astra` changes `description`.
+- [Gemini] `gemini-4-neon` copies the shape of `gemini-4-hydrogen`, with `metadata.reasoning_efforts: [low, medium, high, xhigh]`.
+- [Vertex] `vertex/gemini-4-neon` and `vertex/gemini-4-neon-cyber-permissive` copy the shape of `vertex/gemini-4-hydrogen`. Both set `isEnabled: false`, `launch_stage: GA`, `regions: [global, us, eu]`, and `cachingTokensPricePerMillion` at the standard input price. The cyber record keeps `computer_use`.
+- [Vertex] `vertex/deepseek-ai/deepseek-v4.1-flash-1017-maas` sets `launch_stage: preview`, `regions: [global]`, and no `batch_*` cells.
+- [Vertex] `vertex/gemini-3.6-flash` changes `retirement_date` to `2027-01-28` and changes `deprecated_reason`. `vertex/gemini-3.7-flash` changes the replacement in `deprecated_reason`. `vertex/gemini-robotics-er-2-preview` removes `computer_use` from `capabilities`.
+- [xAI] Removes `xai/grok-build-0.1`. `grok-4.7` and `grok-4.6` add `metadata.aliases`. Seven text records change `limits.max_image_size_mb` from 20 to 25. The two Imagine records remove `us-saltlake-2` from `metadata.regions`. The file is now in the prettier style, so `jsonfmt.ts` can rewrite it.
+- [DeepInfra] The six new records copy the shape of `thinkingmachines/Inkling-2-Small`, with `batch_*` cells at 0.8 times the real-time price. `LingSante-3.1-air-VL`, `Hy4`, and `Hy4-flash` set `limits.max_output_tokens`. `Qwen4-Max` and `LingSante-3.1-air-VL` add `video` to `modalities.input`. The index gives cached input as a multiplier of the input price. For `Qwen4-Max`, `Hy4`, and `Hy4-flash`, the records use the rounded prices that the model pages show.
+- [DeepInfra] `Hy4-preview` and `embeddinggemma-300m` set `isEnabled: false`, `deprecated`, `deprecated_date`, `retirement_date`, and `deprecated_reason`. `granite-4.2-8b` and `Nemotron-Content-Safety-3.5` set `deprecated`, `retirement_date`, and `deprecated_reason`. The update removes `ByteDance/Seed-1.8`, `ByteDance/Seed-2.0-mini`, and the three Qwen image records.
+- [DeepInfra] `gpt-oss-120b` and `gpt-oss-20b` add `cachedTokensPricePerMillion` and the `prompt_caching` capability. `gpt-oss-20b` also adds `priority_cached_*` and `flex_cached_*` cells. `GLM-5.3-Flash` changes five price cells. `Qwen3-32B` sets `max_output_tokens: 16384`. `Muse-Glimmer-30B` and `Qwen3.8-27B` set `quantization`.
+- [All] Checks passed: 113 pricing cases, 67 catalog-policy cases, CLI checks, and all eight catalogs. Supporting audits stay under ignored `audits/`.
+
+### Models that stay out of the catalog
+
+- [OpenAI] The four healthcare model configurations of November 24 stay out: `gpt-6.2-astra-healthcare` ($8 and $40), `gpt-6.2-sol-healthcare` ($2 and $10), `gpt-6-astra-healthcare`, and `gpt-6.1-sol-healthcare`. `gpt-6.2-astra-law` ($8 and $40) also stays out. These have prices on the pricing page, but no model page or guide (HTTP 404).
+- [OpenAI] GPT-6 Rosalind stays out. Access is for trusted customers only, and its model page returns 404. Its promotional price fell from $15 and $75 to $10 and $50.
+- [OpenAI] GPT-Live-1.1 (`gpt-live-1.1`) answers only on the Live API, and it returns audio. The CSAM image classifier (`omni-moderation-csam-latest`) is a moderation model. Both fall outside the accepted modes.
+- [Gemini] Genie 4 (`genie-4`) answers only on the Interactions API, and it returns video. It falls outside the accepted modes.
+- [Vertex] GPT-6.2 Astra and GPT-6.2 Sol on Google Cloud are in Private Preview, as for the earlier OpenAI partner models.
+- [VertexAnthropic] Claude on Google Cloud (Anthropic managed) uses `claude.googleapis.com` and stays out of both catalogs. Its model list now includes Claude Mythos 5 and 5.1.
+- [DeepInfra] Audio8 TTS Preview (text to speech), FastWan QAD FP8 1.3B (video), and Seedance 1.5 Pro (video, now removed) fall outside the accepted modes.
+- [All] The models of earlier updates stay out.
+
+### Prices that did not change
+
+- [Anthropic] All 27 compared records match every price: standard, cache, Batch, the 1.1 `inference_geo` multiplier, web search, code execution, and tool prompt tokens. Fast mode matches on 5 records, and long context on 1. The two retired Claude Haiku 3.5 records have no pricing row.
+- [VertexAnthropic] The Claude partner tables did not change since November 16. All 157 price cells match.
+- [OpenAI] 1,483 fields match, 70 of them on the two new records. The image model check matches 110 of 120 cells. The other cells are known items.
+- [Gemini] 341 price cells match.
+- [Vertex] All 49 pricing tables match the November 16 copy, except the new Gemini 4 Neon rows, the CodeMender, AlphaEvolve, and tuning tables, and one Gemini 4 Argon for cyber cell. All 36 partner and managed model records match the Model Garden prices.
+- [xAI] All 9 records match every price: tokens, cached tokens, long context, Priority, Batch, tools, and Imagine per image. The pricing page now says "from 200k", which matches the catalog rule.
+- [Groq] All 4 records match every price.
+- [DeepInfra] 4,932 fields match. No other promotion changed.
+
+### Prices that differ from the direct-API catalogs
+
+- [Vertex] On Google Cloud, a Gemini 4 Neon cache write costs $3, the standard input price, until January 12, 2027. The Google Cloud records hold no Flex prices, as for the other Gemini 4 models.
+- [Vertex] Google Cloud adds grounding with your data at $2.50 per 1,000 prompts and the 1.1 multiplier for regional endpoints.
+
+### Capabilities that differ from the direct-API catalogs
+
+- [Vertex] Gemini Robotics-ER 2 on Google Cloud does not support computer use, and it supports only implicit in-memory caching. The Gemini API page still lists computer use.
+- [Vertex] Gemini 4 Neon for cyber has no Gemini API version. Unlike Gemini 4 Carbon for cyber, it supports computer use.
+
+### Sources and coverage
+
+- [All] This run compared all 546 records with current sources, field by field. It also compared the fetched sources with the November 16 captures. The fetch log records 662 sources. 654 returned HTTP 200, and 8 returned 404. The 404 pages are the Grok Build 0.1 page, the retired Grok Imagine Image Quality page, three OpenAI model pages and the OpenAI legal guide, and two old Google Cloud cyber model paths. The correct cyber model pages were found in the navigation.
+- [All] The Chrome extension was not available in this run, so every source came from `curl`. The `curl` copy of the Google Cloud pricing page has all 49 tables, and the two copies of that page match. No price was read in a browser.
+- [Anthropic] 29 records: page fields verified on 21 records, and the reasoning effort levels are unpublished for 1. Other source changes are wording or code sample changes. The pricing page now says that models before Claude 4.6 reject `inference_geo`, which the catalog already shows.
+- [VertexAnthropic] 15 records: limits, capabilities, modalities, regions, release dates, and launch stages match, apart from the Claude Opus 4.5 change. The model pages still omit structured outputs, and the feature page still lists Claude 4.5 and later.
+- [OpenAI] 1,483 fields match, 56 are unpublished, and 136 were not checked. The 49 fields that differ are the same 49 as on November 16. 13 descriptions differ in wording only.
+- [Gemini] 438 model page fields match in 23 records. The two Gemini Robotics-ER 2 pages use a different layout and were checked by hand. All 26 records match the deprecations page. The pricing pages now use a new format, and the run rewrote its parsers.
+- [Vertex] The run compared all 66 records with the model pages. The only new differences are the Gemini Robotics-ER 2 and Gemini 3.6 Flash changes.
+- [xAI] 308 fields match in 9 records, and none differ.
+- [Groq] 91 fields match in 4 records. The one known difference is the `max_file_size_mb` value of Qwen 3.8 27B, which the 2026-11-10 update removed on purpose. The changelog has no entry after September 21, 2026.
+- [DeepInfra] 4,932 fields match. 38 prices use billing units that the script does not map, and none changed. The count fell from 41 because the three Qwen image records were removed. 7 fields differ on purpose: the 5 kept prices of retired Ling-3.1-flash, the Inkling 2 Small context window, and one script artifact. The index adds a `zdr` field, and no catalog field maps to it.
+- [All] Evidence stays under ignored `audits/2026-11-28/`. It holds the fetched sources, the comparison output, and the apply scripts.
+
+<details>
+<summary>Provider sources and verification limits</summary>
+
+- [Anthropic] Sources: the [release notes](https://platform.claude.com/docs/en/release-notes/api), [models overview](https://platform.claude.com/docs/en/about-claude/models/overview), [pricing](https://platform.claude.com/docs/en/about-claude/pricing), [deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations), [context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows), [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode), [prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), [effort](https://platform.claude.com/docs/en/build-with-claude/effort), [API overview](https://platform.claude.com/docs/en/api/overview), [tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview), and the model pages.
+- [OpenAI] Sources: the [changelog](https://developers.openai.com/api/docs/changelog), [model index](https://developers.openai.com/api/docs/models), [all models](https://developers.openai.com/api/docs/models/all), [comparison](https://developers.openai.com/api/docs/models/compare), [pricing](https://developers.openai.com/api/docs/pricing), [deprecations](https://developers.openai.com/api/docs/deprecations), [tools](https://developers.openai.com/api/docs/guides/tools), [fast mode](https://developers.openai.com/api/docs/guides/fast-mode), the [image generation guide](https://developers.openai.com/api/docs/guides/image-generation), the [GPT-6.2 Astra page](https://developers.openai.com/api/docs/models/gpt-6.2-astra), the [GPT-6.2 Sol page](https://developers.openai.com/api/docs/models/gpt-6.2-sol), and the other model pages.
+- [Gemini] Sources: the [changelog](https://ai.google.dev/gemini-api/docs/changelog), [models](https://ai.google.dev/gemini-api/docs/models), [pricing](https://ai.google.dev/gemini-api/docs/pricing), [deprecations](https://ai.google.dev/gemini-api/docs/deprecations), [OpenAI compatibility](https://ai.google.dev/gemini-api/docs/openai), the [Gemini 4 Neon page](https://ai.google.dev/gemini-api/docs/models/gemini-4-neon), the "What's new in Gemini 4 Neon" guide, and the other model pages.
+- [xAI] Sources: the [release notes](https://docs.x.ai/developers/release-notes), [models](https://docs.x.ai/developers/models), [pricing](https://docs.x.ai/developers/pricing), [rate limits](https://docs.x.ai/developers/rate-limits), [regions](https://docs.x.ai/developers/advanced-api-usage/regions), [files](https://docs.x.ai/developers/files/managing-files), [image understanding](https://docs.x.ai/developers/model-capabilities/images/understanding), and the model pages.
+- [Groq] Sources: the [model index](https://console.groq.com/docs/models), [deprecations](https://console.groq.com/docs/deprecations), [changelog](https://console.groq.com/docs/changelog), [rate limits](https://console.groq.com/docs/rate-limits), the model pages, and the feature pages.
+- [DeepInfra] Sources: the [unfiltered index](https://api.deepinfra.com/models/list), 328 detail endpoints, the [Batch guide](https://docs.deepinfra.com/batch/introduction), and 25 model pages, which include the [Qwen4 Max page](https://deepinfra.com/Qwen/Qwen4-Max), the [Hy4 page](https://deepinfra.com/tencent/Hy4), and the [GLM-5.3-Flash page](https://deepinfra.com/zai-org/GLM-5.3-Flash).
+- [Vertex] Sources: the [release notes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes), the [pricing tables](https://docs.cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing), the [Model Garden pricing](https://cloud.google.com/model-garden/pricing), the [context cache overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview), the [Gemini 4 Neon page](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-neon), the [Gemini 3.6 Flash page](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-6-flash), the [DeepSeek-V4.1-Flash-1017 page](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/deepseek/deepseek-v41-flash-1017), the deprecation pages, and the other model and guide pages.
+- [VertexAnthropic] Sources: the [Claude index](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude), 15 Claude model pages, the web search and Enterprise Frontier Safeguards pages, the [partner model deprecations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/partner-models), and the [partner model pricing](https://cloud.google.com/model-garden/partner-models/pricing).
+
+</details>
+
 # 2026-11-16 TARS MODEL UPDATE
 
 This update covers all eight catalogs. The catalogs now contain 540 records. The run read the provider change feeds from November 10 to November 16, 2026.
