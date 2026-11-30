@@ -307,6 +307,162 @@
       }
     },
     {
+      "model": "vertex/gemini-4-neon",
+      "provider": "vertex",
+      "mode": "chat",
+      "isEnabled": false,
+      "inputTokensPricePerMillion": "3.0000000000",
+      "outputTokensPricePerMillion": "15.0000000000",
+      "cachedTokensPricePerMillion": "0.1500000000",
+      "cachingTokensPricePerMillion": "3.0000000000",
+      "additionalPricePerMillion": {
+        "grounding_google_search_per_thousand": 14,
+        "grounding_google_maps_per_thousand": 14,
+        "grounding_your_data_per_thousand": 2.5,
+        "non_global_endpoint_multiplier": 1.1,
+        "batch_input_tokens_price_per_million": 1.5,
+        "batch_cached_tokens_price_per_million": 0.075,
+        "batch_output_tokens_price_per_million": 7.5,
+        "priority_input_tokens_price_per_million": 5.4,
+        "priority_cached_tokens_price_per_million": 0.27,
+        "priority_output_tokens_price_per_million": 27
+      },
+      "contextWindow": 1048576,
+      "capabilities": [
+        "code_execution",
+        "computer_use",
+        "pdf_support",
+        "prompt_caching",
+        "reasoning",
+        "speech_recognition",
+        "structured_outputs",
+        "system_messages",
+        "tool_choice",
+        "url_context",
+        "vision",
+        "web_search"
+      ],
+      "modalities": {
+        "input": [
+          "audio",
+          "document",
+          "image",
+          "text",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "backendUrls": [
+        "https://aiplatform.googleapis.com/v1/"
+      ],
+      "metadata": {
+        "aliases": [
+          "gemini-4-neon"
+        ],
+        "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-neon",
+        "description": "Delivers high-performance coding, multi-step reasoning, and multimodal understanding at low latency for agentic enterprise workflows. Available to verified enterprise customers in select regions.",
+        "display_name": "Gemini 4 Neon",
+        "release_date": "2026-11-18",
+        "knowledge_cutoff": "2026-03-01",
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "upstream_model": "gemini-4-neon",
+        "regions": [
+          "global",
+          "us",
+          "eu"
+        ],
+        "launch_stage": "GA"
+      },
+      "limits": {
+        "max_output_tokens": 65536
+      }
+    },
+    {
+      "model": "vertex/gemini-4-neon-cyber-permissive",
+      "provider": "vertex",
+      "mode": "chat",
+      "isEnabled": false,
+      "inputTokensPricePerMillion": "3.0000000000",
+      "outputTokensPricePerMillion": "15.0000000000",
+      "cachedTokensPricePerMillion": "0.1500000000",
+      "cachingTokensPricePerMillion": "3.0000000000",
+      "additionalPricePerMillion": {
+        "grounding_google_search_per_thousand": 14,
+        "grounding_google_maps_per_thousand": 14,
+        "grounding_your_data_per_thousand": 2.5,
+        "non_global_endpoint_multiplier": 1.1,
+        "batch_input_tokens_price_per_million": 1.5,
+        "batch_cached_tokens_price_per_million": 0.075,
+        "batch_output_tokens_price_per_million": 7.5,
+        "priority_input_tokens_price_per_million": 5.4,
+        "priority_cached_tokens_price_per_million": 0.27,
+        "priority_output_tokens_price_per_million": 27
+      },
+      "contextWindow": 1048576,
+      "capabilities": [
+        "code_execution",
+        "computer_use",
+        "pdf_support",
+        "prompt_caching",
+        "reasoning",
+        "speech_recognition",
+        "structured_outputs",
+        "system_messages",
+        "tool_choice",
+        "url_context",
+        "vision",
+        "web_search"
+      ],
+      "modalities": {
+        "input": [
+          "audio",
+          "document",
+          "image",
+          "text",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "backendUrls": [
+        "https://aiplatform.googleapis.com/v1/"
+      ],
+      "metadata": {
+        "aliases": [
+          "gemini-4-neon-cyber-permissive"
+        ],
+        "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-neon#cyber",
+        "description": "A version of Gemini 4 Neon for defensive cybersecurity use cases. Access requires an allowlist.",
+        "display_name": "Gemini 4 Neon Cyber Permissive",
+        "release_date": "2026-11-23",
+        "knowledge_cutoff": "2026-03-01",
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "upstream_model": "gemini-4-neon-cyber-permissive",
+        "regions": [
+          "global",
+          "us",
+          "eu"
+        ],
+        "launch_stage": "GA"
+      },
+      "limits": {
+        "max_output_tokens": 65536
+      }
+    },
+    {
       "model": "vertex/gemini-4-hydrogen",
       "provider": "vertex",
       "mode": "chat",
@@ -612,7 +768,7 @@
         "launch_stage": "GA",
         "deprecated": true,
         "retirement_date": "2027-01-28",
-        "deprecated_reason": "Google lists January 28, 2027 as the retirement date on Agent Platform. Replacement: gemini-3.8-flash."
+        "deprecated_reason": "Google lists January 28, 2027 as the retirement date on Agent Platform. Replacement: gemini-4-hydrogen."
       },
       "limits": {
         "max_output_tokens": 65536
@@ -689,8 +845,8 @@
         ],
         "launch_stage": "GA",
         "deprecated": true,
-        "retirement_date": "2026-11-19",
-        "deprecated_reason": "Google lists November 19, 2026 as the retirement date on Agent Platform. Replacement: gemini-3.8-flash."
+        "retirement_date": "2027-01-28",
+        "deprecated_reason": "New and inactive projects are blocked as of November 19, 2026. Existing active projects keep access until shutdown on January 28, 2027. Replacement: gemini-4-hydrogen."
       },
       "limits": {
         "max_output_tokens": 65536
@@ -1130,7 +1286,6 @@
       "contextWindow": 131072,
       "capabilities": [
         "code_execution",
-        "computer_use",
         "prompt_caching",
         "reasoning",
         "speech_recognition",
@@ -2404,6 +2559,54 @@
         "launch_stage": "preview",
         "preview": true,
         "upstream_model": "deepseek-ai/deepseek-v4.1-flash-maas"
+      },
+      "limits": {
+        "max_output_tokens": 1048576
+      }
+    },
+    {
+      "model": "vertex/deepseek-ai/deepseek-v4.1-flash-1017-maas",
+      "provider": "vertex",
+      "mode": "chat",
+      "isEnabled": true,
+      "inputTokensPricePerMillion": "0.3000000000",
+      "outputTokensPricePerMillion": "1.2000000000",
+      "cachedTokensPricePerMillion": "0.0060000000",
+      "cachingTokensPricePerMillion": null,
+      "contextWindow": 1048576,
+      "capabilities": [
+        "prompt_caching",
+        "reasoning",
+        "structured_outputs",
+        "tool_choice",
+        "vision"
+      ],
+      "modalities": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "backendUrls": [
+        "https://aiplatform.googleapis.com/v1/"
+      ],
+      "metadata": {
+        "aliases": [
+          "deepseek-v4.1-flash-1017-maas"
+        ],
+        "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/deepseek/deepseek-v41-flash-1017",
+        "description": "A minor update to DeepSeek-V4.1-Flash with improved reasoning, coding, agentic, and visual performance, and shorter outputs, served as a managed API on Agent Platform.",
+        "display_name": "DeepSeek-V4.1-Flash-1017",
+        "release_date": "2026-11-16",
+        "regions": [
+          "global"
+        ],
+        "launch_stage": "preview",
+        "preview": true,
+        "upstream_model": "deepseek-ai/deepseek-v4.1-flash-1017-maas"
       },
       "limits": {
         "max_output_tokens": 1048576
