@@ -3,6 +3,8 @@ import type { AdditionalPricing, ModelLimits } from "../schemas/models"
 const valid: AdditionalPricing = {
   fast_mode_cached_tokens_price_per_million: null,
   batch_input_tokens_price_per_million_high_context: 1,
+  input_tokens_price_per_million_high_context_2: 6.25,
+  batch_output_tokens_price_per_million_high_context_2: 14.8,
   priority_caching_1h_per_million: 2,
   input_image_price_per_image: 0.0005,
   image_generation: { standard: { "1K": 0.01 } },
@@ -47,5 +49,8 @@ const tieredStorage: AdditionalPricing = { batch_caching_storage_per_million_per
 const scalarImage: AdditionalPricing = { flex_image_generation: 0.01 }
 // @ts-expect-error Tool billing units require their exact declared name.
 const ambiguousSearch: AdditionalPricing = { x_search_per_thousand_results: 5 }
+// @ts-expect-error Media rates keep a single context threshold.
+const secondTierAudio: AdditionalPricing = { input_tokens_price_per_million_audio_high_context_2: 1 }
 const limits: ModelLimits = { high_context_comparison: "gte", provider_specific: true }
-void [valid, unpublishedInputImage, freeInputImage, stringInputImage, wrappedInputImage, nestedInputImage, unknown, nested, stringRate, unknownImage, legacyBatch, flatImageToken, stringAudio, unknownService, tieredStorage, scalarImage, ambiguousSearch, limits]
+const twoThresholds: ModelLimits = { high_context: 32000, high_context_2: 128000, high_context_2_comparison: "gt" }
+void [valid, unpublishedInputImage, freeInputImage, stringInputImage, wrappedInputImage, nestedInputImage, unknown, nested, stringRate, unknownImage, legacyBatch, flatImageToken, stringAudio, unknownService, tieredStorage, scalarImage, ambiguousSearch, secondTierAudio, limits, twoThresholds]

@@ -131,7 +131,7 @@ Official feature documentation can establish support through an explicit list of
   release notes), not a deprecations page. Retired slugs keep resolving: requests
   silently redirect to a replacement at that replacement's pricing. Treat the model as
   Retired even though the API still answers.
-- `max_file_size_mb` comes from `/developers/files/managing-files.md` (48 MB). The
+- `max_file_size_mb` comes from `/developers/files/managing-files.md` (512 MB). The
   20 MiB figure on image-understanding pages is the per-image size limit, a different
   field.
 - Set `knowledge_cutoff` only from an explicit official value for that model.
@@ -166,6 +166,9 @@ Official feature documentation can establish support through an explicit list of
     Use `image_generation` prices only for documented rates per generated image, with documented quality and size labels.
     Keep unresolved units in the local audit under the **Published but unmapped price** rule.
   - `deprecated` is a unix timestamp, not a boolean — it decides Deprecated vs Retired.
+  - `pricing.full` carries input-length tiers that `pricing.short` and the `cents_per_*` fields omit,
+    for example "$2.50 in ... <= 32K, $5.0 in ... <= 128K, $6.25 in ... > 128K".
+    Check it on every token-priced record, and record each tier with `high_context` and `high_context_2`.
   - `pricing` also carries `discount` / `discount_ends_at` (the Promotional-price rule,
     machine-readable), `rate_per_input_token_cached` (a multiplier of the input price,
     not an absolute price), cache-write rates, and service-tier rates.

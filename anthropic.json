@@ -805,19 +805,13 @@
         "caching_5m_per_million": 6.25,
         "code_execution_per_hour": 0.05,
         "web_search_per_thousand_calls": 10,
-        "fast_mode_input_tokens_price_per_million": 10,
-        "fast_mode_output_tokens_price_per_million": 50,
         "inference_geo_us_multiplier": 1.1,
         "batch_cached_tokens_price_per_million": 0.25,
         "batch_caching_tokens_price_per_million": 3.125,
         "batch_caching_5m_per_million": 3.125,
         "batch_caching_1h_per_million": 5,
         "batch_input_tokens_price_per_million": 2.5,
-        "batch_output_tokens_price_per_million": 12.5,
-        "fast_mode_cached_tokens_price_per_million": 1,
-        "fast_mode_caching_tokens_price_per_million": 12.5,
-        "fast_mode_caching_5m_per_million": 12.5,
-        "fast_mode_caching_1h_per_million": 20
+        "batch_output_tokens_price_per_million": 12.5
       },
       "limits": {
         "max_file_size_mb": 500,
@@ -1621,7 +1615,7 @@
       "model": "claude-sonnet-4-5-20250929",
       "provider": "anthropic",
       "mode": "chat",
-      "isEnabled": true,
+      "isEnabled": false,
       "inputTokensPricePerMillion": "3.0000000000",
       "outputTokensPricePerMillion": "15.0000000000",
       "cachedTokensPricePerMillion": "0.3000000000",
@@ -1689,14 +1683,14 @@
         "deprecated": true,
         "deprecated_date": "2026-09-30",
         "retirement_date": "2026-11-30",
-        "deprecated_reason": "replaced by claude-sonnet-5-5"
+        "deprecated_reason": "Retired on November 30, 2026. Replaced by claude-sonnet-5-5."
       }
     },
     {
       "model": "claude-sonnet-4-5",
       "provider": "anthropic",
       "mode": "chat",
-      "isEnabled": true,
+      "isEnabled": false,
       "inputTokensPricePerMillion": "3.0000000000",
       "outputTokensPricePerMillion": "15.0000000000",
       "cachedTokensPricePerMillion": "0.3000000000",
@@ -1764,7 +1758,7 @@
         "deprecated": true,
         "deprecated_date": "2026-09-30",
         "retirement_date": "2026-11-30",
-        "deprecated_reason": "replaced by claude-sonnet-5-5"
+        "deprecated_reason": "Retired on November 30, 2026. Replaced by claude-sonnet-5-5."
       }
     },
     {

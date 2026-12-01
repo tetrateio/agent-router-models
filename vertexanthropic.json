@@ -847,7 +847,7 @@
       "model": "claude-sonnet-4-5",
       "provider": "vertexanthropic",
       "mode": "chat",
-      "isEnabled": true,
+      "isEnabled": false,
       "inputTokensPricePerMillion": "3.0000000000",
       "outputTokensPricePerMillion": "15.0000000000",
       "cachedTokensPricePerMillion": "0.3000000000",
@@ -922,7 +922,7 @@
         "deprecated": true,
         "deprecated_date": "2026-09-29",
         "retirement_date": "2026-11-30",
-        "deprecated_reason": "Deprecated on September 29, 2026. Google shuts it down on November 30, 2026. It is available to existing customers only. Google names no replacement."
+        "deprecated_reason": "Deprecated on September 29, 2026. Google shut it down on November 30, 2026. Google names no replacement."
       }
     },
     {

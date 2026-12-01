@@ -167,11 +167,46 @@ For example, this fragment records $1 per million audio input tokens through 200
 }
 ```
 
-Each record supports one shared input-token threshold. Conflicting modality thresholds remain unresolved until the contract can represent them.
+Each record supports one shared input-token threshold for media rates. Conflicting modality thresholds remain unresolved until the contract can represent them.
 
 The threshold must be reachable within `limits.max_input_tokens`, or `contextWindow` when no input cap is published.
 Equality with the ceiling is reachable only for `gte`.
 Select the service and threshold before reading its price. Apply only one token rate to each unit of usage.
+
+### Second threshold
+
+Text-token prices can have one more tier above `limits.high_context`.
+`limits.high_context_2` is the second input-token threshold.
+`limits.high_context_2_comparison` takes `gt` or `gte`. Omission means `gt`.
+Append `_high_context_2` to the text-token rate key, with or without a service prefix.
+For example, `batch_input_tokens_price_per_million_high_context_2` overrides Batch input pricing above the second threshold.
+
+The second threshold requires `limits.high_context` and must be greater than it.
+It must be reachable under the same ceiling rule as the first threshold.
+Each second-tier price requires the first-tier price of the same service and key, and must equal or exceed it.
+Each represented second tier requires input and output cells.
+Media scalar keys and nested image-token keys do not take `_high_context_2`.
+
+For example, this fragment records $2.50 input and $7.50 output through 32,000 input tokens, $5 and $15 through 128,000, then $6.25 and $18.50:
+
+```json
+{
+  "inputTokensPricePerMillion": "2.500",
+  "outputTokensPricePerMillion": "7.500",
+  "contextWindow": 256000,
+  "limits": { "high_context": 32000, "high_context_2": 128000 },
+  "additionalPricePerMillion": {
+    "input_tokens_price_per_million_high_context": 5,
+    "output_tokens_price_per_million_high_context": 15,
+    "input_tokens_price_per_million_high_context_2": 6.25,
+    "output_tokens_price_per_million_high_context_2": 18.5
+  }
+}
+```
+
+Choose the highest tier whose threshold the request's input-token count passes, and apply its rate to the whole request.
+A reader that does not know the second threshold applies the first-tier price above `limits.high_context_2`, which understates the cost.
+Consumers must support `high_context_2` before they estimate or bill these requests.
 
 ## Tool units and effective dates
 

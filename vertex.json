@@ -6,21 +6,21 @@
       "provider": "vertex",
       "mode": "chat",
       "isEnabled": false,
-      "inputTokensPricePerMillion": "2.0000000000",
-      "outputTokensPricePerMillion": "10.0000000000",
-      "cachedTokensPricePerMillion": "0.1000000000",
-      "cachingTokensPricePerMillion": "2.0000000000",
+      "inputTokensPricePerMillion": "4.0000000000",
+      "outputTokensPricePerMillion": "20.0000000000",
+      "cachedTokensPricePerMillion": "0.2000000000",
+      "cachingTokensPricePerMillion": "4.0000000000",
       "additionalPricePerMillion": {
         "grounding_google_search_per_thousand": 14,
         "grounding_google_maps_per_thousand": 14,
         "grounding_your_data_per_thousand": 2.5,
         "non_global_endpoint_multiplier": 1.1,
-        "batch_input_tokens_price_per_million": 1,
-        "batch_cached_tokens_price_per_million": 0.05,
-        "batch_output_tokens_price_per_million": 5,
-        "priority_input_tokens_price_per_million": 3.6,
-        "priority_cached_tokens_price_per_million": 0.18,
-        "priority_output_tokens_price_per_million": 18
+        "batch_input_tokens_price_per_million": 2,
+        "batch_cached_tokens_price_per_million": 0.1,
+        "batch_output_tokens_price_per_million": 10,
+        "priority_input_tokens_price_per_million": 7.2,
+        "priority_cached_tokens_price_per_million": 0.36,
+        "priority_output_tokens_price_per_million": 36
       },
       "contextWindow": 1048576,
       "capabilities": [
@@ -158,21 +158,21 @@
       "provider": "vertex",
       "mode": "chat",
       "isEnabled": true,
-      "inputTokensPricePerMillion": "2.0000000000",
-      "outputTokensPricePerMillion": "10.0000000000",
-      "cachedTokensPricePerMillion": "0.1000000000",
-      "cachingTokensPricePerMillion": "2.0000000000",
+      "inputTokensPricePerMillion": "4.0000000000",
+      "outputTokensPricePerMillion": "20.0000000000",
+      "cachedTokensPricePerMillion": "0.2000000000",
+      "cachingTokensPricePerMillion": "4.0000000000",
       "additionalPricePerMillion": {
         "grounding_google_search_per_thousand": 14,
         "grounding_google_maps_per_thousand": 14,
         "grounding_your_data_per_thousand": 2.5,
         "non_global_endpoint_multiplier": 1.1,
-        "batch_input_tokens_price_per_million": 1,
-        "batch_cached_tokens_price_per_million": 0.05,
-        "batch_output_tokens_price_per_million": 5,
-        "priority_input_tokens_price_per_million": 3.6,
-        "priority_cached_tokens_price_per_million": 0.18,
-        "priority_output_tokens_price_per_million": 18
+        "batch_input_tokens_price_per_million": 2,
+        "batch_cached_tokens_price_per_million": 0.1,
+        "batch_output_tokens_price_per_million": 10,
+        "priority_input_tokens_price_per_million": 7.2,
+        "priority_cached_tokens_price_per_million": 0.36,
+        "priority_output_tokens_price_per_million": 36
       },
       "contextWindow": 1048576,
       "capabilities": [
@@ -1400,7 +1400,6 @@
         "description": "Google's advanced model for complex tasks, deep reasoning, and coding.",
         "display_name": "Gemini 2.5 Pro",
         "release_date": "2025-06-17",
-        "knowledge_cutoff": "2025-01-01",
         "upstream_model": "gemini-2.5-pro",
         "regions": [
           "asia-northeast1",
@@ -1501,7 +1500,6 @@
         "description": "A price-performance model for low-latency, high-volume tasks that require reasoning.",
         "display_name": "Gemini 2.5 Flash",
         "release_date": "2025-06-17",
-        "knowledge_cutoff": "2025-01-01",
         "upstream_model": "gemini-2.5-flash",
         "regions": [
           "asia-northeast1",
@@ -1608,7 +1606,6 @@
         "description": "The fastest and most budget-friendly multimodal model in the Gemini 2.5 family.",
         "display_name": "Gemini 2.5 Flash-Lite",
         "release_date": "2025-07-22",
-        "knowledge_cutoff": "2025-01-01",
         "upstream_model": "gemini-2.5-flash-lite",
         "regions": [
           "europe-central2",
@@ -1962,7 +1959,6 @@
         "description": "Native image generation and editing designed for fast, creative workflows.",
         "display_name": "Gemini 2.5 Flash Image (Nano Banana)",
         "release_date": "2025-10-02",
-        "knowledge_cutoff": "2025-06-01",
         "deprecated": true,
         "retirement_date": "2027-03-15",
         "deprecated_reason": "Deprecated and scheduled for retirement; Google lists Gemini 3.1 Flash-Lite Image as its replacement.",
@@ -2050,7 +2046,8 @@
           "us",
           "eu"
         ],
-        "launch_stage": "GA"
+        "launch_stage": "GA",
+        "knowledge_cutoff": "2025-11-01"
       }
     },
     {
@@ -3437,7 +3434,8 @@
           "us-east5"
         ],
         "launch_stage": "ga",
-        "upstream_model": "meta/llama-4-maverick-17b-128e-instruct-maas"
+        "upstream_model": "meta/llama-4-maverick-17b-128e-instruct-maas",
+        "knowledge_cutoff": "2024-08-01"
       },
       "additionalPricePerMillion": {
         "batch_input_tokens_price_per_million": 0.175,
@@ -3486,7 +3484,8 @@
           "us-east5"
         ],
         "launch_stage": "ga",
-        "upstream_model": "meta/llama-4-scout-17b-16e-instruct-maas"
+        "upstream_model": "meta/llama-4-scout-17b-16e-instruct-maas",
+        "knowledge_cutoff": "2024-08-01"
       },
       "additionalPricePerMillion": {
         "batch_input_tokens_price_per_million": 0.125,
