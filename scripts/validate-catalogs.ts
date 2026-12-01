@@ -17,6 +17,9 @@ const rateKeys = new Set<string>([
     ...CONTEXT_RATE_KEYS.flatMap(key => [`${tier}_${key}`, `${tier}_${key}_high_context`]),
     ...SERVICE_UNIT_RATE_KEYS.map(key => `${tier}_${key}`),
   ]),
+  // The second threshold covers text-token prices only.
+  ...["", ...SERVICE_TIERS.map(tier => `${tier}_`)].flatMap(prefix =>
+    TOKEN_PRICE_KEYS.map(key => `${prefix}${key}_high_context_2`)),
 ])
 const multiplierKeys = new Set<string>(PRICING_MULTIPLIER_KEYS)
 const imageKeys = new Set<string>(IMAGE_TOKEN_PRICE_KEYS)
@@ -122,12 +125,32 @@ export function pricingErrors(m: any): string[] {
     if (!highKeys.length) errors.push("limits.high_context set but high-context prices are missing")
   }
 
+  // A second threshold adds one more text-token tier above the first.
+  const threshold2 = m.limits?.high_context_2
+  const comparison2 = m.limits?.high_context_2_comparison ?? "gt"
+  if (m.limits?.high_context_2_comparison !== undefined && !["gt", "gte"].includes(m.limits.high_context_2_comparison)) errors.push("high_context_2_comparison must be gt or gte")
+  const high2Keys = Object.keys(price).filter(k => rateKeys.has(k) && k.endsWith("_high_context_2"))
+  if (threshold2 !== undefined || high2Keys.length || m.limits?.high_context_2_comparison !== undefined) {
+    if (!(Number.isInteger(threshold2) && threshold2 > 0))
+      errors.push("second-tier prices need limits.high_context_2 as a positive integer")
+    else {
+      if (!hasThreshold) errors.push("limits.high_context_2 needs limits.high_context")
+      else if (Number.isInteger(threshold) && threshold2 <= threshold)
+        errors.push(`limits.high_context_2 ${threshold2} must be above limits.high_context ${threshold}`)
+      const ceiling = m.limits?.max_input_tokens ?? m.contextWindow
+      if (Number.isInteger(ceiling) && ceiling > 0 && (comparison2 === "gte" ? threshold2 > ceiling : threshold2 >= ceiling))
+        errors.push(`limits.high_context_2 ${threshold2} is not reachable; input caps at ${ceiling}`)
+    }
+    if (!high2Keys.length) errors.push("limits.high_context_2 set but second-tier prices are missing")
+  }
+
   for (const tier of ["", ...SERVICE_TIERS]) {
     const prefix = tier ? `${tier}_` : ""
     const hasBase = tier && TOKEN_PRICE_KEYS.some(k => `${prefix}${k}` in price)
     const hasHigh = TOKEN_PRICE_KEYS.some(k => `${prefix}${k}_high_context` in price)
-    for (const suffix of ["", "_high_context"]) {
-      if (!(suffix ? hasHigh : hasBase)) continue
+    const hasHigh2 = TOKEN_PRICE_KEYS.some(k => `${prefix}${k}_high_context_2` in price)
+    for (const suffix of ["", "_high_context", "_high_context_2"]) {
+      if (!(suffix === "_high_context_2" ? hasHigh2 : suffix ? hasHigh : hasBase)) continue
       for (const key of ["input_tokens_price_per_million", "output_tokens_price_per_million"]) {
         if (!(`${prefix}${key}${suffix}` in price)) errors.push(`${prefix}${key}${suffix} is missing`)
       }
@@ -141,6 +164,15 @@ export function pricingErrors(m: any): string[] {
       if (!known(base)) errors.push(`${highKey} set but ${baseKey} is null or missing`)
       else if (rate(price[highKey]) && price[highKey] < Number(base))
         errors.push(`${highKey} ${price[highKey]} is below ${baseKey} ${base}`)
+    }
+    // Each second-tier price builds on the first-tier price of the same service and key.
+    for (const key of TOKEN_PRICE_KEYS) {
+      const firstKey = `${prefix}${key}_high_context`
+      const secondKey = `${firstKey}_2`
+      if (!known(price[secondKey])) continue
+      if (!known(price[firstKey])) errors.push(`${secondKey} set but ${firstKey} is null or missing`)
+      else if (rate(price[secondKey]) && price[secondKey] < price[firstKey])
+        errors.push(`${secondKey} ${price[secondKey]} is below ${firstKey} ${price[firstKey]}`)
     }
     // Media rates can decrease above a threshold. Their own base rate must still be known.
     for (const key of MEDIA_TOKEN_RATE_KEYS) {

@@ -136,6 +136,8 @@ export type ServicePriceKey =
   | `${ServiceTier}_${TokenPriceKey | MediaTokenRateKey}${"" | "_high_context"}`
   | `${ServiceTier}_${(typeof SERVICE_UNIT_RATE_KEYS)[number]}`;
 export type HighContextPriceKey = `${TokenPriceKey | MediaTokenRateKey}_high_context`;
+/** Text-token prices above `limits.high_context_2`; media rates keep one threshold. */
+export type SecondContextPriceKey = `${"" | `${ServiceTier}_`}${TokenPriceKey}_high_context_2`;
 
 export type ImageTokenPriceKey =
   `${"" | `${ServiceTier}_`}${(typeof IMAGE_TOKEN_PRICE_BASES)[number]}${"" | "_high_context"}`;
@@ -183,6 +185,7 @@ type AdditionalScalarKey =
   | (typeof ADDITIONAL_RATE_KEYS)[number]
   | (typeof PRICING_MULTIPLIER_KEYS)[number]
   | HighContextPriceKey
+  | SecondContextPriceKey
   | ServicePriceKey;
 
 /** Closed pricing contract. See ../docs/pricing.md for units and tier selection. */
@@ -202,6 +205,10 @@ export interface ModelLimits {
   high_context?: number;
   /** Omission preserves the historical strictly-greater-than boundary. */
   high_context_comparison?: "gt" | "gte";
+  /** Second input-token threshold, above `high_context`, for `_high_context_2` text-token prices. */
+  high_context_2?: number;
+  /** Omission means `gt`, as for `high_context_comparison`. */
+  high_context_2_comparison?: "gt" | "gte";
 
   // Rate limits
   rpm?: number;

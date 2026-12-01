@@ -458,10 +458,18 @@
       },
       "backendUrls": ["https://api.deepinfra.com/v1/openai/"],
       "additionalPricePerMillion": {
+        "input_tokens_price_per_million_high_context": 1,
+        "output_tokens_price_per_million_high_context": 6,
+        "cached_tokens_price_per_million_high_context": 0.2,
         "batch_input_tokens_price_per_million": 0.4,
-        "batch_output_tokens_price_per_million": 2.4
+        "batch_input_tokens_price_per_million_high_context": 0.8,
+        "batch_output_tokens_price_per_million": 2.4,
+        "batch_output_tokens_price_per_million_high_context": 4.8
       },
-      "limits": {},
+      "limits": {
+        "high_context": 128000,
+        "high_context_comparison": "gt"
+      },
       "metadata": {
         "source_url": "https://deepinfra.com/ByteDance/Seed-2.0-code",
         "description": "A coding model optimized for real-world development environments, with reliable tool use in common IDEs such as Claude Code. It delivers strong front-end performance and supports Skills.",
@@ -491,10 +499,18 @@
       },
       "backendUrls": ["https://api.deepinfra.com/v1/openai/"],
       "additionalPricePerMillion": {
+        "input_tokens_price_per_million_high_context": 1,
+        "output_tokens_price_per_million_high_context": 6,
+        "cached_tokens_price_per_million_high_context": 0.2,
         "batch_input_tokens_price_per_million": 0.4,
-        "batch_output_tokens_price_per_million": 2.4
+        "batch_input_tokens_price_per_million_high_context": 0.8,
+        "batch_output_tokens_price_per_million": 2.4,
+        "batch_output_tokens_price_per_million_high_context": 4.8
       },
-      "limits": {},
+      "limits": {
+        "high_context": 128000,
+        "high_context_comparison": "gt"
+      },
       "metadata": {
         "source_url": "https://deepinfra.com/ByteDance/Seed-2.0-pro",
         "description": "Built for the Agent era, it delivers stable performance in complex reasoning and long-horizon tasks, including multi-step planning, visual-text reasoning, video understanding, and advanced analysis.",
@@ -2970,45 +2986,6 @@
       }
     },
     {
-      "model": "deepinfra/nvidia/Nemotron-Content-Safety-3.5",
-      "provider": "deepinfra",
-      "mode": "chat",
-      "isEnabled": true,
-      "inputTokensPricePerMillion": "0.200",
-      "outputTokensPricePerMillion": "0.200",
-      "cachedTokensPricePerMillion": null,
-      "cachingTokensPricePerMillion": null,
-      "contextWindow": 131072,
-      "capabilities": ["vision"],
-      "modalities": {
-        "input": ["image", "text"],
-        "output": ["text"]
-      },
-      "backendUrls": ["https://api.deepinfra.com/v1/openai/"],
-      "additionalPricePerMillion": {
-        "priority_input_tokens_price_per_million": 0.3,
-        "priority_output_tokens_price_per_million": 0.3,
-        "priority_cached_tokens_price_per_million": null,
-        "priority_caching_tokens_price_per_million": null,
-        "flex_input_tokens_price_per_million": 0.16,
-        "flex_output_tokens_price_per_million": 0.16,
-        "flex_cached_tokens_price_per_million": null,
-        "flex_caching_tokens_price_per_million": null,
-        "batch_input_tokens_price_per_million": 0.16,
-        "batch_output_tokens_price_per_million": 0.16
-      },
-      "limits": {},
-      "metadata": {
-        "source_url": "https://deepinfra.com/nvidia/Nemotron-Content-Safety-3.5",
-        "description": "Nemotron Content Safety 3.5 is a multimodal safety classifier developed by NVIDIA. A  compact safety model that handles text, images, and custom policies. It outputs a safe/unsafe classification plus a reasoning trace, and can be used as an inference-time guardrail, as a judge for LLM safety testing and evaluation, or with the accompanying training dataset to post-train models for safer behavior.",
-        "display_name": "nvidia/Nemotron-Content-Safety-3.5",
-        "quantization": "bfloat16",
-        "deprecated": true,
-        "retirement_date": "2026-11-30",
-        "deprecated_reason": "Scheduled for retirement on DeepInfra on 2026-11-30."
-      }
-    },
-    {
       "model": "deepinfra/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B",
       "provider": "deepinfra",
       "mode": "chat",
@@ -3745,10 +3722,25 @@
       },
       "backendUrls": ["https://api.deepinfra.com/v1/openai/"],
       "additionalPricePerMillion": {
+        "input_tokens_price_per_million_high_context": 2.4,
+        "output_tokens_price_per_million_high_context": 12,
+        "cached_tokens_price_per_million_high_context": 0.48,
+        "input_tokens_price_per_million_high_context_2": 3,
+        "output_tokens_price_per_million_high_context_2": 15,
+        "cached_tokens_price_per_million_high_context_2": 0.6,
         "batch_input_tokens_price_per_million": 0.96,
-        "batch_output_tokens_price_per_million": 4.8
+        "batch_input_tokens_price_per_million_high_context": 1.92,
+        "batch_input_tokens_price_per_million_high_context_2": 2.4,
+        "batch_output_tokens_price_per_million": 4.8,
+        "batch_output_tokens_price_per_million_high_context": 9.6,
+        "batch_output_tokens_price_per_million_high_context_2": 12
       },
-      "limits": {},
+      "limits": {
+        "high_context": 32000,
+        "high_context_comparison": "gt",
+        "high_context_2": 128000,
+        "high_context_2_comparison": "gt"
+      },
       "metadata": {
         "source_url": "https://deepinfra.com/Qwen/Qwen3-Max",
         "description": "The latest flagship model in the Qwen family. State-of-the-art results across a comprehensive suite of benchmarks — including knowledge, reasoning, coding, instruction following, human preference alignment, agent tasks, and multilingual understanding.",
@@ -3776,10 +3768,25 @@
       },
       "backendUrls": ["https://api.deepinfra.com/v1/openai/"],
       "additionalPricePerMillion": {
+        "input_tokens_price_per_million_high_context": 2.4,
+        "output_tokens_price_per_million_high_context": 12,
+        "cached_tokens_price_per_million_high_context": 0.48,
+        "input_tokens_price_per_million_high_context_2": 3,
+        "output_tokens_price_per_million_high_context_2": 15,
+        "cached_tokens_price_per_million_high_context_2": 0.6,
         "batch_input_tokens_price_per_million": 0.96,
-        "batch_output_tokens_price_per_million": 4.8
+        "batch_input_tokens_price_per_million_high_context": 1.92,
+        "batch_input_tokens_price_per_million_high_context_2": 2.4,
+        "batch_output_tokens_price_per_million": 4.8,
+        "batch_output_tokens_price_per_million_high_context": 9.6,
+        "batch_output_tokens_price_per_million_high_context_2": 12
       },
-      "limits": {},
+      "limits": {
+        "high_context": 32000,
+        "high_context_comparison": "gt",
+        "high_context_2": 128000,
+        "high_context_2_comparison": "gt"
+      },
       "metadata": {
         "source_url": "https://deepinfra.com/Qwen/Qwen3-Max-Thinking",
         "description": "The latest flagship reasoning model in the Qwen3 family. Further enhanced by multiple innovations like adaptive tool-use and advanced test-time scaling techniques",
@@ -4229,10 +4236,25 @@
       },
       "backendUrls": ["https://api.deepinfra.com/v1/openai/"],
       "additionalPricePerMillion": {
+        "input_tokens_price_per_million_high_context": 5,
+        "output_tokens_price_per_million_high_context": 15,
+        "cached_tokens_price_per_million_high_context": 1,
+        "input_tokens_price_per_million_high_context_2": 6.25,
+        "output_tokens_price_per_million_high_context_2": 18.5,
+        "cached_tokens_price_per_million_high_context_2": 1.25,
         "batch_input_tokens_price_per_million": 2,
-        "batch_output_tokens_price_per_million": 6
+        "batch_input_tokens_price_per_million_high_context": 4,
+        "batch_input_tokens_price_per_million_high_context_2": 5,
+        "batch_output_tokens_price_per_million": 6,
+        "batch_output_tokens_price_per_million_high_context": 12,
+        "batch_output_tokens_price_per_million_high_context_2": 14.8
       },
-      "limits": {},
+      "limits": {
+        "high_context": 32000,
+        "high_context_comparison": "gt",
+        "high_context_2": 128000,
+        "high_context_2_comparison": "gt"
+      },
       "metadata": {
         "source_url": "https://deepinfra.com/Qwen/Qwen3.7-Max",
         "description": "The largest and most capable in the Qwen3.7 series. Qwen3.7 is a next‑generation flagship model designed for the agent‑centric.",
@@ -4446,7 +4468,7 @@
       "model": "deepinfra/Sao10K/L3-8B-Lunaris-v1-Turbo",
       "provider": "deepinfra",
       "mode": "chat",
-      "isEnabled": true,
+      "isEnabled": false,
       "updatedAt": "2026-03-17T08:24:05.000Z",
       "inputTokensPricePerMillion": "0.040",
       "outputTokensPricePerMillion": "0.050",
@@ -4472,14 +4494,17 @@
         "source_url": "https://deepinfra.com/Sao10K/L3-8B-Lunaris-v1-Turbo",
         "description": "",
         "display_name": "Sao10K/L3-8B-Lunaris-v1-Turbo",
-        "quantization": "fp8"
+        "quantization": "fp8",
+        "deprecated": true,
+        "retirement_date": "2026-12-01",
+        "deprecated_reason": "Scheduled for retirement on DeepInfra on 2026-12-01. Replacement: meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo."
       }
     },
     {
       "model": "deepinfra/Sao10K/L3.1-70B-Euryale-v2.2",
       "provider": "deepinfra",
       "mode": "chat",
-      "isEnabled": true,
+      "isEnabled": false,
       "updatedAt": "2026-03-17T08:24:05.000Z",
       "inputTokensPricePerMillion": "0.850",
       "outputTokensPricePerMillion": "0.850",
@@ -4505,7 +4530,10 @@
         "source_url": "https://deepinfra.com/Sao10K/L3.1-70B-Euryale-v2.2",
         "description": "Euryale 3.1 - 70B v2.2 is a model focused on creative roleplay from Sao10k",
         "display_name": "Sao10K/L3.1-70B-Euryale-v2.2",
-        "quantization": "fp8"
+        "quantization": "fp8",
+        "deprecated": true,
+        "retirement_date": "2026-12-01",
+        "deprecated_reason": "Scheduled for retirement on DeepInfra on 2026-12-01. Replacement: meta-llama/Llama-3.3-70B-Instruct-Turbo."
       }
     },
     {
@@ -4661,9 +4689,9 @@
       "provider": "deepinfra",
       "mode": "chat",
       "isEnabled": true,
-      "inputTokensPricePerMillion": "0.7089000000",
-      "outputTokensPricePerMillion": "2.1258500000",
-      "cachedTokensPricePerMillion": "0.0357000000",
+      "inputTokensPricePerMillion": "0.8340000000",
+      "outputTokensPricePerMillion": "2.5010000000",
+      "cachedTokensPricePerMillion": "0.0420000000",
       "cachingTokensPricePerMillion": null,
       "contextWindow": 1048576,
       "capabilities": [
@@ -4679,8 +4707,8 @@
       },
       "backendUrls": ["https://api.deepinfra.com/v1/openai/"],
       "additionalPricePerMillion": {
-        "batch_input_tokens_price_per_million": 0.56712,
-        "batch_output_tokens_price_per_million": 1.70068
+        "batch_input_tokens_price_per_million": 0.6672,
+        "batch_output_tokens_price_per_million": 2.0008
       },
       "limits": {
         "max_output_tokens": 131072
@@ -6659,10 +6687,6 @@
       },
       "backendUrls": ["https://api.deepinfra.com/v1/openai/"],
       "additionalPricePerMillion": {
-        "priority_input_tokens_price_per_million": 0.147,
-        "priority_output_tokens_price_per_million": 0.441,
-        "priority_cached_tokens_price_per_million": 0.00441,
-        "priority_caching_tokens_price_per_million": null,
         "flex_input_tokens_price_per_million": 0.0784,
         "flex_output_tokens_price_per_million": 0.2352,
         "flex_cached_tokens_price_per_million": 0.002352,
@@ -7277,7 +7301,10 @@
       "metadata": {
         "source_url": "https://deepinfra.com/stabilityai/sdxl-turbo",
         "display_name": "stabilityai/sdxl-turbo",
-        "description": "The SDXL Turbo model, developed by Stability AI, is an optimized, fast text-to-image generative model. It is a distilled version of SDXL 1.0, leveraging Adversarial Diffusion Distillation (ADD) to generate high-quality images in less steps."
+        "description": "The SDXL Turbo model, developed by Stability AI, is an optimized, fast text-to-image generative model. It is a distilled version of SDXL 1.0, leveraging Adversarial Diffusion Distillation (ADD) to generate high-quality images in less steps.",
+        "deprecated": true,
+        "retirement_date": "2026-12-01",
+        "deprecated_reason": "Scheduled for retirement on DeepInfra on 2026-12-01. Replacement: black-forest-labs/FLUX-1-schnell."
       }
     },
     {

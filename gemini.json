@@ -6,22 +6,22 @@
       "provider": "gemini",
       "mode": "chat",
       "isEnabled": true,
-      "inputTokensPricePerMillion": "2.0000000000",
-      "outputTokensPricePerMillion": "10.0000000000",
-      "cachedTokensPricePerMillion": "0.1000000000",
-      "cachingTokensPricePerMillion": "0.1000000000",
+      "inputTokensPricePerMillion": "4.0000000000",
+      "outputTokensPricePerMillion": "20.0000000000",
+      "cachedTokensPricePerMillion": "0.2000000000",
+      "cachingTokensPricePerMillion": "0.2000000000",
       "additionalPricePerMillion": {
         "grounding_google_search_per_thousand": 14,
         "grounding_google_maps_per_thousand": 14,
-        "batch_input_tokens_price_per_million": 1,
-        "batch_output_tokens_price_per_million": 5,
-        "batch_cached_tokens_price_per_million": 0.05,
-        "flex_input_tokens_price_per_million": 1,
-        "flex_output_tokens_price_per_million": 5,
-        "flex_cached_tokens_price_per_million": 0.05,
-        "priority_input_tokens_price_per_million": 3.6,
-        "priority_output_tokens_price_per_million": 18,
-        "priority_cached_tokens_price_per_million": 0.18
+        "batch_input_tokens_price_per_million": 2,
+        "batch_output_tokens_price_per_million": 10,
+        "batch_cached_tokens_price_per_million": 0.1,
+        "flex_input_tokens_price_per_million": 2,
+        "flex_output_tokens_price_per_million": 10,
+        "flex_cached_tokens_price_per_million": 0.1,
+        "priority_input_tokens_price_per_million": 7.2,
+        "priority_output_tokens_price_per_million": 36,
+        "priority_cached_tokens_price_per_million": 0.36
       },
       "contextWindow": 1048576,
       "capabilities": [
@@ -76,22 +76,22 @@
       "provider": "gemini",
       "mode": "chat",
       "isEnabled": true,
-      "inputTokensPricePerMillion": "2.0000000000",
-      "outputTokensPricePerMillion": "10.0000000000",
-      "cachedTokensPricePerMillion": "0.1000000000",
-      "cachingTokensPricePerMillion": "0.1000000000",
+      "inputTokensPricePerMillion": "4.0000000000",
+      "outputTokensPricePerMillion": "20.0000000000",
+      "cachedTokensPricePerMillion": "0.2000000000",
+      "cachingTokensPricePerMillion": "0.2000000000",
       "additionalPricePerMillion": {
         "grounding_google_search_per_thousand": 14,
         "grounding_google_maps_per_thousand": 14,
-        "batch_input_tokens_price_per_million": 1,
-        "batch_output_tokens_price_per_million": 5,
-        "batch_cached_tokens_price_per_million": 0.05,
-        "flex_input_tokens_price_per_million": 1,
-        "flex_output_tokens_price_per_million": 5,
-        "flex_cached_tokens_price_per_million": 0.05,
-        "priority_input_tokens_price_per_million": 3.6,
-        "priority_output_tokens_price_per_million": 18,
-        "priority_cached_tokens_price_per_million": 0.18
+        "batch_input_tokens_price_per_million": 2,
+        "batch_output_tokens_price_per_million": 10,
+        "batch_cached_tokens_price_per_million": 0.1,
+        "flex_input_tokens_price_per_million": 2,
+        "flex_output_tokens_price_per_million": 10,
+        "flex_cached_tokens_price_per_million": 0.1,
+        "priority_input_tokens_price_per_million": 7.2,
+        "priority_output_tokens_price_per_million": 36,
+        "priority_cached_tokens_price_per_million": 0.36
       },
       "contextWindow": 1048576,
       "capabilities": [
@@ -500,7 +500,13 @@
         "source_url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash",
         "description": "Gemini 3.6 Flash provides sustained frontier-level intelligence optimized for real-world tasks at a higher speed and lower cost. It excels at code generation, agentic execution, and spatial reasoning.",
         "display_name": "Gemini 3.6 Flash",
-        "release_date": "2026-07-21"
+        "release_date": "2026-07-21",
+        "reasoning_efforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high"
+        ]
       }
     },
     {
@@ -641,7 +647,13 @@
         "source_url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
         "description": "Google's fastest, most cost-effective Gemini 3.5 model for high-throughput execution.",
         "display_name": "Gemini 3.5 Flash-Lite",
-        "release_date": "2026-07-21"
+        "release_date": "2026-07-21",
+        "reasoning_efforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high"
+        ]
       }
     },
     {
@@ -720,7 +732,13 @@
         "display_name": "Gemini 3.1 Flash-Lite",
         "release_date": "2026-05-07",
         "deprecated": true,
-        "deprecated_reason": "Google lists May 7, 2027 as the earliest possible shutdown date. Replacement: gemini-3.5-flash-lite."
+        "deprecated_reason": "Google lists May 7, 2027 as the earliest possible shutdown date. Replacement: gemini-3.5-flash-lite.",
+        "reasoning_efforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high"
+        ]
       }
     },
     {
@@ -803,7 +821,12 @@
         "description": "Gemini 3.1 Pro Preview provides improved thinking, token efficiency, grounding, and reliable multi-step tool use for software engineering and agentic workflows.",
         "display_name": "Gemini 3.1 Pro Preview",
         "release_date": "2026-02-19",
-        "preview": true
+        "preview": true,
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high"
+        ]
       }
     },
     {
@@ -886,7 +909,12 @@
         "description": "Gemini 3.1 Pro Preview endpoint optimized to prioritize custom tools in agentic workflows that mix custom tools and bash.",
         "display_name": "Gemini 3.1 Pro Preview Custom Tools",
         "release_date": "2026-02-19",
-        "preview": true
+        "preview": true,
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high"
+        ]
       }
     },
     {
@@ -965,7 +993,13 @@
         "description": "Frontier-class performance rivaling larger models at a fraction of the cost.",
         "display_name": "Gemini 3 Flash Preview",
         "release_date": "2025-12-17",
-        "preview": true
+        "preview": true,
+        "reasoning_efforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high"
+        ]
       }
     },
     {
@@ -1115,7 +1149,11 @@
         "release_date": "2026-05-28",
         "deprecated": true,
         "deprecated_date": "2026-10-06",
-        "deprecated_reason": "Deprecated on October 6, 2026 with no shutdown date announced. Replacement: gemini-nano-banana-2.1."
+        "deprecated_reason": "Deprecated on October 6, 2026 with no shutdown date announced. Replacement: gemini-nano-banana-2.1.",
+        "reasoning_efforts": [
+          "minimal",
+          "high"
+        ]
       }
     },
     {
@@ -1256,7 +1294,7 @@
       "model": "gemini-2.5-pro",
       "provider": "gemini",
       "mode": "chat",
-      "isEnabled": true,
+      "isEnabled": false,
       "inputTokensPricePerMillion": "1.2500000000",
       "outputTokensPricePerMillion": "10.0000000000",
       "cachedTokensPricePerMillion": "0.1250000000",
@@ -1336,14 +1374,19 @@
         "deprecated": true,
         "deprecated_date": "2026-11-02",
         "retirement_date": "2026-12-01",
-        "deprecated_reason": "Deprecated on November 2, 2026. From December 1, 2026, Google routes API requests to gemini-3.8-flash at Gemini 3.8 Flash rates."
+        "deprecated_reason": "Deprecated on November 2, 2026. Retired on December 1, 2026: Google routes API requests to gemini-3.8-flash at Gemini 3.8 Flash rates.",
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high"
+        ]
       }
     },
     {
       "model": "gemini-2.5-flash",
       "provider": "gemini",
       "mode": "chat",
-      "isEnabled": true,
+      "isEnabled": false,
       "inputTokensPricePerMillion": "0.3000000000",
       "outputTokensPricePerMillion": "2.5000000000",
       "cachedTokensPricePerMillion": "0.0300000000",
@@ -1416,7 +1459,12 @@
         "deprecated": true,
         "deprecated_date": "2026-11-02",
         "retirement_date": "2026-12-01",
-        "deprecated_reason": "Deprecated on November 2, 2026. From December 1, 2026, Google routes API requests to gemini-3.5-flash-lite at Gemini 3.5 Flash-Lite rates."
+        "deprecated_reason": "Deprecated on November 2, 2026. Retired on December 1, 2026: Google routes API requests to gemini-3.5-flash-lite at Gemini 3.5 Flash-Lite rates.",
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high"
+        ]
       }
     },
     {
@@ -1494,7 +1542,12 @@
         "description": "The fastest and most budget-friendly multimodal model in the Gemini 2.5 family.",
         "display_name": "Gemini 2.5 Flash-Lite",
         "release_date": "2025-07-22",
-        "knowledge_cutoff": "2025-01-01"
+        "knowledge_cutoff": "2025-01-01",
+        "reasoning_efforts": [
+          "low",
+          "medium",
+          "high"
+        ]
       }
     },
     {
@@ -1731,7 +1784,13 @@
         "description": "Embodied reasoning model for robotics with video understanding, spatial reasoning, multi-step tool orchestration, and multi-robot collaboration.",
         "display_name": "Gemini Robotics ER 2 Preview",
         "release_date": "2026-07-30",
-        "preview": true
+        "preview": true,
+        "reasoning_efforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high"
+        ]
       }
     },
     {
@@ -1821,7 +1880,8 @@
         "preview": true,
         "deprecated": true,
         "retirement_date": "2026-07-28",
-        "deprecated_reason": "Shut down on July 28, 2026. Replacement: gemini-3.8-flash."
+        "deprecated_reason": "Shut down on July 28, 2026. Replacement: gemini-3.8-flash.",
+        "release_date": "2025-10-07"
       }
     }
   ]

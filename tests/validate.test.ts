@@ -172,6 +172,47 @@ CASES.push(
   ["unknown services remain rejected", mediaModel({ economy_input_tokens_price_per_million_audio: 0.5 }), true],
 )
 
+// A second input-length threshold, as DeepInfra publishes for Qwen3.7-Max:
+// one rate up to 32K, a higher rate up to 128K, and a third rate above 128K.
+const twoTiers = {
+  inputTokensPricePerMillion: "2.5", outputTokensPricePerMillion: "7.5", cachedTokensPricePerMillion: "0.5",
+  contextWindow: 256000, limits: { high_context: 32000, high_context_2: 128000 },
+  additionalPricePerMillion: {
+    input_tokens_price_per_million_high_context: 5,
+    output_tokens_price_per_million_high_context: 15,
+    cached_tokens_price_per_million_high_context: 1,
+    input_tokens_price_per_million_high_context_2: 6.25,
+    output_tokens_price_per_million_high_context_2: 18.5,
+    cached_tokens_price_per_million_high_context_2: 1.25,
+    batch_input_tokens_price_per_million: 2,
+    batch_output_tokens_price_per_million: 6,
+    batch_input_tokens_price_per_million_high_context: 4,
+    batch_output_tokens_price_per_million_high_context: 12,
+    batch_input_tokens_price_per_million_high_context_2: 5,
+    batch_output_tokens_price_per_million_high_context_2: 14.8,
+  } as Record<string, unknown>,
+}
+const twoTierPrices = (p: any) => ({ ...twoTiers, additionalPricePerMillion: { ...twoTiers.additionalPricePerMillion, ...p } })
+const twoTierFilter = (keep: (key: string) => boolean) => ({
+  ...twoTiers,
+  additionalPricePerMillion: Object.fromEntries(Object.entries(twoTiers.additionalPricePerMillion).filter(([k]) => keep(k))),
+})
+CASES.push(
+  ["two input-length thresholds", twoTiers, false],
+  ["a second threshold needs the first", { ...twoTiers, limits: { high_context_2: 128000 } }, true],
+  ["the second threshold must be above the first", { ...twoTiers, limits: { high_context: 32000, high_context_2: 32000 } }, true],
+  ["the second threshold must be reachable", { ...twoTiers, limits: { high_context: 32000, high_context_2: 256000 } }, true],
+  ["an inclusive second threshold reaches an equal ceiling", { ...twoTiers, limits: { high_context: 32000, high_context_2: 256000, high_context_2_comparison: "gte" } }, false],
+  ["invalid second comparison", { ...twoTiers, limits: { high_context: 32000, high_context_2: 128000, high_context_2_comparison: "ge" } }, true],
+  ["second-tier prices need a second threshold", { ...twoTiers, limits: { high_context: 32000 } }, true],
+  ["a second threshold needs second-tier prices", twoTierFilter(k => !k.endsWith("_high_context_2")), true],
+  ["a second-tier price cannot undercut the first tier", twoTierPrices({ input_tokens_price_per_million_high_context_2: 4 }), true],
+  ["a second-tier price needs its own first-tier price", twoTierFilter(k => k !== "cached_tokens_price_per_million_high_context"), true],
+  ["a second tier requires input and output cells", twoTierFilter(k => k !== "output_tokens_price_per_million_high_context_2"), true],
+  ["a service second tier compares with its own first tier", twoTierPrices({ batch_input_tokens_price_per_million_high_context_2: 3.9 }), true],
+  ["media rates keep a single threshold", twoTierPrices({ input_tokens_price_per_million_audio_high_context_2: 1 }), true],
+)
+
 let failed = 0
 for (const [name, record, shouldError] of CASES) {
   let errs: string[]

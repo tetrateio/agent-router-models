@@ -1,3 +1,15 @@
+*TARS Model Catalog Update — December 1, 2026*
+
+- *Added:* No new models.
+- *Retired:* Claude Sonnet 4.5 ended on Nov 30 on the Claude API and Google Cloud. Use Claude Sonnet 5.5. Fast mode for Claude Opus 4.8 also ended; the model stays available. GPT Image 1.5, GPT Image 1 mini, and chatgpt-image-latest retire Dec 1. Use GPT Image 2.6 Sunburst or Flare. Gemini 2.5 Pro and 2.5 Flash retire Dec 1 on the Gemini API; Google now sends their requests to Gemini 3.8 Flash and 3.5 Flash-Lite. DeepInfra retired Nemotron Content Safety 3.5 on Nov 30. L3 8B Lunaris v1 Turbo, L3.1 70B Euryale v2.2, and SDXL Turbo retire Dec 1.
+- *Deprecated:* No new deprecations. DeepInfra Granite 4.2 8B still retires Dec 3.
+- *Price changes:* Gemini 4 Carbon and Gemini 4 Argon now cost $4 / $20, on the Gemini API and Google Cloud. The GPT-5.6 Sol promotion ended, so it goes back to $5 / $30. The DeepInfra Hy4 promotion ended: $0.834 / $2.501. DeepInfra Qwen3.7-Max now shows its long-context prices: $2.50 / $7.50 up to 32K input tokens, $5 / $15 up to 128K, and $6.25 / $18.50 above. DeepInfra Seed 2.0 Pro and Code cost $0.50 / $3 up to 128K and $1 / $6 above.
+- *Other updates:* GPT Image 2.6 Sunburst and Flare now list custom sizes up to 3840 pixels per edge. DeepInfra DeepSeek-V4.1-Flash-1017 no longer offers Priority. The catalog can now record a second long-context price tier.
+
+Please move off retired models, and check deprecated models before their dates. See the [TARS model catalog](https://router.tetrate.ai/models/) for details.
+
+---
+
 *TARS Model Catalog Update — November 28, 2026*
 
 - *Added:* OpenAI GPT-6.2 Astra ($8 / $40, 1M context) and GPT-6.2 Sol ($2 / $10). Gemini 4 Neon ($3 / $15, 1M context) on the Gemini API. DeepInfra adds Qwen4 Max, Hy4, Hy4 Flash, Inkling 2 Mini, DaisyRose 27B, and LingSante 3.1 Air VL.
