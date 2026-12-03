@@ -16,7 +16,7 @@ function test(name: string, check: () => void) {
 }
 
 test("mixed modalities require all three capabilities", () => {
-  const record = { ...base, modalities: { input: ["text", "image", "audio", "video", "document"], output: ["text", "image", "audio"] } }
+  const record = { ...base, isEnabled: false, modalities: { input: ["text", "image", "audio", "video", "document"], output: ["text", "image", "audio"] } }
   assert.deepEqual(errors(record), [
     "modalities.input image requires the vision capability",
     "modalities.input audio requires the speech_recognition capability",
@@ -28,11 +28,56 @@ test("capability rules also apply to disabled records", () => {
   assert.equal(errors({ ...base, isEnabled: false, modalities: { input: ["audio"], output: ["image"] } }).length, 2)
 })
 test("output audio does not imply speech recognition", () => {
-  assert.deepEqual(errors({ ...base, modalities: { input: ["text"], output: ["audio"] } }), [])
+  assert.deepEqual(errors({ ...base, isEnabled: false, modalities: { input: ["text"], output: ["text", "audio"] } }), [])
 })
-test("embedding output and rerank mode are not rejected", () => {
+
+const NOT_ACCEPTED = "mode rerank is not accepted (chat, embedding, image_generation, responses); set isEnabled: false"
+const NO_TEXT_INPUT = "an enabled record needs text in modalities.input; set isEnabled: false"
+const NO_OUTPUT = "an enabled record needs text or image in modalities.output; set isEnabled: false"
+const NO_EMBEDDING_OUTPUT = "an enabled embedding record needs text, image, or embedding in modalities.output; set isEnabled: false"
+const AUDIO_OUTPUT = "modalities.output audio is not accepted; set isEnabled: false"
+const EMBEDDING_OUTPUT = "modalities.output embedding requires mode embedding; set isEnabled: false"
+test("every served mode may be enabled", () => {
+  for (const mode of ["chat", "responses", "image_generation"]) assert.deepEqual(errors({ ...base, mode }), [])
   assert.deepEqual(errors({ ...base, provider: "deepinfra", mode: "embedding", modalities: { input: ["text", "image"], output: ["embedding"] }, capabilities: ["vision"] }), [])
-  assert.deepEqual(errors({ ...base, provider: "deepinfra", mode: "rerank" }), [])
+})
+test("rerank is not an accepted mode, so it must be disabled", () => {
+  const rerank = { ...base, provider: "deepinfra", mode: "rerank", modalities: { input: ["text"], output: ["text"] } }
+  assert.deepEqual(errors(rerank), [NOT_ACCEPTED])
+  assert.deepEqual(errors({ ...rerank, isEnabled: undefined }), [NOT_ACCEPTED])
+  assert.deepEqual(errors({ ...rerank, isEnabled: false }), [])
+})
+test("an unknown mode is left to the structural validator", () => {
+  assert.deepEqual(errors({ ...base, mode: "completion" }), [])
+})
+test("an enabled record needs text input", () => {
+  const imageOnly = { ...base, modalities: { input: ["image"], output: ["text"] }, capabilities: ["vision"] }
+  assert.deepEqual(errors(imageOnly), [NO_TEXT_INPUT])
+  assert.deepEqual(errors({ ...imageOnly, isEnabled: false }), [])
+})
+test("an enabled record outputs text or image", () => {
+  assert.deepEqual(errors({ ...base, modalities: { input: ["text"], output: ["audio"] } }), [NO_OUTPUT])
+  assert.deepEqual(errors({ ...base, modalities: { input: ["text"], output: ["embedding"] } }), [NO_OUTPUT])
+  assert.deepEqual(errors({ ...base, modalities: { input: ["text"], output: [] } }), [NO_OUTPUT])
+  assert.deepEqual(errors({ ...base, isEnabled: false, modalities: { input: ["text"], output: ["audio"] } }), [])
+  assert.deepEqual(errors({ ...base, provider: "openai", mode: "image_generation", modalities: { input: ["text"], output: ["image"] }, capabilities: ["image_generation"] }), [])
+})
+test("audio output must be disabled even alongside text output", () => {
+  const mixed = { ...base, modalities: { input: ["text"], output: ["text", "audio"] } }
+  assert.deepEqual(errors(mixed), [AUDIO_OUTPUT])
+  assert.deepEqual(errors({ ...mixed, isEnabled: undefined }), [AUDIO_OUTPUT])
+  assert.deepEqual(errors({ ...mixed, isEnabled: false }), [])
+})
+test("an enabled embedding record may output embeddings instead", () => {
+  assert.deepEqual(errors({ ...base, mode: "embedding", modalities: { input: ["text"], output: ["embedding"] } }), [])
+  assert.deepEqual(errors({ ...base, mode: "embedding", modalities: { input: ["text"], output: ["text", "embedding"] } }), [])
+  assert.deepEqual(errors({ ...base, mode: "embedding", modalities: { input: ["text"], output: ["audio"] } }), [NO_EMBEDDING_OUTPUT])
+})
+test("embedding output alongside text requires embedding mode", () => {
+  const mixed = { ...base, modalities: { input: ["text"], output: ["text", "embedding"] } }
+  assert.deepEqual(errors(mixed), [EMBEDDING_OUTPUT])
+  assert.deepEqual(errors({ ...mixed, isEnabled: undefined }), [EMBEDDING_OUTPUT])
+  assert.deepEqual(errors({ ...mixed, isEnabled: false }), [])
 })
 test("legacy tool capabilities are rejected even beside tool_choice", () => {
   assert.deepEqual(errors({ ...base, capabilities: ["tool_choice", "function_calling", "parallel_function_calling"] }), [
@@ -44,21 +89,20 @@ test("legacy tool capabilities are rejected even beside tool_choice", () => {
 
 const toolCases: [string, string][] = [
   ["web_search_per_thousand_calls", "web_search"],
-  ["web_search_per_thousand_sources", "web_search"],
-  ["x_search_per_thousand_calls", "web_search"],
+  ["web_search_per_thousand_queries", "web_search"],
   ["x_search_per_thousand_posts", "web_search"],
   ["x_search_per_thousand_user_profiles", "web_search"],
-  ["grounding_google_search_per_thousand", "web_search"],
-  ["grounding_google_maps_per_thousand", "web_search"],
-  ["web_grounding_enterprise_per_thousand", "web_search"],
+  ["maps_search_per_thousand_prompts", "web_search"],
+  ["enterprise_web_search_per_thousand_prompts", "web_search"],
   ["code_execution_per_thousand_calls", "code_execution"],
   ["code_execution_per_hour", "code_execution"],
+  ["code_execution_per_gib_hour", "code_execution"],
   ["file_attachments_per_thousand_calls", "file_upload"],
 ]
-for (const [key, capability] of toolCases) for (const rate of [null, 0, 10]) {
-  test(`${key} at ${rate} requires its capability`, () => {
-    const record = { ...base, additionalPricePerMillion: { [key]: rate } }
-    assert.deepEqual(errors(record), [`${key} requires the ${capability} capability`])
+for (const [key, capability] of toolCases) for (const rate of [null, "0", "10"]) {
+  test(`tools.${key} at ${rate} requires its capability`, () => {
+    const record = { ...base, additionalPricePerMillion: { tools: { [key]: rate } } }
+    assert.deepEqual(errors(record), [`tools.${key} requires the ${capability} capability`])
     assert.deepEqual(errors({ ...record, capabilities: [capability] }), [])
   })
 }
@@ -66,10 +110,10 @@ test("an omitted tool price adds no capability requirement", () => {
   assert.deepEqual(errors({ ...base, additionalPricePerMillion: {} }), [])
 })
 test("customer-data search does not invent unrelated capabilities", () => {
-  assert.deepEqual(errors({ ...base, additionalPricePerMillion: { collections_search_per_thousand_calls: 0, grounding_your_data_per_thousand: null } }), [])
+  assert.deepEqual(errors({ ...base, additionalPricePerMillion: { tools: { file_search_per_thousand_calls: "0", file_search_per_thousand_prompts: null } } }), [])
 })
 test("all tool violations are reported together", () => {
-  assert.equal(errors({ ...base, additionalPricePerMillion: { web_search_per_thousand_calls: 0, code_execution_per_hour: null, file_attachments_per_thousand_calls: 2 } }).length, 3)
+  assert.equal(errors({ ...base, additionalPricePerMillion: { tools: { web_search_per_thousand_calls: "0", code_execution_per_hour: null, file_attachments_per_thousand_calls: "2" } } }).length, 3)
 })
 
 const imageSignals = [
@@ -114,17 +158,17 @@ test("future retirement remains enabled", () => {
 test("image allowlist does not override retirement", () => {
   assert.match(errors({ ...base, mode: "image_generation", metadata: { retirement_date: AS_OF } })[0], /set isEnabled: false/)
 })
-for (const date of ["2026-02-29", "1900-02-29", "2026-04-31", "2026-00-10", "2026-13-01", "2026-01-00", "2026-9-14", "2026-09-14T00:00:00Z", " 2026-09-14", "not sooner than 2026-09-14", 20260914, false]) {
-  test(`invalid hard retirement ${JSON.stringify(date)} is rejected even when disabled`, () => {
-    assert.deepEqual(errors({ ...base, isEnabled: false, metadata: { retirement_date: date } }), ["metadata.retirement_date must be a valid YYYY-MM-DD calendar date"])
+for (const date of ["", "2026-02-29", "1900-02-29", "2026-04-31", "2026-9-14", "2026-09-14T00:00:00Z", " 2026-09-14", "not sooner than 2026-09-14", 20260914, false]) {
+  test(`invalid retirement_date ${JSON.stringify(date)} sets no cutoff (the record validator rejects it)`, () => {
+    assert.deepEqual(errors({ ...base, metadata: { retirement_date: date } }), [])
   })
 }
 test("valid leap days are accepted without Date rollover", () => {
   for (const date of ["2000-02-29", "2024-02-29"])
     assert.deepEqual(errors({ ...base, isEnabled: false, metadata: { retirement_date: date } }), [])
 })
-test("empty dates and tentative prose do not manufacture a hard cutoff", () => {
-  for (const date of [undefined, null, ""])
+test("omitted or null retirement_date does not manufacture a hard cutoff", () => {
+  for (const date of [undefined, null])
     assert.deepEqual(errors({ ...base, metadata: { retirement_date: date, deprecated: true, deprecated_reason: "Not sooner than September 14, 2026" } }), [])
 })
 test("invalid asOf cannot silently bypass retirement", () => {

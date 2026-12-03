@@ -1,3 +1,154 @@
+# 2026-12-03 TARS MODEL UPDATE
+
+This update redesigns and simplifies the pricing, limits, and metadata schema of all eight provider catalogs. It tightens validation, generates a JSON Schema from the schema source, adds CI checks, and fixes older data problems. All 545 model records move to the new schema, and the `1.0` file envelope stays the same for the Agent Router and its dashboard. Price keys follow fixed patterns, so a new tier, cache time, tool, or unit is one word in one list. The update also records OpenAI's 12-hour cache writes, Ultrafast and Background tiers, and container memory price, along with replacement models and request-size limits. Prices and lifecycle facts added here come from official pages re-read on December 3, 2026.
+
+## New Models:
+
+There are no new models.
+
+## Price Changes:
+
+- [DeepInfra] Five models that already published a 5-minute prompt-cache write price now also record that price as their top-level cache-write rate: DeepSeek-V4-Flash ($0.1125), Kimi-K2.7-Code ($0.85), Kimi-K3 ($3.5625), NVIDIA Nemotron-3-Ultra-550B-A55B ($0.625), and GLM-5.2 ($0.703125) per million tokens. No provider prices changed.
+- [OpenAI] Ten models now record the published 12-hour cache-write price beside the 30-minute one: `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6-astra`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6-luna`, `gpt-6-sol`, `gpt-5.6-sol`, `gpt-5.6-terra`, and `gpt-5.6-luna`. Each model has it in every tier it offers, for short and long (>272K) prompts: Standard, Batch, and Fast mode on all 10, Flex on 8 (not GPT-6.2 Astra or GPT-6.2 Sol), Ultrafast on 2, and Background on 4. That is 96 prices. The 12-hour write is double the 30-minute write. Disabled `gpt-6-cyber` records $50 for short and $100 for long prompts, and disabled `gpt-5.6-cyber` records $31.25.
+- [OpenAI] GPT-6 Astra and GPT-6.1 Sol add the Ultrafast tier (`service_tier: "ultrafast"`) at 6 times Standard: $60 input, $6 cached input, $75 30-minute write, $150 12-hour write, and $300 output per million tokens for GPT-6 Astra, and $12, $0.60, $15, $30, and $60 for GPT-6.1 Sol. Above 272K input tokens, input, cached input, and both cache writes double, and output rises 1.5 times, to $450 and $90.
+- [OpenAI] GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, and GPT-6 Luna add discounted Background completion windows: 30% below Standard for the 2-hour window and 40% below Standard for the 8-hour window. OpenAI publishes only the percentages, so the catalog stores the exact products of every Standard token rate, including the >272K tier. For example, GPT-6 Luna input costs $0.07 (2-hour) and $0.06 (8-hour) per million tokens.
+- [OpenAI] All 42 Responses models with code execution record container memory at $0.09 per GiB-hour, from the published $0.03 per GB per 20-minute session. OpenAI defines GB as 2^30 bytes.
+- [OpenAI] `gpt-6-cyber` now publishes a long-context cache-write price: $50 (30-minute) and $100 (12-hour) per million tokens above 272K input tokens. That long-prompt price was previously unpublished.
+- [Vertex] Google now prices Grounding with Google Search for Gemini Robotics ER 2 Preview (`vertex/gemini-robotics-er-2-preview`) at $14 per 1,000 search queries. That price was previously unpublished.
+
+## Deprecated Models:
+
+- [OpenAI] OpenAI now names GPT-6.2 Sol (`gpt-6.2-sol`), not GPT-6.1 Sol, as the replacement for `gpt-5`, `gpt-5-pro`, `o3`, and `o3-pro` (with `reasoning.mode: pro` for the two Pro models). Their shutdown date stays December 11, 2026. Their deprecation notices now say so.
+
+## Retired Models:
+
+- [DeepInfra] Granite 4.2 8B (`ibm-granite/granite-4.2-8b`) reached its scheduled retirement date on December 3, 2026, and is now disabled. Replacement: `Qwen/Qwen3.5-9B`.
+
+## Other Updates:
+
+- [All] Long-context pricing, service tiers (Batch, Flex, Fast mode, and Priority), media rates, image-token and per-image prices, tool charges, and regional multipliers now use one structured format that supports any number of context brackets. Every price is a decimal string, as the top-level token prices already were.
+- [DeepInfra] Four rerank models are now disabled: `nvidia/llama-nemotron-rerank-vl-1b-v2`, `Qwen/Qwen3-Reranker-0.6B`, `Qwen/Qwen3-Reranker-4B`, and `Qwen/Qwen3-Reranker-8B`. The catalog accepts only chat, embedding, image generation, and Responses models.
+- [Vertex] Gemini 3 Flash Preview (`vertex/gemini-3-flash-preview`) is now disabled. Google's Vertex pricing table, read on December 3, 2026, still lists only its input prices ($0.50 for text, image, and video, and $1 for audio per million tokens) and no Standard output price, so it has no billable output price. It returns when Google publishes the price. The Gemini API record `gemini-3-flash-preview` is unchanged.
+- [Vertex/VertexAnthropic] Removed a deployment-specific project setting from the Vertex entries in `providers.json`. Each deployment sets its own project.
+- [Anthropic/OpenAI] Ten deprecated records now name their replacement model, which the router returns in its reply for a retired model: `claude-opus-4-5` and `claude-opus-4-5-20251101` → `claude-opus-5-5`; `claude-sonnet-4-5` and `claude-sonnet-4-5-20250929` → `claude-sonnet-5-5`; `gpt-5-nano` → `gpt-6-luna`; `gpt-5-mini` → `gpt-6.1-terra`; and `gpt-5`, `gpt-5-pro`, `o3`, and `o3-pro` → `gpt-6.2-sol`.
+- [Anthropic/Vertex] Records now carry the published request-size limit: 128 MB on all 29 Anthropic records (Messages and Token Counting), and 500 MiB compressed on the 24 Vertex Gemini records whose model page lists the GenerateContent input size limit.
+
+## Notes:
+
+### Corrections to earlier updates
+
+- [DeepInfra] Fixed 8 service blocks (`flex`/`priority` on 4 models) that contradicted themselves with `cache_write: null` beside a numeric 5-minute cache-write rate, and corrected retired `Qwen/Qwen3-235B-A22B-Thinking-2507`'s `deprecated_date` from `2026-08-25` to `2026-08-24` (matching its `retirement_date`).
+- [OpenAI] Fixed 7 older image-generation records (`dall-e-2`, `dall-e-3`, `gpt-image-1`, `gpt-image-1-mini`, `gpt-image-1.5`, `gpt-image-2`, `chatgpt-image-latest`) whose `backendUrls` used the relative path `/v1/images/generations` instead of `https://api.openai.com/v1/images/generations`. Removed stale `limits.max_input_tokens: 272000` from 4 retired `gpt-5*-chat-latest` records whose `contextWindow` is `128000`.
+- [Anthropic] Removed 6 dead `metadata.fallback_policies` pointers on disabled Claude 4.0 and 4.1 records targeting removed `vertexanthropic` models (`claude-opus-4`, `claude-sonnet-4`, `claude-opus-4-1`). The same 6 records also drop `metadata.provider_override: "autofallback"`, which means nothing without fallback targets. Catalog sync merges `metadata`, so data synced earlier can keep both keys.
+- [Vertex] Removed empty-string `metadata.retirement_date`, `metadata.deprecated_date`, and `metadata.deprecated_reason` values from 4 records. Catalog sync merges `metadata`, so data synced earlier can keep the old values.
+
+### Follow-up work
+
+- [OpenAI] Drift left for the next full refresh: the deprecations page now names `gpt-6.2-sol` as the replacement for `gpt-5.3-codex` and `gpt-5.1` (the records say `gpt-6-sol`), and lists new deprecations of `gpt-realtime-2` and `gpt-live-1` (shutdown June 1, 2027), which have no catalog records.
+- [Vertex] Drift left for the next full refresh: the Gemini Embedding price row now reads per 1,000 tokens instead of per 1,000 count.
+- [OpenAI] GPT-6.2 Astra and GPT-6.2 Sol Ultrafast stay out of the catalog: 3 times Standard through February 28, 2027, then 6 times, and available with US data residency only.
+- [OpenAI] Containers bill in 20-minute session blocks, by the minute with a 5-minute minimum; `code_execution_per_gib_hour` records the memory rate only. File search ($2.50 per 1,000 calls, Responses API only), file storage ($0.10 per GiB-day after 1 GiB free), ChatKit storage, and the fixed 8,000-token search-content block for `gpt-4o-mini` and `gpt-4.1-mini` web search have no record field yet; OpenAI `file_search_per_thousand_calls` values wait for the next refresh, on Responses records whose model page lists File search.
+- [Gemini/Vertex] Notes without a field: the Gemini API grounding allowances (5,000 free search requests per month across Gemini 3 and newer, a 1,500-requests-per-day default cap, and 1,500 free grounded prompts per day on Gemini 2.5), the Gemini 4 >32K completion billing rule, tuned endpoints at 1.5 times, and the invite-only Contributor tier, which is an account state rather than a per-request tier.
+- [xAI] The $0.05 usage-guideline violation fee per request has no field.
+- [DeepInfra/Groq] DeepInfra image units (disabled records), DeepInfra `zdr` pricing, regional residency availability, and Groq Compound routing pricing have no field. No checked provider page publishes marginal long-context billing or per-source web search pricing.
+- [Vertex] Re-enable `vertex/gemini-3-flash-preview` when Google's Vertex pricing table publishes its Standard output price.
+- [VertexAnthropic] 15 model names are also in `anthropic.json`. A `replaced_by` value names a model without its provider, so each shared name must keep meaning the same model in both files.
+
+### Schema and catalog changes
+
+- [Schema] Checked the contract against the Agent Router and its dashboard (2026-12-03). Neither needs a code change: both keep reading envelope `"version": "1.0"`, the camelCase record fields, and every enum value the catalogs use. [docs/consumers.md](docs/consumers.md#stable-keys) lists the keys the router reads.
+- [Schema] Every price and multiplier inside `additionalPricePerMillion` is now a decimal string, matching the top-level prices. Before this update, that section held 2,790 JSON numbers, 48 of them multipliers. This includes the image prices on all 26 records that publish Standard image prices: 22 in `image_tokens` and 18 in `image_generation`. Catalog sync compares prices by value (`8` equals `"8"`), so a change of JSON type alone does not reach data synced earlier; four OpenAI image records (`gpt-image-2.6-sunburst`, `gpt-image-2.6-flare`, `dall-e-2`, and `dall-e-3`) only changed value types in `additionalPricePerMillion`.
+- [Schema] `additionalPricePerMillion` has seven closed sections: `rates`, `image_tokens`, `image_generation`, self-contained `context_tiers`, `services` (each tier with the first four sections), `tools`, and `multipliers`. Service image-token rates were prefixed keys inside the one `image_tokens` object, such as `batch_input_image_tokens_price_per_million`. They now sit in `services.<tier>.image_tokens`. The flat `input_image_per_million_tokens` key on 4 embedding records moved into `image_tokens`. That makes 49 `image_tokens` blocks, all with the three stable key names: `input_image_tokens_price_per_million`, `output_image_tokens_price_per_million`, and `cached_input_image_tokens_price_per_million`. `image_generation` qualities are the five stable ones: `low`, `medium`, `high`, `standard`, and `hd`.
+- [Schema] Removed unused contract surface: `context_tiers[].application` (every tier applies to the whole request), the `deferred` service tier, `tools.web_search_per_thousand_sources`, the `assistant_prefill` and `video_generation` capabilities, the `code` and `video` output modalities, the `audio_speech`, `audio_transcription`, `completion`, and `moderation` modes, and `metadata.max_cost_per_request`. No record used them.
+- [Schema] Removed `metadata.launch_stage` from 77 records. It repeated `deprecated` and `preview`. The one Experimental record now sets `preview: true`.
+- [Schema] Cache writes at the provider's default cache time now use only `cachingTokensPricePerMillion` (Standard) and `cache_write` (services and context tiers). The old `caching_5m_per_million` keys (111 cells on 49 records) are gone: 82 repeated an equal price and were dropped, 13 filled a `null` beside them (the 5 DeepInfra top-level writes and the 8 DeepInfra service blocks above), and 16 were the only cache-write key in their block and became `cache_write`. `caching_1h_per_million` became `cache_write_1h`.
+- [Schema] Dropped 64 `output: null` cells from service blocks of models that output no text: 59 on embedding records and 5 on OpenAI image Batch blocks (`gpt-image-1`, `gpt-image-1-mini`, `gpt-image-2`, `gpt-image-2.5-sunburst`, and `gpt-image-2.5-flare`). Empty sections are now left out: `additionalPricePerMillion: {}` on 157 records (158 were empty, and `o1-mini` gained a tool price), and `limits: {}` on 211 records (202 were empty, and 9 became empty when `high_context*` moved into `context_tiers`). `vertex/gemini-2.5-flash`'s context tier is now self-contained.
+- [Schema] Closed `limits` and `metadata`. Moved the `high_context*` limits into `context_tiers`, removed `limits.extra` and promoted its `min_cacheable_prompt_tokens` and `tool_use_system_prompt_tokens`, merged `max_input_images` into `max_images_per_prompt`, and renamed `steps_num_*` to `num_inference_steps_*`. Removed `updatedAt` from 106 DeepInfra records and a stray `totalCount` from `groq.json`. Data synced before this update can keep removed keys, such as `high_context*` and `launch_stage`. In particular, 42 records will keep dropped `limits` keys in synced data until another `limits` key is added or changed: 9 records whose `limits` became empty when `high_context*` moved (`deepinfra/ByteDance/Seed-2.0-code`, `deepinfra/ByteDance/Seed-2.0-pro`, `deepinfra/Qwen/Qwen3-Max`, `deepinfra/Qwen/Qwen3-Max-Thinking`, `deepinfra/Qwen/Qwen3.7-Max`, `vertex/xai/grok-4.20-non-reasoning`, `vertex/xai/grok-4.20-reasoning`, `vertex/xai/grok-4.6`, and `vertex/xai/grok-4.7`), and 33 records whose non-empty `limits` only dropped keys (29 dropping `high_context*` across Gemini, OpenAI, Vertex, VertexAnthropic, and xAI, plus the 4 retired `gpt-5*-chat-latest` records dropping `max_input_tokens: 272000`). Readers should ignore keys that [docs/schema.md](docs/schema.md) does not define; [docs/consumers.md](docs/consumers.md#how-sync-treats-changes) explains why they can stay.
+- [Schema] Price keys now follow fixed patterns built from short word lists in `schemas/models.ts`. The generator writes each pattern into `catalog.schema.json` as `patternProperties`. A new tier, cache time, tool, or unit is one word in one list, and a misspelled key fails the JSON Schema:
+  - A duration (1 to 59 minutes, or whole hours: `5m`, `1h`, `12h`) sets cache times and completion windows: `cache_write_1h`, `cache_write_12h`, `background_2h`.
+  - Token-rate keys are `[<medium>_]input`, `[<medium>_]cached_input`, `[<medium>_]cache_write[_<duration>]`, `output`, and `audio_output`, with the media taken from the input modalities (`audio`, `document`, `video`).
+  - Service tiers are `batch`, `flex`, `fast_mode`, `priority`, and the new `ultrafast`, plus `background_<duration>`.
+  - Tool keys are `<tool>_per_<unit>` over 7 brand-free tools and 8 units, and each tool names the capability it requires.
+  - `RANGE_LIMITS` derives the `<subject>_minimum`, `_default`, and `_maximum` limits; `max_request_size_mb` is new.
+  - `PROVIDERS` is gone: `providers.json` is the provider list, and `provider` matches the router's `^[a-z0-9]+$`.
+  - `metadata.replaced_by` is new.
+- [Schema] Renamed keys in `additionalPricePerMillion`. The public model API returns this section under the key `additionalPricePer1M`, so its key names change too. [Renamed keys](#renamed-keys) lists every old key and its new name. The main changes:
+  - Service tiers moved from key prefixes (`batch_`, `flex_`, `fast_mode_`, `priority_`) into `services.<tier>`, and long-prompt prices moved from `_high_context` suffixes into `context_tiers`.
+  - Each Gemini and Vertex grounding key now names the unit its page bills by, so one key no longer hides two or three billing units. That is 103 grounding cells on 44 records.
+  - xAI `collections_search_per_thousand_calls` became `file_search_per_thousand_calls`, because xAI lists `collections_search` and `file_search` as one tool. The 7 `x_search_per_thousand_calls: null` entries are removed.
+  - Three flat multiplier keys became `multipliers.regional_processing_uplift`: `inference_geo_us_multiplier` (15 Anthropic records), `non_global_endpoint_multiplier` (15 Vertex records), and `regional_processing_uplift_multiplier` (16 OpenAI and 2 xAI records). That is 48 keys. Every provider publishes one 10% regional surcharge; [docs/schema.md](docs/schema.md#multipliers) names each provider's trigger.
+
+  A renamed key is a new key, so catalog sync stores the section again with the new names.
+- [Tooling] `bun scripts/check.ts` runs every check, and CI runs the same script. It checks that the generated JSON Schema matches `schemas/models.ts`, validates every catalog against that JSON Schema, fails on a repeated JSON key in a catalog or `providers.json`, and runs the tests, the validator, and the type check. It installs the pinned versions of the tools it uses. CI pins Bun, runs with read-only permissions, and also runs daily, so a record whose `retirement_date` has passed fails without waiting for another change.
+- [Tooling] New validator rules:
+  - Prices are decimal strings with no leading zeros, and multipliers are decimal strings in `[1, 100]` (never `null`). Integer limits and `contextWindow` fit int32. Limits are at least 1, except `num_inference_steps_minimum`, which may be 0. `embedding_dimensions` is a nonempty list of unique positive integers, and ratios have positive integers on both sides. Dates are real calendar dates, and URLs start with a lowercase `https://`.
+  - Standard `image_generation` prices and the `image_tokens` input and output prices are never `null`. An unpublished one is left out.
+  - Long-prompt tiers go up by the first prompt size each one covers: `"gt"` 100 covers 101 tokens and up, and `"gte"` 100 covers 100 and up.
+  - Range limits are in order (minimum ≤ default ≤ maximum), and each duration has one spelling.
+  - An enabled record uses the `chat`, `embedding`, `image_generation`, or `responses` mode. It takes text input, outputs text or image (never audio, even alongside text; an `embedding` record may output embeddings instead), and has at least one `backendUrls` entry.
+  - Metadata lists (`aliases`, `fallback_policies`, `regions`, `reasoning_efforts`) and `options` are nonempty with unique nonempty entries. `provider_override: "autofallback"` and `fallback_policies` appear together, and a record does not list itself as a fallback.
+  - `replaced_by` names another model in the same file, on a deprecated or retiring record. The replacement retires later when both have dates, and replacements never loop back.
+  - Every provider in `providers.json` has an `https://` `apiBaseUrl`, RFC 3339 date-time (or `null`) `createdAt`/`updatedAt` timestamps when present, and metadata of the types readers expect, and every root `*.json` file is registered there.
+- [Tooling] `tests/grammar.test.ts` checks that every key parses, that every word in the lists and every limit and metadata field is used by some record, and that every single-character typo of a key is rejected outside its duration. `schemas/models.ts` keys limits and metadata by value kind, so the validator and `scripts/generate-schema.ts` share one table instead of repeating each field. Added `.github/workflows/validate.yml`.
+- [Docs/Skills] Split the docs by reader: `docs/schema.md` (the rules, formerly `docs/pricing.md`), `docs/decisions.md` (why the schema looks this way), and `docs/consumers.md` (what readers rely on, and how to price a request). Added `scripts/check.ts`, which runs every check, and CI now runs it. Moved `jsonfmt.ts` from the skill folder to `scripts/`, and the announcement drafts to `announcements/`. Rewrote `README.md`, removed `CLAUDE.md` in favor of shared `AGENTS.md`, and symlinked `.claude/skills/update-models` to `../../.agents/skills/update-models`.
+
+#### Renamed keys
+
+Every key in `additionalPricePerMillion` and `limits` whose name changed in this update. Old keys were flat. In the patterns below, `<tier>` is `batch`, `flex`, `fast_mode`, or `priority`, and `<rate>` is a rate name from the second table.
+
+| Old key | New key |
+| --- | --- |
+| `<rate>` (Standard) | `rates.<new rate>`, or the top-level price for `input`, `output`, `cached_input`, and `cache_write` |
+| `<rate>_high_context` | `context_tiers[0].rates.<new rate>` |
+| `<rate>_high_context_2` | `context_tiers[1].rates.<new rate>` |
+| `<tier>_<rate>` | `services.<tier>.rates.<new rate>` |
+| `<tier>_<rate>_high_context` | `services.<tier>.context_tiers[0].rates.<new rate>` |
+| `<tier>_<rate>_high_context_2` | `services.<tier>.context_tiers[1].rates.<new rate>` |
+| `image_tokens.<tier>_<key>` | `services.<tier>.image_tokens.<key>` |
+| `input_image_per_million_tokens` | `image_tokens.input_image_tokens_price_per_million` |
+| `<tier>_input_image_per_million_tokens` | `services.<tier>.image_tokens.input_image_tokens_price_per_million` |
+| `<tier>_image_generation` | `services.<tier>.image_generation` |
+| `image_tokens.<key>` and `image_generation` (Standard) | Unchanged |
+| `code_execution_per_hour`, `code_execution_per_thousand_calls`, `file_attachments_per_thousand_calls`, `web_search_per_thousand_calls`, `x_search_per_thousand_posts`, `x_search_per_thousand_user_profiles` | `tools.<same key>` |
+| `grounding_google_search_per_thousand` | `tools.web_search_per_thousand_requests` (Gemini API, Gemini 3 and later), `tools.web_search_per_thousand_queries` (Vertex, Gemini 3 and later), or `tools.web_search_per_thousand_prompts` (Gemini 2.5) |
+| `grounding_google_maps_per_thousand` | `tools.maps_search_per_thousand_queries` (Gemini 3 and later) or `tools.maps_search_per_thousand_prompts` (Gemini 2.5) |
+| `web_grounding_enterprise_per_thousand` | `tools.enterprise_web_search_per_thousand_prompts` |
+| `grounding_your_data_per_thousand` | `tools.file_search_per_thousand_prompts` (Gemini 3 and later) or `tools.file_search_per_thousand_requests` (Gemini 2.5) |
+| `collections_search_per_thousand_calls` (xAI) | `tools.file_search_per_thousand_calls` |
+| `x_search_per_thousand_calls` (xAI, all `null`) | Removed |
+| `inference_geo_us_multiplier`, `non_global_endpoint_multiplier`, `regional_processing_uplift_multiplier` | `multipliers.regional_processing_uplift` |
+
+| Old rate name | New rate name |
+| --- | --- |
+| `input_tokens_price_per_million` | `input` |
+| `output_tokens_price_per_million` | `output` |
+| `cached_tokens_price_per_million` | `cached_input` |
+| `caching_tokens_price_per_million`, `caching_5m_per_million` | `cache_write` |
+| `caching_1h_per_million` | `cache_write_1h` |
+| `caching_storage_per_million_per_hour` | `cache_storage_per_hour` |
+| `input_tokens_price_per_million_audio`, `input_audio_per_million_tokens` | `audio_input` |
+| `cached_tokens_price_per_million_audio` | `audio_cached_input` |
+| `caching_tokens_price_per_million_audio` | `audio_cache_write` |
+| `output_tokens_price_per_million_audio` | `audio_output` |
+| `input_video_per_million_tokens` | `video_input` |
+| `input_image_price_per_image` | `input_image` |
+
+| Old `limits` key | New key |
+| --- | --- |
+| `high_context`, `high_context_comparison` | `threshold` and `comparison` of `additionalPricePerMillion.context_tiers[0]`, and of each service's `context_tiers[0]`. A missing comparison was `"gt"`. |
+| `high_context_2`, `high_context_2_comparison` | The same keys in `context_tiers[1]` |
+| `extra.min_cacheable_prompt_tokens` | `min_cacheable_prompt_tokens` |
+| `extra.tool_use_system_prompt_tokens` | `tool_use_system_prompt_tokens` |
+| `max_input_images` | `max_images_per_prompt` |
+| `steps_num_minimum`, `steps_num_maximum` | `num_inference_steps_minimum`, `num_inference_steps_maximum` |
+
+### Sources and coverage
+
+- [All] Every price, limit, and replacement added in this update was re-read live on December 3, 2026 from the official pages: OpenAI pricing, deprecations, Background, and Ultrafast guides; Anthropic API overview and model deprecations; Gemini API pricing; Google Cloud generative AI pricing and the 27 Vertex Gemini model pages; and xAI pricing. Every existing rate beside an added one matched the live page, except the drift fixed above (`gpt-6-cyber`, `vertex/gemini-robotics-er-2-preview`, and the four OpenAI replacements).
+- [OpenAI] Background prices are computed from the published 30% (2-hour) and 40% (8-hour) discounts below Standard. Background requests use `background: true` with `background_options.completion_window`, Standard processing, and no streaming.
+
+---
+
 # 2026-12-01 TARS MODEL UPDATE
 
 This update covers all eight catalogs. The run read the provider change feeds from November 28 to December 1, 2026, and compared every record with its provider. It also adds a second long-context price tier to the catalog format. The catalogs now contain 545 records.
@@ -74,7 +225,7 @@ There are no new deprecations.
 - [Gemini] Google gives no time zone for the December 1 changes. If it means Pacific time, the old Gemini 4 prices and the Gemini 2.5 models applied until 08:00 UTC on December 1.
 - [Gemini] The invite-only Contributor tier (Gemini 4 Argon at $1 and $5, Gemini 4 Hydrogen at $0.75 and $3.75) has no catalog field. The earlier Gemini 2.5 Flash Image and Gemini 3 Pro Image conflicts stay open.
 - [Vertex] DeepSeek-V4.1-Flash (`deepseek-v4.1-flash-maas`) was "available until at least November 28, 2026". It is still listed with no deprecation notice, so it stays enabled.
-- [Vertex] Gemini 4 Carbon, Argon, and their cyber variants now support a Deferred tier on the global endpoint. The catalog has no field for it.
+- [Vertex] Gemini 4 Carbon, Argon, and their cyber variants now support a Deferred tier. Deferred is on the Interactions API, global endpoint; the catalog records GenerateContent, so it has no field for it.
 - [Groq] Groq's page for `openai/gpt-oss-safeguard-20b` mentions reasoning effort and code execution, but the reasoning and code execution pages name only GPT-OSS 20B and 120B. The record has neither. Groq tool prices remain unverifiable because groq.com/pricing has no price table.
 - [DeepInfra] Six enabled embedding records have the OpenAI endpoint and Batch prices, but their index tags lack `openai`: `google/embeddinggemma-2`, `nvidia/Nemotron-3-Embed-1B-BF16`, `nvidia/Nemotron-3-Embed-1B-NVFP4`, `nvidia/Nemotron-3-Embed-8B`, `nvidia/Nemotron-3.5-Embed-1B-BF16`, and `nvidia/Nemotron-3.5-Embed-8B-BF16`. A live request to `/v1/openai/embeddings` should confirm them. On the user's decision, the records stay enabled until then.
 - [Anthropic] Twelve records have a `source_url` that now redirects or points to the general models page. Several Claude 4.x fallbacks name Vertex records that are disabled or absent. Both are catalog hygiene; no request breaks.
@@ -2193,7 +2344,7 @@ Prices are USD per million tokens. Other new pricing cells record existing provi
 - [All] The image policy matches image-generation mode, image output, or the image-generation capability. Image input or `vision` alone does not trigger it. Eligible providers still require valid prices, endpoints, and lifecycle status.
 - [DeepInfra] Disabled the 24 image generators that remained enabled. [Vertex] Disabled `gemini-3-pro-image`, `gemini-3.1-flash-image`, `gemini-3.1-flash-lite-image`, and `gemini-2.5-flash-image`. Their direct Gemini records remain enabled.
 - [All] Added `input_image_price_per_image` in USD per processed input image. Numeric values, including zero, qualify as published inference prices. The field requires image input and `vision`, but does not enable a model. Null token prices do not mean free inference.
-- [All] Added closed service fields for audio, embedding media, cache storage, processed images, image tokens, and generated images. Existing field names, units, zero values, null values, and omissions retain their meanings. The [pricing contract](docs/pricing.md) defines the fields and their service prefixes.
+- [All] Added closed service fields for audio, embedding media, cache storage, processed images, image tokens, and generated images. Existing field names, units, zero values, null values, and omissions retain their meanings. The [pricing contract](docs/schema.md) defines the fields and their service prefixes.
 - [All] Media `_high_context` overrides share the model's input threshold and require known base prices. Published media prices can decrease past the threshold. Text-price rules remain unchanged.
 - [Gemini/Vertex] The media extension contains 156 new price cells, four cache-creation corrections, and two threshold fields across 18 Gemini and nine Vertex records. Gemini adds 37 service cache-storage rates, in USD per million stored tokens per hour.
 - [Gemini] Audio cache-creation cells remain null for `gemini-3.1-flash-lite`, `gemini-3-flash-preview`, `gemini-2.5-flash`, and `gemini-2.5-flash-lite`.
@@ -2515,7 +2666,7 @@ Vertex Gemini 3 Flash Preview is the exception: its Standard output rate remains
 - Removed `batch_discount_multiplier` from all 137 affected records and from the schema. Existing absolute Batch rates remain intact; 105 records gain explicit input/output cells. Unknown prices remain null.
 - Batch prices use provider-specific cache and long-context cells. Readers must use absolute Batch prices directly; removing the factor is a breaking change.
 - Groq receives only an arithmetic conversion of its two existing Batch entries; current source verification remains blocked. Separate Batch media dimensions are not inferred.
-- Both local update skills now share [one pricing contract](docs/pricing.md), including source coverage, exact thresholds, and promotion rules. Production consumer compatibility remains unverified outside this repository.
+- Both local update skills now share [one pricing contract](docs/schema.md), including source coverage, exact thresholds, and promotion rules. Production consumer compatibility remains unverified outside this repository.
 
 ## New Models:
 

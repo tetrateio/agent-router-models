@@ -11,20 +11,32 @@
       "cachedTokensPricePerMillion": "0.2000000000",
       "cachingTokensPricePerMillion": "10.0000000000",
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "caching_5m_per_million": 10,
-        "caching_1h_per_million": 16,
-        "batch_input_tokens_price_per_million": 4,
-        "batch_output_tokens_price_per_million": 20,
-        "batch_caching_5m_per_million": 5,
-        "batch_caching_1h_per_million": 8,
-        "batch_cached_tokens_price_per_million": 0.1,
-        "fast_mode_input_tokens_price_per_million": 16,
-        "fast_mode_output_tokens_price_per_million": 80,
-        "fast_mode_cached_tokens_price_per_million": 0.4,
-        "fast_mode_caching_tokens_price_per_million": 20,
-        "fast_mode_caching_5m_per_million": 20,
-        "fast_mode_caching_1h_per_million": 32
+        "rates": {
+          "cache_write_1h": "16"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "4",
+              "output": "20",
+              "cache_write_1h": "8",
+              "cached_input": "0.1",
+              "cache_write": "5"
+            }
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "16",
+              "output": "80",
+              "cached_input": "0.4",
+              "cache_write": "20",
+              "cache_write_1h": "32"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "contextWindow": 1000000,
       "capabilities": [
@@ -64,8 +76,7 @@
           "global",
           "us",
           "eu"
-        ],
-        "launch_stage": "Generally available"
+        ]
       }
     },
     {
@@ -78,14 +89,23 @@
       "cachedTokensPricePerMillion": "0.2500000000",
       "cachingTokensPricePerMillion": "12.5000000000",
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "caching_5m_per_million": 12.5,
-        "caching_1h_per_million": 20,
-        "batch_input_tokens_price_per_million": 5,
-        "batch_output_tokens_price_per_million": 25,
-        "batch_caching_5m_per_million": 6.25,
-        "batch_caching_1h_per_million": 10,
-        "batch_cached_tokens_price_per_million": 0.125
+        "rates": {
+          "cache_write_1h": "20"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "5",
+              "output": "25",
+              "cache_write_1h": "10",
+              "cached_input": "0.125",
+              "cache_write": "6.25"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "contextWindow": 1000000,
       "capabilities": [
@@ -125,8 +145,7 @@
           "global",
           "us",
           "eu"
-        ],
-        "launch_stage": "Generally available"
+        ]
       }
     },
     {
@@ -139,14 +158,23 @@
       "cachedTokensPricePerMillion": "0.2000000000",
       "cachingTokensPricePerMillion": "5.0000000000",
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "caching_5m_per_million": 5,
-        "caching_1h_per_million": 8,
-        "batch_input_tokens_price_per_million": 2.5,
-        "batch_output_tokens_price_per_million": 12.5,
-        "batch_caching_5m_per_million": 2.5,
-        "batch_caching_1h_per_million": 4,
-        "batch_cached_tokens_price_per_million": 0.1
+        "rates": {
+          "cache_write_1h": "8"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "2.5",
+              "output": "12.5",
+              "cache_write_1h": "4",
+              "cached_input": "0.1",
+              "cache_write": "2.5"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "contextWindow": 1000000,
       "capabilities": [
@@ -188,8 +216,7 @@
           "global",
           "us",
           "eu"
-        ],
-        "launch_stage": "Generally available"
+        ]
       }
     },
     {
@@ -202,14 +229,23 @@
       "cachedTokensPricePerMillion": "0.5000000000",
       "cachingTokensPricePerMillion": "6.2500000000",
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "caching_5m_per_million": 6.25,
-        "caching_1h_per_million": 10,
-        "batch_input_tokens_price_per_million": 2.5,
-        "batch_output_tokens_price_per_million": 12.5,
-        "batch_caching_5m_per_million": 3.125,
-        "batch_caching_1h_per_million": 5,
-        "batch_cached_tokens_price_per_million": 0.25
+        "rates": {
+          "cache_write_1h": "10"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "2.5",
+              "output": "12.5",
+              "cache_write_1h": "5",
+              "cached_input": "0.25",
+              "cache_write": "3.125"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "contextWindow": 1000000,
       "capabilities": [
@@ -251,8 +287,7 @@
           "global",
           "us",
           "eu"
-        ],
-        "launch_stage": "Generally available"
+        ]
       }
     },
     {
@@ -265,14 +300,23 @@
       "cachedTokensPricePerMillion": "0.1000000000",
       "cachingTokensPricePerMillion": "2.5000000000",
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "caching_5m_per_million": 2.5,
-        "caching_1h_per_million": 4,
-        "batch_input_tokens_price_per_million": 1,
-        "batch_output_tokens_price_per_million": 5,
-        "batch_caching_5m_per_million": 1.25,
-        "batch_caching_1h_per_million": 2,
-        "batch_cached_tokens_price_per_million": 0.05
+        "rates": {
+          "cache_write_1h": "4"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "1",
+              "output": "5",
+              "cache_write_1h": "2",
+              "cached_input": "0.05",
+              "cache_write": "1.25"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "contextWindow": 1000000,
       "capabilities": [
@@ -314,8 +358,7 @@
           "global",
           "us",
           "eu"
-        ],
-        "launch_stage": "Generally available"
+        ]
       }
     },
     {
@@ -328,25 +371,49 @@
       "cachedTokensPricePerMillion": "0.0100000000",
       "cachingTokensPricePerMillion": "0.1250000000",
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "caching_5m_per_million": 0.125,
-        "caching_1h_per_million": 0.2,
-        "input_tokens_price_per_million_high_context": 0.5,
-        "output_tokens_price_per_million_high_context": 2.5,
-        "cached_tokens_price_per_million_high_context": 0.05,
-        "caching_tokens_price_per_million_high_context": 0.625,
-        "caching_5m_per_million_high_context": 0.625,
-        "caching_1h_per_million_high_context": 1,
-        "batch_input_tokens_price_per_million": 0.05,
-        "batch_input_tokens_price_per_million_high_context": null,
-        "batch_output_tokens_price_per_million": 0.25,
-        "batch_output_tokens_price_per_million_high_context": null,
-        "batch_caching_5m_per_million": 0.0625,
-        "batch_caching_5m_per_million_high_context": null,
-        "batch_caching_1h_per_million": 0.1,
-        "batch_caching_1h_per_million_high_context": null,
-        "batch_cached_tokens_price_per_million": 0.005,
-        "batch_cached_tokens_price_per_million_high_context": null
+        "rates": {
+          "cache_write_1h": "0.2"
+        },
+        "context_tiers": [
+          {
+            "threshold": 100000,
+            "comparison": "gte",
+            "rates": {
+              "input": "0.5",
+              "output": "2.5",
+              "cached_input": "0.05",
+              "cache_write": "0.625",
+              "cache_write_1h": "1"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "0.05",
+              "output": "0.25",
+              "cache_write_1h": "0.1",
+              "cached_input": "0.005",
+              "cache_write": "0.0625"
+            },
+            "context_tiers": [
+              {
+                "threshold": 100000,
+                "comparison": "gte",
+                "rates": {
+                  "input": null,
+                  "output": null,
+                  "cache_write_1h": null,
+                  "cached_input": null,
+                  "cache_write": null
+                }
+              }
+            ]
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "contextWindow": 1000000,
       "capabilities": [
@@ -373,8 +440,6 @@
       ],
       "limits": {
         "max_output_tokens": 128000,
-        "high_context": 100000,
-        "high_context_comparison": "gte",
         "rpm": 3000,
         "tpm": 30000000
       },
@@ -390,8 +455,7 @@
           "global",
           "us",
           "eu"
-        ],
-        "launch_stage": "Generally available"
+        ]
       }
     },
     {
@@ -404,11 +468,20 @@
       "cachedTokensPricePerMillion": "0.2000000000",
       "cachingTokensPricePerMillion": "2.5000000000",
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "caching_5m_per_million": 2.5,
-        "caching_1h_per_million": 4.0,
-        "batch_input_tokens_price_per_million": 1,
-        "batch_output_tokens_price_per_million": 5
+        "rates": {
+          "cache_write_1h": "4"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "1",
+              "output": "5"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "contextWindow": 1000000,
       "capabilities": [
@@ -450,8 +523,7 @@
           "global",
           "us",
           "eu"
-        ],
-        "launch_stage": "Generally available"
+        ]
       }
     },
     {
@@ -464,14 +536,23 @@
       "cachedTokensPricePerMillion": "1.0000000000",
       "cachingTokensPricePerMillion": "12.5000000000",
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "caching_5m_per_million": 12.5,
-        "caching_1h_per_million": 20,
-        "batch_input_tokens_price_per_million": 5,
-        "batch_output_tokens_price_per_million": 25,
-        "batch_caching_5m_per_million": 6.25,
-        "batch_caching_1h_per_million": 10,
-        "batch_cached_tokens_price_per_million": 0.5
+        "rates": {
+          "cache_write_1h": "20"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "5",
+              "output": "25",
+              "cache_write_1h": "10",
+              "cached_input": "0.5",
+              "cache_write": "6.25"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "contextWindow": 1000000,
       "capabilities": [
@@ -513,8 +594,7 @@
           "global",
           "us",
           "eu"
-        ],
-        "launch_stage": "Generally available"
+        ]
       }
     },
     {
@@ -527,14 +607,23 @@
       "cachedTokensPricePerMillion": "0.5000000000",
       "cachingTokensPricePerMillion": "6.2500000000",
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "caching_5m_per_million": 6.25,
-        "caching_1h_per_million": 10,
-        "batch_input_tokens_price_per_million": 2.5,
-        "batch_output_tokens_price_per_million": 12.5,
-        "batch_caching_5m_per_million": 3.125,
-        "batch_caching_1h_per_million": 5,
-        "batch_cached_tokens_price_per_million": 0.25
+        "rates": {
+          "cache_write_1h": "10"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "2.5",
+              "output": "12.5",
+              "cache_write_1h": "5",
+              "cached_input": "0.25",
+              "cache_write": "3.125"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "contextWindow": 1000000,
       "capabilities": [
@@ -577,8 +666,7 @@
           "global",
           "us",
           "eu"
-        ],
-        "launch_stage": "Generally available"
+        ]
       }
     },
     {
@@ -591,14 +679,23 @@
       "cachedTokensPricePerMillion": "0.5000000000",
       "cachingTokensPricePerMillion": "6.2500000000",
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "caching_5m_per_million": 6.25,
-        "caching_1h_per_million": 10,
-        "batch_input_tokens_price_per_million": 2.5,
-        "batch_output_tokens_price_per_million": 12.5,
-        "batch_caching_5m_per_million": 3.125,
-        "batch_caching_1h_per_million": 5,
-        "batch_cached_tokens_price_per_million": 0.25
+        "rates": {
+          "cache_write_1h": "10"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "2.5",
+              "output": "12.5",
+              "cache_write_1h": "5",
+              "cached_input": "0.25",
+              "cache_write": "3.125"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "contextWindow": 1000000,
       "capabilities": [
@@ -641,8 +738,7 @@
           "global",
           "us",
           "eu"
-        ],
-        "launch_stage": "Generally available"
+        ]
       }
     },
     {
@@ -655,14 +751,23 @@
       "cachedTokensPricePerMillion": "0.3000000000",
       "cachingTokensPricePerMillion": "3.7500000000",
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "caching_5m_per_million": 3.75,
-        "caching_1h_per_million": 6.0,
-        "batch_input_tokens_price_per_million": 1.5,
-        "batch_output_tokens_price_per_million": 7.5,
-        "batch_caching_5m_per_million": 1.88,
-        "batch_caching_1h_per_million": 3,
-        "batch_cached_tokens_price_per_million": 0.15
+        "rates": {
+          "cache_write_1h": "6"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "1.5",
+              "output": "7.5",
+              "cache_write_1h": "3",
+              "cached_input": "0.15",
+              "cache_write": "1.88"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "contextWindow": 1000000,
       "capabilities": [
@@ -706,8 +811,7 @@
           "europe-west1",
           "us-east5",
           "global"
-        ],
-        "launch_stage": "Generally available"
+        ]
       }
     },
     {
@@ -720,14 +824,23 @@
       "cachedTokensPricePerMillion": "0.5000000000",
       "cachingTokensPricePerMillion": "6.2500000000",
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "caching_5m_per_million": 6.25,
-        "caching_1h_per_million": 10,
-        "batch_input_tokens_price_per_million": 2.5,
-        "batch_output_tokens_price_per_million": 12.5,
-        "batch_caching_5m_per_million": 3.125,
-        "batch_caching_1h_per_million": 5,
-        "batch_cached_tokens_price_per_million": 0.25
+        "rates": {
+          "cache_write_1h": "10"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "2.5",
+              "output": "12.5",
+              "cache_write_1h": "5",
+              "cached_input": "0.25",
+              "cache_write": "3.125"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "contextWindow": 1000000,
       "capabilities": [
@@ -771,8 +884,7 @@
           "europe-west1",
           "us-east5",
           "global"
-        ],
-        "launch_stage": "Generally available"
+        ]
       }
     },
     {
@@ -785,14 +897,23 @@
       "cachedTokensPricePerMillion": "0.5000000000",
       "cachingTokensPricePerMillion": "6.2500000000",
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "caching_5m_per_million": 6.25,
-        "caching_1h_per_million": 10,
-        "batch_input_tokens_price_per_million": 2.5,
-        "batch_output_tokens_price_per_million": 12.5,
-        "batch_caching_5m_per_million": 3.125,
-        "batch_caching_1h_per_million": 5,
-        "batch_cached_tokens_price_per_million": 0.25
+        "rates": {
+          "cache_write_1h": "10"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "2.5",
+              "output": "12.5",
+              "cache_write_1h": "5",
+              "cached_input": "0.25",
+              "cache_write": "3.125"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "contextWindow": 200000,
       "capabilities": [
@@ -836,7 +957,6 @@
           "us-east5",
           "global"
         ],
-        "launch_stage": "Deprecated",
         "deprecated": true,
         "deprecated_date": "2026-11-23",
         "retirement_date": "2027-01-22",
@@ -853,25 +973,49 @@
       "cachedTokensPricePerMillion": "0.3000000000",
       "cachingTokensPricePerMillion": "3.7500000000",
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "caching_5m_per_million": 3.75,
-        "caching_1h_per_million": 6.0,
-        "input_tokens_price_per_million_high_context": 6,
-        "output_tokens_price_per_million_high_context": 22.5,
-        "cached_tokens_price_per_million_high_context": 0.6,
-        "caching_tokens_price_per_million_high_context": 7.5,
-        "caching_1h_per_million_high_context": 12,
-        "batch_input_tokens_price_per_million": 1.5,
-        "batch_input_tokens_price_per_million_high_context": null,
-        "batch_output_tokens_price_per_million": 7.5,
-        "batch_output_tokens_price_per_million_high_context": null,
-        "batch_caching_5m_per_million": null,
-        "batch_caching_5m_per_million_high_context": null,
-        "batch_caching_1h_per_million": 3,
-        "batch_caching_1h_per_million_high_context": null,
-        "batch_cached_tokens_price_per_million": 0.15,
-        "batch_cached_tokens_price_per_million_high_context": null,
-        "caching_5m_per_million_high_context": 7.5
+        "rates": {
+          "cache_write_1h": "6"
+        },
+        "context_tiers": [
+          {
+            "threshold": 200000,
+            "comparison": "gte",
+            "rates": {
+              "input": "6",
+              "output": "22.5",
+              "cached_input": "0.6",
+              "cache_write": "7.5",
+              "cache_write_1h": "12"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "1.5",
+              "output": "7.5",
+              "cache_write_1h": "3",
+              "cached_input": "0.15",
+              "cache_write": null
+            },
+            "context_tiers": [
+              {
+                "threshold": 200000,
+                "comparison": "gte",
+                "rates": {
+                  "input": null,
+                  "output": null,
+                  "cache_write_1h": null,
+                  "cached_input": null,
+                  "cache_write": null
+                }
+              }
+            ]
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "contextWindow": 1000000,
       "capabilities": [
@@ -898,10 +1042,8 @@
       ],
       "limits": {
         "max_output_tokens": 64000,
-        "high_context": 200000,
         "rpm": 1500,
-        "tpm": 1500000,
-        "high_context_comparison": "gte"
+        "tpm": 1500000
       },
       "metadata": {
         "aliases": [
@@ -918,7 +1060,6 @@
           "global"
         ],
         "knowledge_cutoff": "2025-07-01",
-        "launch_stage": "Deprecated",
         "deprecated": true,
         "deprecated_date": "2026-09-29",
         "retirement_date": "2026-11-30",
@@ -935,13 +1076,22 @@
       "cachedTokensPricePerMillion": "0.1000000000",
       "cachingTokensPricePerMillion": "1.2500000000",
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "caching_5m_per_million": 1.25,
-        "caching_1h_per_million": 2.0,
-        "batch_input_tokens_price_per_million": 0.5,
-        "batch_output_tokens_price_per_million": 2.5,
-        "batch_caching_5m_per_million": 0.625,
-        "batch_cached_tokens_price_per_million": 0.05
+        "rates": {
+          "cache_write_1h": "2"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "0.5",
+              "output": "2.5",
+              "cached_input": "0.05",
+              "cache_write": "0.625"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "contextWindow": 200000,
       "capabilities": [
@@ -984,7 +1134,6 @@
           "us-east5",
           "europe-west1"
         ],
-        "launch_stage": "Generally available",
         "retirement_date": "2027-02-28"
       }
     }

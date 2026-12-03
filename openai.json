@@ -30,31 +30,121 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "input_tokens_price_per_million_high_context": 16,
-        "cached_tokens_price_per_million_high_context": 0.8,
-        "output_tokens_price_per_million_high_context": 60,
-        "caching_tokens_price_per_million_high_context": 20,
-        "batch_input_tokens_price_per_million": 4,
-        "batch_cached_tokens_price_per_million": 0.2,
-        "batch_caching_tokens_price_per_million": 5,
-        "batch_output_tokens_price_per_million": 20,
-        "batch_input_tokens_price_per_million_high_context": 8,
-        "batch_cached_tokens_price_per_million_high_context": 0.4,
-        "batch_caching_tokens_price_per_million_high_context": 10,
-        "batch_output_tokens_price_per_million_high_context": 30,
-        "fast_mode_input_tokens_price_per_million": 16,
-        "fast_mode_cached_tokens_price_per_million": 0.8,
-        "fast_mode_caching_tokens_price_per_million": 20,
-        "fast_mode_output_tokens_price_per_million": 80,
-        "fast_mode_input_tokens_price_per_million_high_context": 32,
-        "fast_mode_cached_tokens_price_per_million_high_context": 1.6,
-        "fast_mode_caching_tokens_price_per_million_high_context": 40,
-        "fast_mode_output_tokens_price_per_million_high_context": 120,
-        "regional_processing_uplift_multiplier": 1.1
+        "rates": {
+          "cache_write_12h": "20"
+        },
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "16",
+              "cached_input": "0.8",
+              "output": "60",
+              "cache_write": "20",
+              "cache_write_12h": "40"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "4",
+              "cached_input": "0.2",
+              "cache_write": "5",
+              "cache_write_12h": "10",
+              "output": "20"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "8",
+                  "cached_input": "0.4",
+                  "cache_write": "10",
+                  "cache_write_12h": "20",
+                  "output": "30"
+                }
+              }
+            ]
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "16",
+              "cached_input": "0.8",
+              "cache_write": "20",
+              "cache_write_12h": "40",
+              "output": "80"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "32",
+                  "cached_input": "1.6",
+                  "cache_write": "40",
+                  "cache_write_12h": "80",
+                  "output": "120"
+                }
+              }
+            ]
+          },
+          "background_2h": {
+            "rates": {
+              "input": "5.6",
+              "cached_input": "0.28",
+              "cache_write": "7",
+              "cache_write_12h": "14",
+              "output": "28"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "11.2",
+                  "cached_input": "0.56",
+                  "cache_write": "14",
+                  "cache_write_12h": "28",
+                  "output": "42"
+                }
+              }
+            ]
+          },
+          "background_8h": {
+            "rates": {
+              "input": "4.8",
+              "cached_input": "0.24",
+              "cache_write": "6",
+              "cache_write_12h": "12",
+              "output": "24"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "9.6",
+                  "cached_input": "0.48",
+                  "cache_write": "12",
+                  "cache_write_12h": "24",
+                  "output": "36"
+                }
+              }
+            ]
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
-        "high_context": 272000,
         "max_input_tokens": 922000,
         "max_output_tokens": 128000
       },
@@ -96,31 +186,121 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "input_tokens_price_per_million_high_context": 4,
-        "cached_tokens_price_per_million_high_context": 0.2,
-        "output_tokens_price_per_million_high_context": 15,
-        "caching_tokens_price_per_million_high_context": 5,
-        "batch_input_tokens_price_per_million": 1,
-        "batch_cached_tokens_price_per_million": 0.05,
-        "batch_caching_tokens_price_per_million": 1.25,
-        "batch_output_tokens_price_per_million": 5,
-        "batch_input_tokens_price_per_million_high_context": 2,
-        "batch_cached_tokens_price_per_million_high_context": 0.1,
-        "batch_caching_tokens_price_per_million_high_context": 2.5,
-        "batch_output_tokens_price_per_million_high_context": 7.5,
-        "fast_mode_input_tokens_price_per_million": 4,
-        "fast_mode_cached_tokens_price_per_million": 0.2,
-        "fast_mode_caching_tokens_price_per_million": 5,
-        "fast_mode_output_tokens_price_per_million": 20,
-        "fast_mode_input_tokens_price_per_million_high_context": 8,
-        "fast_mode_cached_tokens_price_per_million_high_context": 0.4,
-        "fast_mode_caching_tokens_price_per_million_high_context": 10,
-        "fast_mode_output_tokens_price_per_million_high_context": 30,
-        "regional_processing_uplift_multiplier": 1.1
+        "rates": {
+          "cache_write_12h": "5"
+        },
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "4",
+              "cached_input": "0.2",
+              "output": "15",
+              "cache_write": "5",
+              "cache_write_12h": "10"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "1",
+              "cached_input": "0.05",
+              "cache_write": "1.25",
+              "cache_write_12h": "2.5",
+              "output": "5"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "2",
+                  "cached_input": "0.1",
+                  "cache_write": "2.5",
+                  "cache_write_12h": "5",
+                  "output": "7.5"
+                }
+              }
+            ]
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "4",
+              "cached_input": "0.2",
+              "cache_write": "5",
+              "cache_write_12h": "10",
+              "output": "20"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "8",
+                  "cached_input": "0.4",
+                  "cache_write": "10",
+                  "cache_write_12h": "20",
+                  "output": "30"
+                }
+              }
+            ]
+          },
+          "background_2h": {
+            "rates": {
+              "input": "1.4",
+              "cached_input": "0.07",
+              "cache_write": "1.75",
+              "cache_write_12h": "3.5",
+              "output": "7"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "2.8",
+                  "cached_input": "0.14",
+                  "cache_write": "3.5",
+                  "cache_write_12h": "7",
+                  "output": "10.5"
+                }
+              }
+            ]
+          },
+          "background_8h": {
+            "rates": {
+              "input": "1.2",
+              "cached_input": "0.06",
+              "cache_write": "1.5",
+              "cache_write_12h": "3",
+              "output": "6"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "2.4",
+                  "cached_input": "0.12",
+                  "cache_write": "3",
+                  "cache_write_12h": "6",
+                  "output": "9"
+                }
+              }
+            ]
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
-        "high_context": 272000,
         "max_input_tokens": 922000,
         "max_output_tokens": 128000
       },
@@ -162,39 +342,121 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "input_tokens_price_per_million_high_context": 4,
-        "cached_tokens_price_per_million_high_context": 0.2,
-        "output_tokens_price_per_million_high_context": 15,
-        "caching_tokens_price_per_million_high_context": 5,
-        "batch_input_tokens_price_per_million": 1,
-        "batch_cached_tokens_price_per_million": 0.05,
-        "batch_caching_tokens_price_per_million": 1.25,
-        "batch_output_tokens_price_per_million": 5,
-        "batch_input_tokens_price_per_million_high_context": 2,
-        "batch_cached_tokens_price_per_million_high_context": 0.1,
-        "batch_caching_tokens_price_per_million_high_context": 2.5,
-        "batch_output_tokens_price_per_million_high_context": 7.5,
-        "flex_input_tokens_price_per_million": 1,
-        "flex_cached_tokens_price_per_million": 0.05,
-        "flex_caching_tokens_price_per_million": 1.25,
-        "flex_output_tokens_price_per_million": 5,
-        "flex_input_tokens_price_per_million_high_context": 2,
-        "flex_cached_tokens_price_per_million_high_context": 0.1,
-        "flex_caching_tokens_price_per_million_high_context": 2.5,
-        "flex_output_tokens_price_per_million_high_context": 7.5,
-        "fast_mode_input_tokens_price_per_million": 4,
-        "fast_mode_cached_tokens_price_per_million": 0.2,
-        "fast_mode_caching_tokens_price_per_million": 5,
-        "fast_mode_output_tokens_price_per_million": 20,
-        "fast_mode_input_tokens_price_per_million_high_context": 8,
-        "fast_mode_cached_tokens_price_per_million_high_context": 0.4,
-        "fast_mode_caching_tokens_price_per_million_high_context": 10,
-        "fast_mode_output_tokens_price_per_million_high_context": 30,
-        "regional_processing_uplift_multiplier": 1.1
+        "rates": {
+          "cache_write_12h": "5"
+        },
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "4",
+              "cached_input": "0.2",
+              "output": "15",
+              "cache_write": "5",
+              "cache_write_12h": "10"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "1",
+              "cached_input": "0.05",
+              "cache_write": "1.25",
+              "cache_write_12h": "2.5",
+              "output": "5"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "2",
+                  "cached_input": "0.1",
+                  "cache_write": "2.5",
+                  "cache_write_12h": "5",
+                  "output": "7.5"
+                }
+              }
+            ]
+          },
+          "flex": {
+            "rates": {
+              "input": "1",
+              "cached_input": "0.05",
+              "cache_write": "1.25",
+              "cache_write_12h": "2.5",
+              "output": "5"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "2",
+                  "cached_input": "0.1",
+                  "cache_write": "2.5",
+                  "cache_write_12h": "5",
+                  "output": "7.5"
+                }
+              }
+            ]
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "4",
+              "cached_input": "0.2",
+              "cache_write": "5",
+              "cache_write_12h": "10",
+              "output": "20"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "8",
+                  "cached_input": "0.4",
+                  "cache_write": "10",
+                  "cache_write_12h": "20",
+                  "output": "30"
+                }
+              }
+            ]
+          },
+          "ultrafast": {
+            "rates": {
+              "input": "12",
+              "cached_input": "0.6",
+              "cache_write": "15",
+              "cache_write_12h": "30",
+              "output": "60"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "24",
+                  "cached_input": "1.2",
+                  "cache_write": "30",
+                  "cache_write_12h": "60",
+                  "output": "90"
+                }
+              }
+            ]
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
-        "high_context": 272000,
         "max_input_tokens": 922000,
         "max_output_tokens": 128000
       },
@@ -237,39 +499,143 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "input_tokens_price_per_million_high_context": 2,
-        "cached_tokens_price_per_million_high_context": 0.1,
-        "output_tokens_price_per_million_high_context": 7.5,
-        "caching_tokens_price_per_million_high_context": 2.5,
-        "batch_input_tokens_price_per_million": 0.5,
-        "batch_cached_tokens_price_per_million": 0.025,
-        "batch_caching_tokens_price_per_million": 0.625,
-        "batch_output_tokens_price_per_million": 2.5,
-        "batch_input_tokens_price_per_million_high_context": 1,
-        "batch_cached_tokens_price_per_million_high_context": 0.05,
-        "batch_caching_tokens_price_per_million_high_context": 1.25,
-        "batch_output_tokens_price_per_million_high_context": 3.75,
-        "flex_input_tokens_price_per_million": 0.5,
-        "flex_cached_tokens_price_per_million": 0.025,
-        "flex_caching_tokens_price_per_million": 0.625,
-        "flex_output_tokens_price_per_million": 2.5,
-        "flex_input_tokens_price_per_million_high_context": 1,
-        "flex_cached_tokens_price_per_million_high_context": 0.05,
-        "flex_caching_tokens_price_per_million_high_context": 1.25,
-        "flex_output_tokens_price_per_million_high_context": 3.75,
-        "fast_mode_input_tokens_price_per_million": 2,
-        "fast_mode_cached_tokens_price_per_million": 0.1,
-        "fast_mode_caching_tokens_price_per_million": 2.5,
-        "fast_mode_output_tokens_price_per_million": 10,
-        "fast_mode_input_tokens_price_per_million_high_context": 4,
-        "fast_mode_cached_tokens_price_per_million_high_context": 0.2,
-        "fast_mode_caching_tokens_price_per_million_high_context": 5,
-        "fast_mode_output_tokens_price_per_million_high_context": 15,
-        "regional_processing_uplift_multiplier": 1.1
+        "rates": {
+          "cache_write_12h": "2.5"
+        },
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "2",
+              "cached_input": "0.1",
+              "output": "7.5",
+              "cache_write": "2.5",
+              "cache_write_12h": "5"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "0.5",
+              "cached_input": "0.025",
+              "cache_write": "0.625",
+              "cache_write_12h": "1.25",
+              "output": "2.5"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "1",
+                  "cached_input": "0.05",
+                  "cache_write": "1.25",
+                  "cache_write_12h": "2.5",
+                  "output": "3.75"
+                }
+              }
+            ]
+          },
+          "flex": {
+            "rates": {
+              "input": "0.5",
+              "cached_input": "0.025",
+              "cache_write": "0.625",
+              "cache_write_12h": "1.25",
+              "output": "2.5"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "1",
+                  "cached_input": "0.05",
+                  "cache_write": "1.25",
+                  "cache_write_12h": "2.5",
+                  "output": "3.75"
+                }
+              }
+            ]
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "2",
+              "cached_input": "0.1",
+              "cache_write": "2.5",
+              "cache_write_12h": "5",
+              "output": "10"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "4",
+                  "cached_input": "0.2",
+                  "cache_write": "5",
+                  "cache_write_12h": "10",
+                  "output": "15"
+                }
+              }
+            ]
+          },
+          "background_2h": {
+            "rates": {
+              "input": "0.7",
+              "cached_input": "0.035",
+              "cache_write": "0.875",
+              "cache_write_12h": "1.75",
+              "output": "3.5"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "1.4",
+                  "cached_input": "0.07",
+                  "cache_write": "1.75",
+                  "cache_write_12h": "3.5",
+                  "output": "5.25"
+                }
+              }
+            ]
+          },
+          "background_8h": {
+            "rates": {
+              "input": "0.6",
+              "cached_input": "0.03",
+              "cache_write": "0.75",
+              "cache_write_12h": "1.5",
+              "output": "3"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "1.2",
+                  "cached_input": "0.06",
+                  "cache_write": "1.5",
+                  "cache_write_12h": "3",
+                  "output": "4.5"
+                }
+              }
+            ]
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
-        "high_context": 272000,
         "max_input_tokens": 922000,
         "max_output_tokens": 128000
       },
@@ -312,39 +678,99 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "input_tokens_price_per_million_high_context": 4,
-        "cached_tokens_price_per_million_high_context": 0.4,
-        "output_tokens_price_per_million_high_context": 15,
-        "caching_tokens_price_per_million_high_context": 5,
-        "batch_input_tokens_price_per_million": 1,
-        "batch_cached_tokens_price_per_million": 0.1,
-        "batch_caching_tokens_price_per_million": 1.25,
-        "batch_output_tokens_price_per_million": 5,
-        "batch_input_tokens_price_per_million_high_context": 2,
-        "batch_cached_tokens_price_per_million_high_context": 0.2,
-        "batch_caching_tokens_price_per_million_high_context": 2.5,
-        "batch_output_tokens_price_per_million_high_context": 7.5,
-        "flex_input_tokens_price_per_million": 1,
-        "flex_cached_tokens_price_per_million": 0.1,
-        "flex_caching_tokens_price_per_million": 1.25,
-        "flex_output_tokens_price_per_million": 5,
-        "flex_input_tokens_price_per_million_high_context": 2,
-        "flex_cached_tokens_price_per_million_high_context": 0.2,
-        "flex_caching_tokens_price_per_million_high_context": 2.5,
-        "flex_output_tokens_price_per_million_high_context": 7.5,
-        "fast_mode_input_tokens_price_per_million": 4,
-        "fast_mode_cached_tokens_price_per_million": 0.4,
-        "fast_mode_caching_tokens_price_per_million": 5,
-        "fast_mode_output_tokens_price_per_million": 20,
-        "fast_mode_input_tokens_price_per_million_high_context": 8,
-        "fast_mode_cached_tokens_price_per_million_high_context": 0.8,
-        "fast_mode_caching_tokens_price_per_million_high_context": 10,
-        "fast_mode_output_tokens_price_per_million_high_context": 30,
-        "regional_processing_uplift_multiplier": 1.1
+        "rates": {
+          "cache_write_12h": "5"
+        },
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "4",
+              "cached_input": "0.4",
+              "output": "15",
+              "cache_write": "5",
+              "cache_write_12h": "10"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "1",
+              "cached_input": "0.1",
+              "cache_write": "1.25",
+              "cache_write_12h": "2.5",
+              "output": "5"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "2",
+                  "cached_input": "0.2",
+                  "cache_write": "2.5",
+                  "cache_write_12h": "5",
+                  "output": "7.5"
+                }
+              }
+            ]
+          },
+          "flex": {
+            "rates": {
+              "input": "1",
+              "cached_input": "0.1",
+              "cache_write": "1.25",
+              "cache_write_12h": "2.5",
+              "output": "5"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "2",
+                  "cached_input": "0.2",
+                  "cache_write": "2.5",
+                  "cache_write_12h": "5",
+                  "output": "7.5"
+                }
+              }
+            ]
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "4",
+              "cached_input": "0.4",
+              "cache_write": "5",
+              "cache_write_12h": "10",
+              "output": "20"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "8",
+                  "cached_input": "0.8",
+                  "cache_write": "10",
+                  "cache_write_12h": "20",
+                  "output": "30"
+                }
+              }
+            ]
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
-        "high_context": 272000,
         "max_input_tokens": 922000,
         "max_output_tokens": 128000
       },
@@ -387,39 +813,143 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "input_tokens_price_per_million_high_context": 0.2,
-        "cached_tokens_price_per_million_high_context": 0.02,
-        "output_tokens_price_per_million_high_context": 0.75,
-        "caching_tokens_price_per_million_high_context": 0.25,
-        "batch_input_tokens_price_per_million": 0.05,
-        "batch_cached_tokens_price_per_million": 0.005,
-        "batch_caching_tokens_price_per_million": 0.0625,
-        "batch_output_tokens_price_per_million": 0.25,
-        "batch_input_tokens_price_per_million_high_context": 0.1,
-        "batch_cached_tokens_price_per_million_high_context": 0.01,
-        "batch_caching_tokens_price_per_million_high_context": 0.125,
-        "batch_output_tokens_price_per_million_high_context": 0.375,
-        "flex_input_tokens_price_per_million": 0.05,
-        "flex_cached_tokens_price_per_million": 0.005,
-        "flex_caching_tokens_price_per_million": 0.0625,
-        "flex_output_tokens_price_per_million": 0.25,
-        "flex_input_tokens_price_per_million_high_context": 0.1,
-        "flex_cached_tokens_price_per_million_high_context": 0.01,
-        "flex_caching_tokens_price_per_million_high_context": 0.125,
-        "flex_output_tokens_price_per_million_high_context": 0.375,
-        "fast_mode_input_tokens_price_per_million": 0.2,
-        "fast_mode_cached_tokens_price_per_million": 0.02,
-        "fast_mode_caching_tokens_price_per_million": 0.25,
-        "fast_mode_output_tokens_price_per_million": 1,
-        "fast_mode_input_tokens_price_per_million_high_context": 0.4,
-        "fast_mode_cached_tokens_price_per_million_high_context": 0.04,
-        "fast_mode_caching_tokens_price_per_million_high_context": 0.5,
-        "fast_mode_output_tokens_price_per_million_high_context": 1.5,
-        "regional_processing_uplift_multiplier": 1.1
+        "rates": {
+          "cache_write_12h": "0.25"
+        },
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "0.2",
+              "cached_input": "0.02",
+              "output": "0.75",
+              "cache_write": "0.25",
+              "cache_write_12h": "0.5"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "0.05",
+              "cached_input": "0.005",
+              "cache_write": "0.0625",
+              "cache_write_12h": "0.125",
+              "output": "0.25"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "0.1",
+                  "cached_input": "0.01",
+                  "cache_write": "0.125",
+                  "cache_write_12h": "0.25",
+                  "output": "0.375"
+                }
+              }
+            ]
+          },
+          "flex": {
+            "rates": {
+              "input": "0.05",
+              "cached_input": "0.005",
+              "cache_write": "0.0625",
+              "cache_write_12h": "0.125",
+              "output": "0.25"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "0.1",
+                  "cached_input": "0.01",
+                  "cache_write": "0.125",
+                  "cache_write_12h": "0.25",
+                  "output": "0.375"
+                }
+              }
+            ]
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "0.2",
+              "cached_input": "0.02",
+              "cache_write": "0.25",
+              "cache_write_12h": "0.5",
+              "output": "1"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "0.4",
+                  "cached_input": "0.04",
+                  "cache_write": "0.5",
+                  "cache_write_12h": "1",
+                  "output": "1.5"
+                }
+              }
+            ]
+          },
+          "background_2h": {
+            "rates": {
+              "input": "0.07",
+              "cached_input": "0.007",
+              "cache_write": "0.0875",
+              "cache_write_12h": "0.175",
+              "output": "0.35"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "0.14",
+                  "cached_input": "0.014",
+                  "cache_write": "0.175",
+                  "cache_write_12h": "0.35",
+                  "output": "0.525"
+                }
+              }
+            ]
+          },
+          "background_8h": {
+            "rates": {
+              "input": "0.06",
+              "cached_input": "0.006",
+              "cache_write": "0.075",
+              "cache_write_12h": "0.15",
+              "output": "0.3"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "0.12",
+                  "cached_input": "0.012",
+                  "cache_write": "0.15",
+                  "cache_write_12h": "0.3",
+                  "output": "0.45"
+                }
+              }
+            ]
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
-        "high_context": 272000,
         "max_input_tokens": 922000,
         "max_output_tokens": 128000
       },
@@ -457,51 +987,126 @@
         "web_search"
       ],
       "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
+        "input": ["text", "image"],
+        "output": ["text"]
       },
-      "backendUrls": [
-        "https://api.openai.com/v1/"
-      ],
+      "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "input_tokens_price_per_million_high_context": 20,
-        "cached_tokens_price_per_million_high_context": 2,
-        "output_tokens_price_per_million_high_context": 75,
-        "caching_tokens_price_per_million_high_context": 25,
-        "batch_input_tokens_price_per_million": 5,
-        "batch_cached_tokens_price_per_million": 0.5,
-        "batch_caching_tokens_price_per_million": 6.25,
-        "batch_output_tokens_price_per_million": 25,
-        "batch_input_tokens_price_per_million_high_context": 10,
-        "batch_cached_tokens_price_per_million_high_context": 1,
-        "batch_caching_tokens_price_per_million_high_context": 12.5,
-        "batch_output_tokens_price_per_million_high_context": 37.5,
-        "flex_input_tokens_price_per_million": 5,
-        "flex_cached_tokens_price_per_million": 0.5,
-        "flex_caching_tokens_price_per_million": 6.25,
-        "flex_output_tokens_price_per_million": 25,
-        "flex_input_tokens_price_per_million_high_context": 10,
-        "flex_cached_tokens_price_per_million_high_context": 1,
-        "flex_caching_tokens_price_per_million_high_context": 12.5,
-        "flex_output_tokens_price_per_million_high_context": 37.5,
-        "fast_mode_input_tokens_price_per_million": 20,
-        "fast_mode_cached_tokens_price_per_million": 2,
-        "fast_mode_caching_tokens_price_per_million": 25,
-        "fast_mode_output_tokens_price_per_million": 100,
-        "fast_mode_input_tokens_price_per_million_high_context": 40,
-        "fast_mode_cached_tokens_price_per_million_high_context": 4,
-        "fast_mode_caching_tokens_price_per_million_high_context": 50,
-        "fast_mode_output_tokens_price_per_million_high_context": 150,
-        "regional_processing_uplift_multiplier": 1.1
+        "rates": {
+          "cache_write_12h": "25"
+        },
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "20",
+              "cached_input": "2",
+              "output": "75",
+              "cache_write": "25",
+              "cache_write_12h": "50"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "5",
+              "cached_input": "0.5",
+              "cache_write": "6.25",
+              "cache_write_12h": "12.5",
+              "output": "25"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "10",
+                  "cached_input": "1",
+                  "cache_write": "12.5",
+                  "cache_write_12h": "25",
+                  "output": "37.5"
+                }
+              }
+            ]
+          },
+          "flex": {
+            "rates": {
+              "input": "5",
+              "cached_input": "0.5",
+              "cache_write": "6.25",
+              "cache_write_12h": "12.5",
+              "output": "25"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "10",
+                  "cached_input": "1",
+                  "cache_write": "12.5",
+                  "cache_write_12h": "25",
+                  "output": "37.5"
+                }
+              }
+            ]
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "20",
+              "cached_input": "2",
+              "cache_write": "25",
+              "cache_write_12h": "50",
+              "output": "100"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "40",
+                  "cached_input": "4",
+                  "cache_write": "50",
+                  "cache_write_12h": "100",
+                  "output": "150"
+                }
+              }
+            ]
+          },
+          "ultrafast": {
+            "rates": {
+              "input": "60",
+              "cached_input": "6",
+              "cache_write": "75",
+              "cache_write_12h": "150",
+              "output": "300"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "120",
+                  "cached_input": "12",
+                  "cache_write": "150",
+                  "cache_write_12h": "300",
+                  "output": "450"
+                }
+              }
+            ]
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
-        "high_context": 272000,
         "max_input_tokens": 922000,
         "max_output_tokens": 128000
       },
@@ -511,16 +1116,8 @@
         "display_name": "GPT-6 Astra",
         "release_date": "2026-09-03",
         "knowledge_cutoff": "2026-04-30",
-        "reasoning_efforts": [
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ],
-        "aliases": [
-          "gpt-6-astra"
-        ]
+        "reasoning_efforts": ["low", "medium", "high", "xhigh", "max"],
+        "aliases": ["gpt-6-astra"]
       }
     },
     {
@@ -552,39 +1149,99 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "input_tokens_price_per_million_high_context": 10,
-        "cached_tokens_price_per_million_high_context": 1,
-        "output_tokens_price_per_million_high_context": 45,
-        "caching_tokens_price_per_million_high_context": 12.5,
-        "batch_input_tokens_price_per_million": 2.5,
-        "batch_cached_tokens_price_per_million": 0.25,
-        "batch_caching_tokens_price_per_million": 3.125,
-        "batch_output_tokens_price_per_million": 15,
-        "batch_input_tokens_price_per_million_high_context": 5,
-        "batch_cached_tokens_price_per_million_high_context": 0.5,
-        "batch_caching_tokens_price_per_million_high_context": 6.25,
-        "batch_output_tokens_price_per_million_high_context": 22.5,
-        "flex_input_tokens_price_per_million": 2.5,
-        "flex_cached_tokens_price_per_million": 0.25,
-        "flex_caching_tokens_price_per_million": 3.125,
-        "flex_output_tokens_price_per_million": 15,
-        "flex_input_tokens_price_per_million_high_context": 5,
-        "flex_cached_tokens_price_per_million_high_context": 0.5,
-        "flex_caching_tokens_price_per_million_high_context": 6.25,
-        "flex_output_tokens_price_per_million_high_context": 22.5,
-        "fast_mode_input_tokens_price_per_million": 10,
-        "fast_mode_cached_tokens_price_per_million": 1,
-        "fast_mode_caching_tokens_price_per_million": 12.5,
-        "fast_mode_output_tokens_price_per_million": 60,
-        "fast_mode_input_tokens_price_per_million_high_context": 20,
-        "fast_mode_cached_tokens_price_per_million_high_context": 2,
-        "fast_mode_caching_tokens_price_per_million_high_context": 25,
-        "fast_mode_output_tokens_price_per_million_high_context": 90,
-        "regional_processing_uplift_multiplier": 1.1
+        "rates": {
+          "cache_write_12h": "12.5"
+        },
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "10",
+              "cached_input": "1",
+              "output": "45",
+              "cache_write": "12.5",
+              "cache_write_12h": "25"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "2.5",
+              "cached_input": "0.25",
+              "cache_write": "3.125",
+              "cache_write_12h": "6.25",
+              "output": "15"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "5",
+                  "cached_input": "0.5",
+                  "cache_write": "6.25",
+                  "cache_write_12h": "12.5",
+                  "output": "22.5"
+                }
+              }
+            ]
+          },
+          "flex": {
+            "rates": {
+              "input": "2.5",
+              "cached_input": "0.25",
+              "cache_write": "3.125",
+              "cache_write_12h": "6.25",
+              "output": "15"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "5",
+                  "cached_input": "0.5",
+                  "cache_write": "6.25",
+                  "cache_write_12h": "12.5",
+                  "output": "22.5"
+                }
+              }
+            ]
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "10",
+              "cached_input": "1",
+              "cache_write": "12.5",
+              "cache_write_12h": "25",
+              "output": "60"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "20",
+                  "cached_input": "2",
+                  "cache_write": "25",
+                  "cache_write_12h": "50",
+                  "output": "90"
+                }
+              }
+            ]
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
-        "high_context": 272000,
         "max_input_tokens": 922000,
         "max_output_tokens": 128000
       },
@@ -593,14 +1250,7 @@
         "description": "Frontier model for complex professional work",
         "display_name": "GPT-5.6 Sol",
         "knowledge_cutoff": "2026-02-16",
-        "reasoning_efforts": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ],
+        "reasoning_efforts": ["none", "low", "medium", "high", "xhigh", "max"],
         "aliases": ["gpt-5.6-sol", "gpt-5.6"]
       }
     },
@@ -633,39 +1283,99 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "input_tokens_price_per_million_high_context": 4,
-        "cached_tokens_price_per_million_high_context": 0.4,
-        "output_tokens_price_per_million_high_context": 18,
-        "caching_tokens_price_per_million_high_context": 5,
-        "batch_input_tokens_price_per_million": 1,
-        "batch_cached_tokens_price_per_million": 0.1,
-        "batch_caching_tokens_price_per_million": 1.25,
-        "batch_output_tokens_price_per_million": 6,
-        "batch_input_tokens_price_per_million_high_context": 2,
-        "batch_cached_tokens_price_per_million_high_context": 0.2,
-        "batch_caching_tokens_price_per_million_high_context": 2.5,
-        "batch_output_tokens_price_per_million_high_context": 9,
-        "flex_input_tokens_price_per_million": 1,
-        "flex_cached_tokens_price_per_million": 0.1,
-        "flex_caching_tokens_price_per_million": 1.25,
-        "flex_output_tokens_price_per_million": 6,
-        "flex_input_tokens_price_per_million_high_context": 2,
-        "flex_cached_tokens_price_per_million_high_context": 0.2,
-        "flex_caching_tokens_price_per_million_high_context": 2.5,
-        "flex_output_tokens_price_per_million_high_context": 9,
-        "fast_mode_input_tokens_price_per_million": 4,
-        "fast_mode_cached_tokens_price_per_million": 0.4,
-        "fast_mode_caching_tokens_price_per_million": 5,
-        "fast_mode_output_tokens_price_per_million": 24,
-        "fast_mode_input_tokens_price_per_million_high_context": 8,
-        "fast_mode_cached_tokens_price_per_million_high_context": 0.8,
-        "fast_mode_caching_tokens_price_per_million_high_context": 10,
-        "fast_mode_output_tokens_price_per_million_high_context": 36,
-        "regional_processing_uplift_multiplier": 1.1
+        "rates": {
+          "cache_write_12h": "5"
+        },
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "4",
+              "cached_input": "0.4",
+              "output": "18",
+              "cache_write": "5",
+              "cache_write_12h": "10"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "1",
+              "cached_input": "0.1",
+              "cache_write": "1.25",
+              "cache_write_12h": "2.5",
+              "output": "6"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "2",
+                  "cached_input": "0.2",
+                  "cache_write": "2.5",
+                  "cache_write_12h": "5",
+                  "output": "9"
+                }
+              }
+            ]
+          },
+          "flex": {
+            "rates": {
+              "input": "1",
+              "cached_input": "0.1",
+              "cache_write": "1.25",
+              "cache_write_12h": "2.5",
+              "output": "6"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "2",
+                  "cached_input": "0.2",
+                  "cache_write": "2.5",
+                  "cache_write_12h": "5",
+                  "output": "9"
+                }
+              }
+            ]
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "4",
+              "cached_input": "0.4",
+              "cache_write": "5",
+              "cache_write_12h": "10",
+              "output": "24"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "8",
+                  "cached_input": "0.8",
+                  "cache_write": "10",
+                  "cache_write_12h": "20",
+                  "output": "36"
+                }
+              }
+            ]
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
-        "high_context": 272000,
         "max_input_tokens": 922000,
         "max_output_tokens": 128000
       },
@@ -674,14 +1384,7 @@
         "description": "GPT-5.6 model that balances intelligence and cost",
         "display_name": "GPT-5.6 Terra",
         "knowledge_cutoff": "2026-02-16",
-        "reasoning_efforts": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ],
+        "reasoning_efforts": ["none", "low", "medium", "high", "xhigh", "max"],
         "aliases": ["gpt-5.6-terra"]
       }
     },
@@ -714,39 +1417,99 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "input_tokens_price_per_million_high_context": 0.4,
-        "cached_tokens_price_per_million_high_context": 0.04,
-        "output_tokens_price_per_million_high_context": 1.8,
-        "caching_tokens_price_per_million_high_context": 0.5,
-        "batch_input_tokens_price_per_million": 0.1,
-        "batch_cached_tokens_price_per_million": 0.01,
-        "batch_caching_tokens_price_per_million": 0.125,
-        "batch_output_tokens_price_per_million": 0.6,
-        "batch_input_tokens_price_per_million_high_context": 0.2,
-        "batch_cached_tokens_price_per_million_high_context": 0.02,
-        "batch_caching_tokens_price_per_million_high_context": 0.25,
-        "batch_output_tokens_price_per_million_high_context": 0.9,
-        "flex_input_tokens_price_per_million": 0.1,
-        "flex_cached_tokens_price_per_million": 0.01,
-        "flex_caching_tokens_price_per_million": 0.125,
-        "flex_output_tokens_price_per_million": 0.6,
-        "flex_input_tokens_price_per_million_high_context": 0.2,
-        "flex_cached_tokens_price_per_million_high_context": 0.02,
-        "flex_caching_tokens_price_per_million_high_context": 0.25,
-        "flex_output_tokens_price_per_million_high_context": 0.9,
-        "fast_mode_input_tokens_price_per_million": 0.4,
-        "fast_mode_cached_tokens_price_per_million": 0.04,
-        "fast_mode_caching_tokens_price_per_million": 0.5,
-        "fast_mode_output_tokens_price_per_million": 2.4,
-        "fast_mode_input_tokens_price_per_million_high_context": 0.8,
-        "fast_mode_cached_tokens_price_per_million_high_context": 0.08,
-        "fast_mode_caching_tokens_price_per_million_high_context": 1,
-        "fast_mode_output_tokens_price_per_million_high_context": 3.6,
-        "regional_processing_uplift_multiplier": 1.1
+        "rates": {
+          "cache_write_12h": "0.5"
+        },
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "0.4",
+              "cached_input": "0.04",
+              "output": "1.8",
+              "cache_write": "0.5",
+              "cache_write_12h": "1"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "0.1",
+              "cached_input": "0.01",
+              "cache_write": "0.125",
+              "cache_write_12h": "0.25",
+              "output": "0.6"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "0.2",
+                  "cached_input": "0.02",
+                  "cache_write": "0.25",
+                  "cache_write_12h": "0.5",
+                  "output": "0.9"
+                }
+              }
+            ]
+          },
+          "flex": {
+            "rates": {
+              "input": "0.1",
+              "cached_input": "0.01",
+              "cache_write": "0.125",
+              "cache_write_12h": "0.25",
+              "output": "0.6"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "0.2",
+                  "cached_input": "0.02",
+                  "cache_write": "0.25",
+                  "cache_write_12h": "0.5",
+                  "output": "0.9"
+                }
+              }
+            ]
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "0.4",
+              "cached_input": "0.04",
+              "cache_write": "0.5",
+              "cache_write_12h": "1",
+              "output": "2.4"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "0.8",
+                  "cached_input": "0.08",
+                  "cache_write": "1",
+                  "cache_write_12h": "2",
+                  "output": "3.6"
+                }
+              }
+            ]
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
-        "high_context": 272000,
         "max_input_tokens": 922000,
         "max_output_tokens": 128000
       },
@@ -755,14 +1518,7 @@
         "description": "GPT-5.6 model optimized for cost-sensitive workloads",
         "display_name": "GPT-5.6 Luna",
         "knowledge_cutoff": "2026-02-16",
-        "reasoning_efforts": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ],
+        "reasoning_efforts": ["none", "low", "medium", "high", "xhigh", "max"],
         "aliases": ["gpt-5.6-luna"]
       }
     },
@@ -776,7 +1532,13 @@
       "cachedTokensPricePerMillion": "1.2500000000",
       "cachingTokensPricePerMillion": "15.6250000000",
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10
+        "rates": {
+          "cache_write_12h": "31.25"
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "contextWindow": 400000,
       "capabilities": [
@@ -820,11 +1582,26 @@
       "cachedTokensPricePerMillion": "2.0000000000",
       "cachingTokensPricePerMillion": "25.0000000000",
       "additionalPricePerMillion": {
-        "input_tokens_price_per_million_high_context": 40,
-        "cached_tokens_price_per_million_high_context": 4,
-        "output_tokens_price_per_million_high_context": 150,
-        "caching_tokens_price_per_million_high_context": null,
-        "web_search_per_thousand_calls": 10
+        "rates": {
+          "cache_write_12h": "50"
+        },
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "40",
+              "cached_input": "4",
+              "output": "150",
+              "cache_write": "50",
+              "cache_write_12h": "100"
+            }
+          }
+        ],
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "contextWindow": 1050000,
       "capabilities": [
@@ -846,7 +1623,6 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "limits": {
-        "high_context": 272000,
         "max_input_tokens": 922000,
         "max_output_tokens": 128000
       },
@@ -887,14 +1663,24 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "input_tokens_price_per_million_high_context": 10,
-        "cached_tokens_price_per_million_high_context": 1,
-        "output_tokens_price_per_million_high_context": 45,
-        "caching_tokens_price_per_million_high_context": 12.5
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "10",
+              "cached_input": "1",
+              "output": "45",
+              "cache_write": "12.5"
+            }
+          }
+        ],
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "limits": {
-        "high_context": 272000,
         "max_input_tokens": 922000,
         "max_output_tokens": 128000,
         "max_prompt_length": 922000
@@ -919,7 +1705,10 @@
       "cachedTokensPricePerMillion": "1.2500000000",
       "cachingTokensPricePerMillion": "15.6250000000",
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "contextWindow": 400000,
       "capabilities": [
@@ -982,7 +1771,10 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "limits": {
         "max_input_tokens": 272000,
@@ -1012,7 +1804,6 @@
         "output": ["embedding"]
       },
       "backendUrls": ["https://api.openai.com/v1/"],
-      "additionalPricePerMillion": {},
       "limits": {
         "max_input_tokens": 8192
       },
@@ -1039,7 +1830,6 @@
         "output": ["embedding"]
       },
       "backendUrls": ["https://api.openai.com/v1/"],
-      "additionalPricePerMillion": {},
       "limits": {
         "max_input_tokens": 8192
       },
@@ -1066,7 +1856,6 @@
         "output": ["embedding"]
       },
       "backendUrls": ["https://api.openai.com/v1/"],
-      "additionalPricePerMillion": {},
       "limits": {
         "max_input_tokens": 8192
       },
@@ -1087,13 +1876,17 @@
       "cachedTokensPricePerMillion": null,
       "cachingTokensPricePerMillion": null,
       "contextWindow": 128000,
-      "capabilities": ["native_streaming", "structured_outputs", "vision", "web_search"],
+      "capabilities": [
+        "native_streaming",
+        "structured_outputs",
+        "vision",
+        "web_search"
+      ],
       "modalities": {
         "input": ["text"],
         "output": ["text"]
       },
       "backendUrls": ["https://api.openai.com/v1/"],
-      "additionalPricePerMillion": {},
       "limits": {
         "max_output_tokens": 16384
       },
@@ -1139,15 +1932,28 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "batch_input_tokens_price_per_million": 0.025,
-        "batch_cached_tokens_price_per_million": 0.0025,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 0.2,
-        "flex_input_tokens_price_per_million": 0.025,
-        "flex_cached_tokens_price_per_million": 0.0025,
-        "flex_caching_tokens_price_per_million": null,
-        "flex_output_tokens_price_per_million": 0.2
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "0.025",
+              "cached_input": "0.0025",
+              "cache_write": null,
+              "output": "0.2"
+            }
+          },
+          "flex": {
+            "rates": {
+              "input": "0.025",
+              "cached_input": "0.0025",
+              "cache_write": null,
+              "output": "0.2"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "limits": {
         "max_input_tokens": 272000,
@@ -1162,7 +1968,8 @@
         "deprecated": true,
         "deprecated_date": "2026-06-11",
         "retirement_date": "2026-12-11",
-        "deprecated_reason": "replaced by gpt-6-luna"
+        "deprecated_reason": "replaced by gpt-6-luna",
+        "replaced_by": "gpt-6-luna"
       }
     },
     {
@@ -1192,19 +1999,36 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "batch_input_tokens_price_per_million": 0.125,
-        "batch_cached_tokens_price_per_million": 0.0125,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 1,
-        "flex_input_tokens_price_per_million": 0.125,
-        "flex_cached_tokens_price_per_million": 0.0125,
-        "flex_caching_tokens_price_per_million": null,
-        "flex_output_tokens_price_per_million": 1,
-        "fast_mode_input_tokens_price_per_million": 0.45,
-        "fast_mode_cached_tokens_price_per_million": 0.045,
-        "fast_mode_caching_tokens_price_per_million": null,
-        "fast_mode_output_tokens_price_per_million": 3.6
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "0.125",
+              "cached_input": "0.0125",
+              "cache_write": null,
+              "output": "1"
+            }
+          },
+          "flex": {
+            "rates": {
+              "input": "0.125",
+              "cached_input": "0.0125",
+              "cache_write": null,
+              "output": "1"
+            }
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "0.45",
+              "cached_input": "0.045",
+              "cache_write": null,
+              "output": "3.6"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "limits": {
         "max_input_tokens": 272000,
@@ -1219,7 +2043,8 @@
         "deprecated": true,
         "deprecated_date": "2026-06-11",
         "retirement_date": "2026-12-11",
-        "deprecated_reason": "replaced by gpt-6.1-terra"
+        "deprecated_reason": "replaced by gpt-6.1-terra",
+        "replaced_by": "gpt-6.1-terra"
       }
     },
     {
@@ -1250,19 +2075,36 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "batch_input_tokens_price_per_million": 0.625,
-        "batch_cached_tokens_price_per_million": 0.0625,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 5,
-        "flex_input_tokens_price_per_million": 0.625,
-        "flex_cached_tokens_price_per_million": 0.0625,
-        "flex_caching_tokens_price_per_million": null,
-        "flex_output_tokens_price_per_million": 5,
-        "fast_mode_input_tokens_price_per_million": 2.5,
-        "fast_mode_cached_tokens_price_per_million": 0.25,
-        "fast_mode_caching_tokens_price_per_million": null,
-        "fast_mode_output_tokens_price_per_million": 20
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "0.625",
+              "cached_input": "0.0625",
+              "cache_write": null,
+              "output": "5"
+            }
+          },
+          "flex": {
+            "rates": {
+              "input": "0.625",
+              "cached_input": "0.0625",
+              "cache_write": null,
+              "output": "5"
+            }
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "2.5",
+              "cached_input": "0.25",
+              "cache_write": null,
+              "output": "20"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "limits": {
         "max_input_tokens": 272000,
@@ -1278,7 +2120,8 @@
         "deprecated": true,
         "deprecated_date": "2026-06-11",
         "retirement_date": "2026-12-11",
-        "deprecated_reason": "replaced by gpt-6.1-sol"
+        "deprecated_reason": "replaced by gpt-6.2-sol",
+        "replaced_by": "gpt-6.2-sol"
       }
     },
     {
@@ -1308,10 +2151,12 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "limits": {
-        "max_input_tokens": 272000,
         "max_output_tokens": 16384
       },
       "metadata": {
@@ -1350,7 +2195,9 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "limits": {
         "max_output_tokens": 128000
@@ -1391,7 +2238,9 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "limits": {
         "max_output_tokens": 128000
@@ -1433,11 +2282,20 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "fast_mode_input_tokens_price_per_million": 3.5,
-        "fast_mode_cached_tokens_price_per_million": 0.35,
-        "fast_mode_caching_tokens_price_per_million": null,
-        "fast_mode_output_tokens_price_per_million": 28
+        "services": {
+          "fast_mode": {
+            "rates": {
+              "input": "3.5",
+              "cached_input": "0.35",
+              "cache_write": null,
+              "output": "28"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "limits": {
         "max_input_tokens": 272000,
@@ -1481,9 +2339,18 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "batch_input_tokens_price_per_million": 1,
-        "batch_output_tokens_price_per_million": 4
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "1",
+              "output": "4"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "limits": {
         "max_output_tokens": 100000
@@ -1525,29 +2392,66 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "input_tokens_price_per_million_high_context": 60,
-        "output_tokens_price_per_million_high_context": 270,
-        "batch_input_tokens_price_per_million": 15,
-        "batch_cached_tokens_price_per_million": null,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 90,
-        "batch_input_tokens_price_per_million_high_context": 30,
-        "batch_cached_tokens_price_per_million_high_context": null,
-        "batch_caching_tokens_price_per_million_high_context": null,
-        "batch_output_tokens_price_per_million_high_context": 135,
-        "flex_input_tokens_price_per_million": 15,
-        "flex_cached_tokens_price_per_million": null,
-        "flex_caching_tokens_price_per_million": null,
-        "flex_output_tokens_price_per_million": 90,
-        "flex_input_tokens_price_per_million_high_context": 30,
-        "flex_cached_tokens_price_per_million_high_context": null,
-        "flex_caching_tokens_price_per_million_high_context": null,
-        "flex_output_tokens_price_per_million_high_context": 135,
-        "regional_processing_uplift_multiplier": 1.1
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "60",
+              "output": "270"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "15",
+              "cached_input": null,
+              "cache_write": null,
+              "output": "90"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "30",
+                  "cached_input": null,
+                  "cache_write": null,
+                  "output": "135"
+                }
+              }
+            ]
+          },
+          "flex": {
+            "rates": {
+              "input": "15",
+              "cached_input": null,
+              "cache_write": null,
+              "output": "90"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "30",
+                  "cached_input": null,
+                  "cache_write": null,
+                  "output": "135"
+                }
+              }
+            ]
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
-        "high_context": 272000,
         "max_output_tokens": 128000
       },
       "metadata": {
@@ -1585,7 +2489,10 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "limits": {
         "max_input_tokens": 272000,
@@ -1618,34 +2525,42 @@
         "input": ["image", "text"],
         "output": ["text", "image"]
       },
-      "backendUrls": ["/v1/images/generations"],
+      "backendUrls": ["https://api.openai.com/v1/images/generations"],
       "additionalPricePerMillion": {
-        "batch_input_tokens_price_per_million": 2.5,
-        "batch_cached_tokens_price_per_million": 0.63,
-        "batch_output_tokens_price_per_million": 5,
         "image_tokens": {
-          "input_image_tokens_price_per_million": 8,
-          "output_image_tokens_price_per_million": 32,
-          "cached_input_image_tokens_price_per_million": 2,
-          "batch_input_image_tokens_price_per_million": 4,
-          "batch_output_image_tokens_price_per_million": 16,
-          "batch_cached_input_image_tokens_price_per_million": 1
+          "input_image_tokens_price_per_million": "8",
+          "output_image_tokens_price_per_million": "32",
+          "cached_input_image_tokens_price_per_million": "2"
         },
         "image_generation": {
           "low": {
-            "1024x1024": 0.009,
-            "1024x1536": 0.013,
-            "1536x1024": 0.013
+            "1024x1024": "0.009",
+            "1024x1536": "0.013",
+            "1536x1024": "0.013"
           },
           "high": {
-            "1024x1024": 0.133,
-            "1024x1536": 0.2,
-            "1536x1024": 0.2
+            "1024x1024": "0.133",
+            "1024x1536": "0.2",
+            "1536x1024": "0.2"
           },
           "medium": {
-            "1024x1024": 0.034,
-            "1024x1536": 0.05,
-            "1536x1024": 0.05
+            "1024x1024": "0.034",
+            "1024x1536": "0.05",
+            "1536x1024": "0.05"
+          }
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "2.5",
+              "cached_input": "0.63",
+              "output": "5"
+            },
+            "image_tokens": {
+              "input_image_tokens_price_per_million": "4",
+              "output_image_tokens_price_per_million": "16",
+              "cached_input_image_tokens_price_per_million": "1"
+            }
           }
         }
       },
@@ -1697,10 +2612,12 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "limits": {
-        "max_input_tokens": 272000,
         "max_output_tokens": 16384
       },
       "metadata": {
@@ -1739,9 +2656,18 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "batch_input_tokens_price_per_million": 5,
-        "batch_output_tokens_price_per_million": 20
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "5",
+              "output": "20"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "limits": {
         "max_output_tokens": 100000
@@ -1786,34 +2712,76 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "input_tokens_price_per_million_high_context": 5,
-        "cached_tokens_price_per_million_high_context": 0.5,
-        "output_tokens_price_per_million_high_context": 22.5,
-        "batch_input_tokens_price_per_million": 1.25,
-        "batch_cached_tokens_price_per_million": 0.13,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 7.5,
-        "batch_input_tokens_price_per_million_high_context": 2.5,
-        "batch_cached_tokens_price_per_million_high_context": 0.25,
-        "batch_caching_tokens_price_per_million_high_context": null,
-        "batch_output_tokens_price_per_million_high_context": 11.25,
-        "flex_input_tokens_price_per_million": 1.25,
-        "flex_cached_tokens_price_per_million": 0.13,
-        "flex_caching_tokens_price_per_million": null,
-        "flex_output_tokens_price_per_million": 7.5,
-        "flex_input_tokens_price_per_million_high_context": 2.5,
-        "flex_cached_tokens_price_per_million_high_context": 0.25,
-        "flex_caching_tokens_price_per_million_high_context": null,
-        "flex_output_tokens_price_per_million_high_context": 11.25,
-        "fast_mode_input_tokens_price_per_million": 5,
-        "fast_mode_cached_tokens_price_per_million": 0.5,
-        "fast_mode_caching_tokens_price_per_million": null,
-        "fast_mode_output_tokens_price_per_million": 30,
-        "regional_processing_uplift_multiplier": 1.1
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "5",
+              "cached_input": "0.5",
+              "output": "22.5"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "1.25",
+              "cached_input": "0.13",
+              "cache_write": null,
+              "output": "7.5"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "2.5",
+                  "cached_input": "0.25",
+                  "cache_write": null,
+                  "output": "11.25"
+                }
+              }
+            ]
+          },
+          "flex": {
+            "rates": {
+              "input": "1.25",
+              "cached_input": "0.13",
+              "cache_write": null,
+              "output": "7.5"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "2.5",
+                  "cached_input": "0.25",
+                  "cache_write": null,
+                  "output": "11.25"
+                }
+              }
+            ]
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "5",
+              "cached_input": "0.5",
+              "cache_write": null,
+              "output": "30"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
-        "high_context": 272000,
         "max_output_tokens": 128000
       },
       "metadata": {
@@ -1850,7 +2818,9 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "limits": {
         "max_output_tokens": 128000
@@ -1881,34 +2851,41 @@
         "input": ["image", "text"],
         "output": ["image"]
       },
-      "backendUrls": ["/v1/images/generations"],
+      "backendUrls": ["https://api.openai.com/v1/images/generations"],
       "additionalPricePerMillion": {
-        "batch_input_tokens_price_per_million": 1,
-        "batch_cached_tokens_price_per_million": 0.1,
-        "batch_output_tokens_price_per_million": null,
         "image_tokens": {
-          "input_image_tokens_price_per_million": 2.5,
-          "output_image_tokens_price_per_million": 8,
-          "cached_input_image_tokens_price_per_million": 0.25,
-          "batch_input_image_tokens_price_per_million": 1.25,
-          "batch_output_image_tokens_price_per_million": 4,
-          "batch_cached_input_image_tokens_price_per_million": 0.13
+          "input_image_tokens_price_per_million": "2.5",
+          "output_image_tokens_price_per_million": "8",
+          "cached_input_image_tokens_price_per_million": "0.25"
         },
         "image_generation": {
           "low": {
-            "1024x1024": 0.005,
-            "1024x1536": 0.006,
-            "1536x1024": 0.006
+            "1024x1024": "0.005",
+            "1024x1536": "0.006",
+            "1536x1024": "0.006"
           },
           "high": {
-            "1024x1024": 0.036,
-            "1024x1536": 0.052,
-            "1536x1024": 0.052
+            "1024x1024": "0.036",
+            "1024x1536": "0.052",
+            "1536x1024": "0.052"
           },
           "medium": {
-            "1024x1024": 0.011,
-            "1024x1536": 0.015,
-            "1536x1024": 0.015
+            "1024x1024": "0.011",
+            "1024x1536": "0.015",
+            "1536x1024": "0.015"
+          }
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "1",
+              "cached_input": "0.1"
+            },
+            "image_tokens": {
+              "input_image_tokens_price_per_million": "1.25",
+              "output_image_tokens_price_per_million": "4",
+              "cached_input_image_tokens_price_per_million": "0.13"
+            }
           }
         }
       },
@@ -1960,10 +2937,12 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "limits": {
-        "max_input_tokens": 272000,
         "max_output_tokens": 16384
       },
       "metadata": {
@@ -1992,34 +2971,42 @@
         "input": ["image", "text"],
         "output": ["text", "image"]
       },
-      "backendUrls": ["/v1/images/generations"],
+      "backendUrls": ["https://api.openai.com/v1/images/generations"],
       "additionalPricePerMillion": {
-        "batch_input_tokens_price_per_million": 2.5,
-        "batch_cached_tokens_price_per_million": 0.63,
-        "batch_output_tokens_price_per_million": 5,
         "image_tokens": {
-          "input_image_tokens_price_per_million": 8,
-          "output_image_tokens_price_per_million": 32,
-          "cached_input_image_tokens_price_per_million": 2,
-          "batch_input_image_tokens_price_per_million": 4,
-          "batch_output_image_tokens_price_per_million": 16,
-          "batch_cached_input_image_tokens_price_per_million": 1
+          "input_image_tokens_price_per_million": "8",
+          "output_image_tokens_price_per_million": "32",
+          "cached_input_image_tokens_price_per_million": "2"
         },
         "image_generation": {
           "low": {
-            "1024x1024": 0.009,
-            "1024x1536": 0.013,
-            "1536x1024": 0.013
+            "1024x1024": "0.009",
+            "1024x1536": "0.013",
+            "1536x1024": "0.013"
           },
           "high": {
-            "1024x1024": 0.133,
-            "1024x1536": 0.2,
-            "1536x1024": 0.2
+            "1024x1024": "0.133",
+            "1024x1536": "0.2",
+            "1536x1024": "0.2"
           },
           "medium": {
-            "1024x1024": 0.034,
-            "1024x1536": 0.05,
-            "1536x1024": 0.05
+            "1024x1024": "0.034",
+            "1024x1536": "0.05",
+            "1536x1024": "0.05"
+          }
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "2.5",
+              "cached_input": "0.63",
+              "output": "5"
+            },
+            "image_tokens": {
+              "input_image_tokens_price_per_million": "4",
+              "output_image_tokens_price_per_million": "16",
+              "cached_input_image_tokens_price_per_million": "1"
+            }
           }
         }
       },
@@ -2069,7 +3056,9 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "limits": {
         "max_input_tokens": 272000,
@@ -2112,11 +3101,19 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "batch_input_tokens_price_per_million": 7.5,
-        "batch_cached_tokens_price_per_million": null,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 60
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "7.5",
+              "cached_input": null,
+              "cache_write": null,
+              "output": "60"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "limits": {
         "max_output_tokens": 272000
@@ -2131,7 +3128,8 @@
         "deprecated": true,
         "deprecated_date": "2026-06-11",
         "retirement_date": "2026-12-11",
-        "deprecated_reason": "replaced by gpt-6.1-sol with reasoning.mode: pro"
+        "deprecated_reason": "replaced by gpt-6.2-sol with reasoning.mode: pro",
+        "replaced_by": "gpt-6.2-sol"
       }
     },
     {
@@ -2151,8 +3149,14 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "batch_input_tokens_price_per_million": 1.5,
-        "batch_output_tokens_price_per_million": 6
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "1.5",
+              "output": "6"
+            }
+          }
+        }
       },
       "limits": {
         "max_output_tokens": 1024
@@ -2193,11 +3197,19 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "batch_input_tokens_price_per_million": 10.5,
-        "batch_cached_tokens_price_per_million": null,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 84
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "10.5",
+              "cached_input": null,
+              "cache_write": null,
+              "output": "84"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "limits": {
         "max_output_tokens": 128000
@@ -2239,19 +3251,36 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "batch_input_tokens_price_per_million": 0.875,
-        "batch_cached_tokens_price_per_million": 0.0875,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 7,
-        "flex_input_tokens_price_per_million": 0.875,
-        "flex_cached_tokens_price_per_million": 0.0875,
-        "flex_caching_tokens_price_per_million": null,
-        "flex_output_tokens_price_per_million": 7,
-        "fast_mode_input_tokens_price_per_million": 3.5,
-        "fast_mode_cached_tokens_price_per_million": 0.35,
-        "fast_mode_caching_tokens_price_per_million": null,
-        "fast_mode_output_tokens_price_per_million": 28
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "0.875",
+              "cached_input": "0.0875",
+              "cache_write": null,
+              "output": "7"
+            }
+          },
+          "flex": {
+            "rates": {
+              "input": "0.875",
+              "cached_input": "0.0875",
+              "cache_write": null,
+              "output": "7"
+            }
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "3.5",
+              "cached_input": "0.35",
+              "cache_write": null,
+              "output": "28"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "limits": {
         "max_output_tokens": 128000
@@ -2293,19 +3322,36 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "batch_input_tokens_price_per_million": 0.625,
-        "batch_cached_tokens_price_per_million": 0.0625,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 5,
-        "flex_input_tokens_price_per_million": 0.625,
-        "flex_cached_tokens_price_per_million": 0.0625,
-        "flex_caching_tokens_price_per_million": null,
-        "flex_output_tokens_price_per_million": 5,
-        "fast_mode_input_tokens_price_per_million": 2.5,
-        "fast_mode_cached_tokens_price_per_million": 0.25,
-        "fast_mode_caching_tokens_price_per_million": null,
-        "fast_mode_output_tokens_price_per_million": 20
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "0.625",
+              "cached_input": "0.0625",
+              "cache_write": null,
+              "output": "5"
+            }
+          },
+          "flex": {
+            "rates": {
+              "input": "0.625",
+              "cached_input": "0.0625",
+              "cache_write": null,
+              "output": "5"
+            }
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "2.5",
+              "cached_input": "0.25",
+              "cache_write": null,
+              "output": "20"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "limits": {
         "max_output_tokens": 128000
@@ -2350,10 +3396,12 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "limits": {
-        "max_input_tokens": 272000,
         "max_output_tokens": 16384
       },
       "metadata": {
@@ -2395,19 +3443,36 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "batch_input_tokens_price_per_million": 1,
-        "batch_cached_tokens_price_per_million": null,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 4,
-        "flex_input_tokens_price_per_million": 1,
-        "flex_cached_tokens_price_per_million": 0.25,
-        "flex_caching_tokens_price_per_million": null,
-        "flex_output_tokens_price_per_million": 4,
-        "fast_mode_input_tokens_price_per_million": 3.5,
-        "fast_mode_cached_tokens_price_per_million": 0.875,
-        "fast_mode_caching_tokens_price_per_million": null,
-        "fast_mode_output_tokens_price_per_million": 14
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "1",
+              "cached_input": null,
+              "cache_write": null,
+              "output": "4"
+            }
+          },
+          "flex": {
+            "rates": {
+              "input": "1",
+              "cached_input": "0.25",
+              "cache_write": null,
+              "output": "4"
+            }
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "3.5",
+              "cached_input": "0.875",
+              "cache_write": null,
+              "output": "14"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "limits": {
         "max_output_tokens": 100000
@@ -2421,7 +3486,8 @@
         "deprecated": true,
         "deprecated_date": "2026-06-11",
         "retirement_date": "2026-12-11",
-        "deprecated_reason": "replaced by gpt-6.1-sol"
+        "deprecated_reason": "replaced by gpt-6.2-sol",
+        "replaced_by": "gpt-6.2-sol"
       }
     },
     {
@@ -2451,19 +3517,36 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "batch_input_tokens_price_per_million": 0.55,
-        "batch_cached_tokens_price_per_million": null,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 2.2,
-        "flex_input_tokens_price_per_million": 0.55,
-        "flex_cached_tokens_price_per_million": 0.138,
-        "flex_caching_tokens_price_per_million": null,
-        "flex_output_tokens_price_per_million": 2.2,
-        "fast_mode_input_tokens_price_per_million": 2,
-        "fast_mode_cached_tokens_price_per_million": 0.5,
-        "fast_mode_caching_tokens_price_per_million": null,
-        "fast_mode_output_tokens_price_per_million": 8
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "0.55",
+              "cached_input": null,
+              "cache_write": null,
+              "output": "2.2"
+            }
+          },
+          "flex": {
+            "rates": {
+              "input": "0.55",
+              "cached_input": "0.138",
+              "cache_write": null,
+              "output": "2.2"
+            }
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "2",
+              "cached_input": "0.5",
+              "cache_write": null,
+              "output": "8"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "limits": {
         "max_output_tokens": 100000
@@ -2507,15 +3590,28 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "batch_input_tokens_price_per_million": 1,
-        "batch_cached_tokens_price_per_million": null,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 4,
-        "fast_mode_input_tokens_price_per_million": 3.5,
-        "fast_mode_cached_tokens_price_per_million": 0.875,
-        "fast_mode_caching_tokens_price_per_million": null,
-        "fast_mode_output_tokens_price_per_million": 14
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "1",
+              "cached_input": null,
+              "cache_write": null,
+              "output": "4"
+            }
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "3.5",
+              "cached_input": "0.875",
+              "cache_write": null,
+              "output": "14"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "limits": {
         "max_output_tokens": 32768
@@ -2555,15 +3651,28 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "batch_input_tokens_price_per_million": 0.2,
-        "batch_cached_tokens_price_per_million": null,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 0.8,
-        "fast_mode_input_tokens_price_per_million": 0.7,
-        "fast_mode_cached_tokens_price_per_million": 0.175,
-        "fast_mode_caching_tokens_price_per_million": null,
-        "fast_mode_output_tokens_price_per_million": 2.8
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "0.2",
+              "cached_input": null,
+              "cache_write": null,
+              "output": "0.8"
+            }
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "0.7",
+              "cached_input": "0.175",
+              "cache_write": null,
+              "output": "2.8"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "limits": {
         "max_output_tokens": 32768
@@ -2602,14 +3711,27 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "batch_input_tokens_price_per_million": 0.05,
-        "batch_cached_tokens_price_per_million": null,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 0.2,
-        "fast_mode_input_tokens_price_per_million": 0.2,
-        "fast_mode_cached_tokens_price_per_million": 0.05,
-        "fast_mode_caching_tokens_price_per_million": null,
-        "fast_mode_output_tokens_price_per_million": 0.8
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "0.05",
+              "cached_input": null,
+              "cache_write": null,
+              "output": "0.2"
+            }
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "0.2",
+              "cached_input": "0.05",
+              "cache_write": null,
+              "output": "0.8"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "limits": {
         "max_output_tokens": 32768
@@ -2641,34 +3763,41 @@
         "input": ["text", "image"],
         "output": ["image"]
       },
-      "backendUrls": ["/v1/images/generations"],
+      "backendUrls": ["https://api.openai.com/v1/images/generations"],
       "additionalPricePerMillion": {
-        "batch_input_tokens_price_per_million": 2.5,
-        "batch_cached_tokens_price_per_million": 0.63,
-        "batch_output_tokens_price_per_million": null,
         "image_tokens": {
-          "input_image_tokens_price_per_million": 10,
-          "output_image_tokens_price_per_million": 40,
-          "cached_input_image_tokens_price_per_million": 2.5,
-          "batch_input_image_tokens_price_per_million": 5,
-          "batch_output_image_tokens_price_per_million": 20,
-          "batch_cached_input_image_tokens_price_per_million": 1.25
+          "input_image_tokens_price_per_million": "10",
+          "output_image_tokens_price_per_million": "40",
+          "cached_input_image_tokens_price_per_million": "2.5"
         },
         "image_generation": {
           "low": {
-            "1024x1024": 0.011,
-            "1024x1536": 0.016,
-            "1536x1024": 0.016
+            "1024x1024": "0.011",
+            "1024x1536": "0.016",
+            "1536x1024": "0.016"
           },
           "high": {
-            "1024x1024": 0.167,
-            "1024x1536": 0.25,
-            "1536x1024": 0.25
+            "1024x1024": "0.167",
+            "1024x1536": "0.25",
+            "1536x1024": "0.25"
           },
           "medium": {
-            "1024x1024": 0.042,
-            "1024x1536": 0.063,
-            "1536x1024": 0.063
+            "1024x1024": "0.042",
+            "1024x1536": "0.063",
+            "1536x1024": "0.063"
+          }
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "2.5",
+              "cached_input": "0.63"
+            },
+            "image_tokens": {
+              "input_image_tokens_price_per_million": "5",
+              "output_image_tokens_price_per_million": "20",
+              "cached_input_image_tokens_price_per_million": "1.25"
+            }
           }
         }
       },
@@ -2716,10 +3845,16 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "batch_input_tokens_price_per_million": 75,
-        "batch_cached_tokens_price_per_million": null,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 300
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "75",
+              "cached_input": null,
+              "cache_write": null,
+              "output": "300"
+            }
+          }
+        }
       },
       "limits": {
         "max_output_tokens": 100000
@@ -2746,13 +3881,17 @@
       "cachedTokensPricePerMillion": null,
       "cachingTokensPricePerMillion": null,
       "contextWindow": 128000,
-      "capabilities": ["native_streaming", "structured_outputs", "vision", "web_search"],
+      "capabilities": [
+        "native_streaming",
+        "structured_outputs",
+        "vision",
+        "web_search"
+      ],
       "modalities": {
         "input": ["text"],
         "output": ["text"]
       },
       "backendUrls": ["https://api.openai.com/v1/"],
-      "additionalPricePerMillion": {},
       "limits": {
         "max_output_tokens": 16384
       },
@@ -2797,10 +3936,19 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "batch_input_tokens_price_per_million": 0.55,
-        "batch_cached_tokens_price_per_million": null,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 2.2
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "0.55",
+              "cached_input": null,
+              "cache_write": null,
+              "output": "2.2"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "limits": {
         "max_output_tokens": 100000
@@ -2842,10 +3990,16 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "batch_input_tokens_price_per_million": 7.5,
-        "batch_cached_tokens_price_per_million": null,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 30
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "7.5",
+              "cached_input": null,
+              "cache_write": null,
+              "output": "30"
+            }
+          }
+        }
       },
       "limits": {
         "max_output_tokens": 100000
@@ -2883,7 +4037,6 @@
         "output": ["text"]
       },
       "backendUrls": ["https://api.openai.com/v1/"],
-      "additionalPricePerMillion": {},
       "limits": {
         "max_output_tokens": 16384
       },
@@ -2921,14 +4074,24 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "batch_input_tokens_price_per_million": 2.5,
-        "batch_cached_tokens_price_per_million": null,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 7.5,
-        "fast_mode_input_tokens_price_per_million": 8.75,
-        "fast_mode_cached_tokens_price_per_million": null,
-        "fast_mode_caching_tokens_price_per_million": null,
-        "fast_mode_output_tokens_price_per_million": 26.25
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "2.5",
+              "cached_input": null,
+              "cache_write": null,
+              "output": "7.5"
+            }
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "8.75",
+              "cached_input": null,
+              "cache_write": null,
+              "output": "26.25"
+            }
+          }
+        }
       },
       "limits": {
         "max_output_tokens": 16384
@@ -2977,15 +4140,28 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "batch_input_tokens_price_per_million": 1.25,
-        "batch_cached_tokens_price_per_million": null,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 5,
-        "fast_mode_input_tokens_price_per_million": 4.25,
-        "fast_mode_cached_tokens_price_per_million": 2.125,
-        "fast_mode_caching_tokens_price_per_million": null,
-        "fast_mode_output_tokens_price_per_million": 17
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "1.25",
+              "cached_input": null,
+              "cache_write": null,
+              "output": "5"
+            }
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "4.25",
+              "cached_input": "2.125",
+              "cache_write": null,
+              "output": "17"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "limits": {
         "max_output_tokens": 16384
@@ -3020,7 +4196,6 @@
         "output": ["text"]
       },
       "backendUrls": ["https://api.openai.com/v1/"],
-      "additionalPricePerMillion": {},
       "limits": {
         "max_output_tokens": 16384
       },
@@ -3068,15 +4243,28 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "batch_input_tokens_price_per_million": 0.075,
-        "batch_cached_tokens_price_per_million": null,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 0.3,
-        "fast_mode_input_tokens_price_per_million": 0.25,
-        "fast_mode_cached_tokens_price_per_million": 0.125,
-        "fast_mode_caching_tokens_price_per_million": null,
-        "fast_mode_output_tokens_price_per_million": 1
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "0.075",
+              "cached_input": null,
+              "cache_write": null,
+              "output": "0.3"
+            }
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "0.25",
+              "cached_input": "0.125",
+              "cache_write": null,
+              "output": "1"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        }
       },
       "limits": {
         "max_output_tokens": 16384
@@ -3106,10 +4294,16 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "batch_input_tokens_price_per_million": 5,
-        "batch_cached_tokens_price_per_million": null,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 15
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "5",
+              "cached_input": null,
+              "cache_write": null,
+              "output": "15"
+            }
+          }
+        }
       },
       "limits": {
         "max_output_tokens": 4096
@@ -3149,10 +4343,16 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "batch_input_tokens_price_per_million": 0.25,
-        "batch_cached_tokens_price_per_million": null,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 0.75
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "0.25",
+              "cached_input": null,
+              "cache_write": null,
+              "output": "0.75"
+            }
+          }
+        }
       },
       "limits": {
         "max_output_tokens": 4096
@@ -3191,10 +4391,16 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "batch_input_tokens_price_per_million": 15,
-        "batch_cached_tokens_price_per_million": null,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 30
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "15",
+              "cached_input": null,
+              "cache_write": null,
+              "output": "30"
+            }
+          }
+        }
       },
       "limits": {
         "max_output_tokens": 8192
@@ -3240,34 +4446,76 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "input_tokens_price_per_million_high_context": 10,
-        "cached_tokens_price_per_million_high_context": 1,
-        "output_tokens_price_per_million_high_context": 45,
-        "batch_input_tokens_price_per_million": 2.5,
-        "batch_cached_tokens_price_per_million": 0.25,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 15,
-        "batch_input_tokens_price_per_million_high_context": 5,
-        "batch_cached_tokens_price_per_million_high_context": 0.5,
-        "batch_caching_tokens_price_per_million_high_context": null,
-        "batch_output_tokens_price_per_million_high_context": 22.5,
-        "flex_input_tokens_price_per_million": 2.5,
-        "flex_cached_tokens_price_per_million": 0.25,
-        "flex_caching_tokens_price_per_million": null,
-        "flex_output_tokens_price_per_million": 15,
-        "flex_input_tokens_price_per_million_high_context": 5,
-        "flex_cached_tokens_price_per_million_high_context": 0.5,
-        "flex_caching_tokens_price_per_million_high_context": null,
-        "flex_output_tokens_price_per_million_high_context": 22.5,
-        "fast_mode_input_tokens_price_per_million": 12.5,
-        "fast_mode_cached_tokens_price_per_million": 1.25,
-        "fast_mode_caching_tokens_price_per_million": null,
-        "fast_mode_output_tokens_price_per_million": 75,
-        "regional_processing_uplift_multiplier": 1.1
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "10",
+              "cached_input": "1",
+              "output": "45"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "2.5",
+              "cached_input": "0.25",
+              "cache_write": null,
+              "output": "15"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "5",
+                  "cached_input": "0.5",
+                  "cache_write": null,
+                  "output": "22.5"
+                }
+              }
+            ]
+          },
+          "flex": {
+            "rates": {
+              "input": "2.5",
+              "cached_input": "0.25",
+              "cache_write": null,
+              "output": "15"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "5",
+                  "cached_input": "0.5",
+                  "cache_write": null,
+                  "output": "22.5"
+                }
+              }
+            ]
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "12.5",
+              "cached_input": "1.25",
+              "cache_write": null,
+              "output": "75"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
-        "high_context": 272000,
         "max_output_tokens": 128000
       },
       "metadata": {
@@ -3305,21 +4553,43 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "input_tokens_price_per_million_high_context": 60,
-        "output_tokens_price_per_million_high_context": 270,
-        "batch_input_tokens_price_per_million": 15,
-        "batch_cached_tokens_price_per_million": null,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 90,
-        "flex_input_tokens_price_per_million": 15,
-        "flex_cached_tokens_price_per_million": null,
-        "flex_caching_tokens_price_per_million": null,
-        "flex_output_tokens_price_per_million": 90,
-        "regional_processing_uplift_multiplier": 1.1
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "60",
+              "output": "270"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "15",
+              "cached_input": null,
+              "cache_write": null,
+              "output": "90"
+            }
+          },
+          "flex": {
+            "rates": {
+              "input": "15",
+              "cached_input": null,
+              "cache_write": null,
+              "output": "90"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
-        "high_context": 272000,
         "max_output_tokens": 128000
       },
       "metadata": {
@@ -3360,20 +4630,39 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "batch_input_tokens_price_per_million": 0.375,
-        "batch_cached_tokens_price_per_million": 0.0375,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 2.25,
-        "flex_input_tokens_price_per_million": 0.375,
-        "flex_cached_tokens_price_per_million": 0.0375,
-        "flex_caching_tokens_price_per_million": null,
-        "flex_output_tokens_price_per_million": 2.25,
-        "fast_mode_input_tokens_price_per_million": 1.5,
-        "fast_mode_cached_tokens_price_per_million": 0.15,
-        "fast_mode_caching_tokens_price_per_million": null,
-        "fast_mode_output_tokens_price_per_million": 9,
-        "regional_processing_uplift_multiplier": 1.1
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "0.375",
+              "cached_input": "0.0375",
+              "cache_write": null,
+              "output": "2.25"
+            }
+          },
+          "flex": {
+            "rates": {
+              "input": "0.375",
+              "cached_input": "0.0375",
+              "cache_write": null,
+              "output": "2.25"
+            }
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "1.5",
+              "cached_input": "0.15",
+              "cache_write": null,
+              "output": "9"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
         "max_input_tokens": 272000,
@@ -3416,16 +4705,31 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "batch_input_tokens_price_per_million": 0.1,
-        "batch_cached_tokens_price_per_million": 0.01,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 0.625,
-        "flex_input_tokens_price_per_million": 0.1,
-        "flex_cached_tokens_price_per_million": 0.01,
-        "flex_caching_tokens_price_per_million": null,
-        "flex_output_tokens_price_per_million": 0.625,
-        "regional_processing_uplift_multiplier": 1.1
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "0.1",
+              "cached_input": "0.01",
+              "cache_write": null,
+              "output": "0.625"
+            }
+          },
+          "flex": {
+            "rates": {
+              "input": "0.1",
+              "cached_input": "0.01",
+              "cache_write": null,
+              "output": "0.625"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
         "max_input_tokens": 272000,
@@ -3469,11 +4773,19 @@
       },
       "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "web_search_per_thousand_calls": 10,
-        "batch_input_tokens_price_per_million": 10,
-        "batch_cached_tokens_price_per_million": null,
-        "batch_caching_tokens_price_per_million": null,
-        "batch_output_tokens_price_per_million": 40
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "10",
+              "cached_input": null,
+              "cache_write": null,
+              "output": "40"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "limits": {
         "max_output_tokens": 100000
@@ -3487,7 +4799,8 @@
         "deprecated": true,
         "deprecated_date": "2026-06-11",
         "retirement_date": "2026-12-11",
-        "deprecated_reason": "replaced by gpt-6.1-sol with reasoning.mode: pro"
+        "deprecated_reason": "replaced by gpt-6.2-sol with reasoning.mode: pro",
+        "replaced_by": "gpt-6.2-sol"
       }
     },
     {
@@ -3505,34 +4818,41 @@
         "input": ["image", "text"],
         "output": ["image"]
       },
-      "backendUrls": ["/v1/images/generations"],
+      "backendUrls": ["https://api.openai.com/v1/images/generations"],
       "additionalPricePerMillion": {
-        "batch_input_tokens_price_per_million": 2.5,
-        "batch_cached_tokens_price_per_million": 0.625,
-        "batch_output_tokens_price_per_million": null,
         "image_tokens": {
-          "input_image_tokens_price_per_million": 8,
-          "output_image_tokens_price_per_million": 30,
-          "cached_input_image_tokens_price_per_million": 2,
-          "batch_input_image_tokens_price_per_million": 4,
-          "batch_output_image_tokens_price_per_million": 15,
-          "batch_cached_input_image_tokens_price_per_million": 1
+          "input_image_tokens_price_per_million": "8",
+          "output_image_tokens_price_per_million": "30",
+          "cached_input_image_tokens_price_per_million": "2"
         },
         "image_generation": {
           "low": {
-            "1024x1024": 0.006,
-            "1024x1536": 0.005,
-            "1536x1024": 0.005
+            "1024x1024": "0.006",
+            "1024x1536": "0.005",
+            "1536x1024": "0.005"
           },
           "medium": {
-            "1024x1024": 0.053,
-            "1024x1536": 0.041,
-            "1536x1024": 0.041
+            "1024x1024": "0.053",
+            "1024x1536": "0.041",
+            "1536x1024": "0.041"
           },
           "high": {
-            "1024x1024": 0.211,
-            "1024x1536": 0.165,
-            "1536x1024": 0.165
+            "1024x1024": "0.211",
+            "1024x1536": "0.165",
+            "1536x1024": "0.165"
+          }
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "2.5",
+              "cached_input": "0.625"
+            },
+            "image_tokens": {
+              "input_image_tokens_price_per_million": "4",
+              "output_image_tokens_price_per_million": "15",
+              "cached_input_image_tokens_price_per_million": "1"
+            }
           }
         }
       },
@@ -3579,7 +4899,6 @@
       "isEnabled": false,
       "cachingTokensPricePerMillion": null,
       "backendUrls": ["https://api.openai.com/v1/"],
-      "additionalPricePerMillion": {},
       "limits": {
         "max_output_tokens": 100000
       },
@@ -3617,7 +4936,6 @@
       "isEnabled": false,
       "cachingTokensPricePerMillion": null,
       "backendUrls": ["https://api.openai.com/v1/"],
-      "additionalPricePerMillion": {},
       "limits": {
         "max_output_tokens": 16384
       },
@@ -3648,7 +4966,6 @@
       "isEnabled": false,
       "cachingTokensPricePerMillion": null,
       "backendUrls": ["https://api.openai.com/v1/"],
-      "additionalPricePerMillion": {},
       "limits": {
         "max_output_tokens": 16384
       },
@@ -3686,7 +5003,6 @@
       "isEnabled": false,
       "cachingTokensPricePerMillion": null,
       "backendUrls": ["https://api.openai.com/v1/"],
-      "additionalPricePerMillion": {},
       "limits": {
         "max_output_tokens": 4096
       },
@@ -3721,8 +5037,12 @@
       "provider": "openai",
       "isEnabled": false,
       "cachingTokensPricePerMillion": null,
+      "additionalPricePerMillion": {
+        "tools": {
+          "code_execution_per_gib_hour": "0.09"
+        }
+      },
       "backendUrls": ["https://api.openai.com/v1/"],
-      "additionalPricePerMillion": {},
       "limits": {
         "max_output_tokens": 65536
       },
@@ -3759,7 +5079,6 @@
       "isEnabled": false,
       "cachingTokensPricePerMillion": null,
       "backendUrls": ["https://api.openai.com/v1/"],
-      "additionalPricePerMillion": {},
       "limits": {
         "max_output_tokens": 32768
       },
@@ -3797,22 +5116,21 @@
       "provider": "openai",
       "isEnabled": false,
       "cachingTokensPricePerMillion": null,
-      "backendUrls": ["/v1/images/generations"],
+      "backendUrls": ["https://api.openai.com/v1/images/generations"],
       "additionalPricePerMillion": {
         "image_generation": {
           "standard": {
-            "1024x1024": 0.04,
-            "1024x1536": 0.08,
-            "1536x1024": 0.08
+            "1024x1024": "0.04",
+            "1024x1536": "0.08",
+            "1536x1024": "0.08"
           },
           "hd": {
-            "1024x1024": 0.08,
-            "1024x1536": 0.12,
-            "1536x1024": 0.12
+            "1024x1024": "0.08",
+            "1024x1536": "0.12",
+            "1536x1024": "0.12"
           }
         }
       },
-      "limits": {},
       "metadata": {
         "aliases": ["dall-e-3"],
         "source_url": "https://developers.openai.com/api/docs/models/dall-e-3",
@@ -3842,17 +5160,16 @@
       "provider": "openai",
       "isEnabled": false,
       "cachingTokensPricePerMillion": null,
-      "backendUrls": ["/v1/images/generations"],
+      "backendUrls": ["https://api.openai.com/v1/images/generations"],
       "additionalPricePerMillion": {
         "image_generation": {
           "standard": {
-            "1024x1024": 0.016,
-            "1024x1536": 0.018,
-            "1536x1024": 0.02
+            "1024x1024": "0.016",
+            "1024x1536": "0.018",
+            "1536x1024": "0.02"
           }
         }
       },
-      "limits": {},
       "metadata": {
         "aliases": ["dall-e-2"],
         "source_url": "https://developers.openai.com/api/docs/models/dall-e-2",
@@ -3887,28 +5204,17 @@
       "cachedTokensPricePerMillion": "1.2500000000",
       "cachingTokensPricePerMillion": null,
       "contextWindow": null,
-      "capabilities": [
-        "image_generation",
-        "prompt_caching",
-        "vision"
-      ],
+      "capabilities": ["image_generation", "prompt_caching", "vision"],
       "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "image"
-        ]
+        "input": ["text", "image"],
+        "output": ["image"]
       },
-      "backendUrls": [
-        "https://api.openai.com/v1/"
-      ],
+      "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
         "image_tokens": {
-          "input_image_tokens_price_per_million": 8,
-          "cached_input_image_tokens_price_per_million": 2,
-          "output_image_tokens_price_per_million": 30
+          "input_image_tokens_price_per_million": "8",
+          "output_image_tokens_price_per_million": "30",
+          "cached_input_image_tokens_price_per_million": "2"
         }
       },
       "limits": {
@@ -3923,23 +5229,10 @@
         "display_name": "GPT Image 2.6 Sunburst",
         "description": "Image generation and editing for detailed visual work",
         "release_date": "2026-11-04",
-        "aliases": [
-          "gpt-image-2.6-sunburst"
-        ],
+        "aliases": ["gpt-image-2.6-sunburst"],
         "options": {
-          "quality": [
-            "auto",
-            "low",
-            "medium",
-            "high",
-            "xhigh",
-            "max"
-          ],
-          "complexity": [
-            "low",
-            "medium",
-            "high"
-          ]
+          "quality": ["auto", "low", "medium", "high", "xhigh", "max"],
+          "complexity": ["low", "medium", "high"]
         }
       }
     },
@@ -3953,28 +5246,17 @@
       "cachedTokensPricePerMillion": "1.2500000000",
       "cachingTokensPricePerMillion": null,
       "contextWindow": null,
-      "capabilities": [
-        "image_generation",
-        "prompt_caching",
-        "vision"
-      ],
+      "capabilities": ["image_generation", "prompt_caching", "vision"],
       "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "image"
-        ]
+        "input": ["text", "image"],
+        "output": ["image"]
       },
-      "backendUrls": [
-        "https://api.openai.com/v1/"
-      ],
+      "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
         "image_tokens": {
-          "input_image_tokens_price_per_million": 8,
-          "cached_input_image_tokens_price_per_million": 2,
-          "output_image_tokens_price_per_million": 30
+          "input_image_tokens_price_per_million": "8",
+          "output_image_tokens_price_per_million": "30",
+          "cached_input_image_tokens_price_per_million": "2"
         }
       },
       "limits": {
@@ -3989,23 +5271,10 @@
         "display_name": "GPT Image 2.6 Flare",
         "description": "Image generation and editing for fast iteration",
         "release_date": "2026-11-04",
-        "aliases": [
-          "gpt-image-2.6-flare"
-        ],
+        "aliases": ["gpt-image-2.6-flare"],
         "options": {
-          "quality": [
-            "auto",
-            "low",
-            "medium",
-            "high",
-            "xhigh",
-            "max"
-          ],
-          "complexity": [
-            "low",
-            "medium",
-            "high"
-          ]
+          "quality": ["auto", "low", "medium", "high", "xhigh", "max"],
+          "complexity": ["low", "medium", "high"]
         }
       }
     },
@@ -4019,34 +5288,30 @@
       "cachedTokensPricePerMillion": "1.2500000000",
       "cachingTokensPricePerMillion": null,
       "contextWindow": null,
-      "capabilities": [
-        "image_generation",
-        "prompt_caching",
-        "vision"
-      ],
+      "capabilities": ["image_generation", "prompt_caching", "vision"],
       "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "image"
-        ]
+        "input": ["text", "image"],
+        "output": ["image"]
       },
-      "backendUrls": [
-        "https://api.openai.com/v1/"
-      ],
+      "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "batch_input_tokens_price_per_million": 2.5,
-        "batch_cached_tokens_price_per_million": 0.625,
-        "batch_output_tokens_price_per_million": null,
         "image_tokens": {
-          "input_image_tokens_price_per_million": 8,
-          "cached_input_image_tokens_price_per_million": 2,
-          "output_image_tokens_price_per_million": 30,
-          "batch_input_image_tokens_price_per_million": 4,
-          "batch_cached_input_image_tokens_price_per_million": 1,
-          "batch_output_image_tokens_price_per_million": 15
+          "input_image_tokens_price_per_million": "8",
+          "output_image_tokens_price_per_million": "30",
+          "cached_input_image_tokens_price_per_million": "2"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "2.5",
+              "cached_input": "0.625"
+            },
+            "image_tokens": {
+              "input_image_tokens_price_per_million": "4",
+              "output_image_tokens_price_per_million": "15",
+              "cached_input_image_tokens_price_per_million": "1"
+            }
+          }
         }
       },
       "limits": {
@@ -4067,14 +5332,7 @@
           "gpt-image-2.5-sunburst-2026-09-08"
         ],
         "options": {
-          "quality": [
-            "auto",
-            "low",
-            "medium",
-            "high",
-            "xhigh",
-            "max"
-          ]
+          "quality": ["auto", "low", "medium", "high", "xhigh", "max"]
         }
       }
     },
@@ -4088,34 +5346,30 @@
       "cachedTokensPricePerMillion": "1.2500000000",
       "cachingTokensPricePerMillion": null,
       "contextWindow": null,
-      "capabilities": [
-        "image_generation",
-        "prompt_caching",
-        "vision"
-      ],
+      "capabilities": ["image_generation", "prompt_caching", "vision"],
       "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "image"
-        ]
+        "input": ["text", "image"],
+        "output": ["image"]
       },
-      "backendUrls": [
-        "https://api.openai.com/v1/"
-      ],
+      "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "batch_input_tokens_price_per_million": 2.5,
-        "batch_cached_tokens_price_per_million": 0.625,
-        "batch_output_tokens_price_per_million": null,
         "image_tokens": {
-          "input_image_tokens_price_per_million": 8,
-          "cached_input_image_tokens_price_per_million": 2,
-          "output_image_tokens_price_per_million": 30,
-          "batch_input_image_tokens_price_per_million": 4,
-          "batch_cached_input_image_tokens_price_per_million": 1,
-          "batch_output_image_tokens_price_per_million": 15
+          "input_image_tokens_price_per_million": "8",
+          "output_image_tokens_price_per_million": "30",
+          "cached_input_image_tokens_price_per_million": "2"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "2.5",
+              "cached_input": "0.625"
+            },
+            "image_tokens": {
+              "input_image_tokens_price_per_million": "4",
+              "output_image_tokens_price_per_million": "15",
+              "cached_input_image_tokens_price_per_million": "1"
+            }
+          }
         }
       },
       "limits": {
@@ -4131,19 +5385,9 @@
         "display_name": "GPT Image 2.5 Flare",
         "description": "Generates and edits images from text and image inputs.",
         "release_date": "2026-09-08",
-        "aliases": [
-          "gpt-image-2.5-flare",
-          "gpt-image-2.5-flare-2026-09-08"
-        ],
+        "aliases": ["gpt-image-2.5-flare", "gpt-image-2.5-flare-2026-09-08"],
         "options": {
-          "quality": [
-            "auto",
-            "low",
-            "medium",
-            "high",
-            "xhigh",
-            "max"
-          ]
+          "quality": ["auto", "low", "medium", "high", "xhigh", "max"]
         }
       }
     },
@@ -4157,27 +5401,17 @@
       "cachedTokensPricePerMillion": null,
       "cachingTokensPricePerMillion": null,
       "contextWindow": 128000,
-      "capabilities": [
-        "speech_recognition",
-        "tool_choice",
-        "native_streaming"
-      ],
+      "capabilities": ["speech_recognition", "tool_choice", "native_streaming"],
       "modalities": {
-        "input": [
-          "text",
-          "audio"
-        ],
-        "output": [
-          "text",
-          "audio"
-        ]
+        "input": ["text", "audio"],
+        "output": ["text", "audio"]
       },
-      "backendUrls": [
-        "https://api.openai.com/v1/"
-      ],
+      "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "input_tokens_price_per_million_audio": 32,
-        "output_tokens_price_per_million_audio": 64
+        "rates": {
+          "audio_input": "32",
+          "audio_output": "64"
+        }
       },
       "limits": {
         "max_output_tokens": 16384
@@ -4187,9 +5421,7 @@
         "display_name": "GPT-Audio-1.5",
         "description": "Accepts text and audio and returns text or audio through Chat Completions.",
         "knowledge_cutoff": "2024-09-30",
-        "aliases": [
-          "gpt-audio-1.5"
-        ]
+        "aliases": ["gpt-audio-1.5"]
       }
     },
     {
@@ -4202,27 +5434,17 @@
       "cachedTokensPricePerMillion": null,
       "cachingTokensPricePerMillion": null,
       "contextWindow": 128000,
-      "capabilities": [
-        "speech_recognition",
-        "tool_choice",
-        "native_streaming"
-      ],
+      "capabilities": ["speech_recognition", "tool_choice", "native_streaming"],
       "modalities": {
-        "input": [
-          "text",
-          "audio"
-        ],
-        "output": [
-          "text",
-          "audio"
-        ]
+        "input": ["text", "audio"],
+        "output": ["text", "audio"]
       },
-      "backendUrls": [
-        "https://api.openai.com/v1/"
-      ],
+      "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "input_tokens_price_per_million_audio": 32,
-        "output_tokens_price_per_million_audio": 64
+        "rates": {
+          "audio_input": "32",
+          "audio_output": "64"
+        }
       },
       "limits": {
         "max_output_tokens": 16384
@@ -4232,10 +5454,7 @@
         "display_name": "GPT-Audio",
         "description": "Accepts text and audio and returns text or audio through Chat Completions.",
         "knowledge_cutoff": "2023-10-01",
-        "aliases": [
-          "gpt-audio",
-          "gpt-audio-2025-08-28"
-        ],
+        "aliases": ["gpt-audio", "gpt-audio-2025-08-28"],
         "deprecated": true,
         "deprecated_date": "2026-07-20",
         "retirement_date": "2027-01-20",
@@ -4252,27 +5471,17 @@
       "cachedTokensPricePerMillion": null,
       "cachingTokensPricePerMillion": null,
       "contextWindow": 128000,
-      "capabilities": [
-        "speech_recognition",
-        "tool_choice",
-        "prompt_caching"
-      ],
+      "capabilities": ["speech_recognition", "tool_choice", "prompt_caching"],
       "modalities": {
-        "input": [
-          "text",
-          "audio"
-        ],
-        "output": [
-          "text",
-          "audio"
-        ]
+        "input": ["text", "audio"],
+        "output": ["text", "audio"]
       },
-      "backendUrls": [
-        "https://api.openai.com/v1/"
-      ],
+      "backendUrls": ["https://api.openai.com/v1/"],
       "additionalPricePerMillion": {
-        "input_tokens_price_per_million_audio": 10,
-        "output_tokens_price_per_million_audio": 20
+        "rates": {
+          "audio_input": "10",
+          "audio_output": "20"
+        }
       },
       "limits": {
         "max_output_tokens": 16384
@@ -4303,28 +5512,18 @@
       "cachedTokensPricePerMillion": null,
       "cachingTokensPricePerMillion": null,
       "additionalPricePerMillion": {
-        "input_tokens_price_per_million_audio": 40,
-        "output_tokens_price_per_million_audio": 80
+        "rates": {
+          "audio_input": "40",
+          "audio_output": "80"
+        }
       },
       "contextWindow": 128000,
-      "capabilities": [
-        "native_streaming",
-        "speech_recognition",
-        "tool_choice"
-      ],
+      "capabilities": ["native_streaming", "speech_recognition", "tool_choice"],
       "modalities": {
-        "input": [
-          "text",
-          "audio"
-        ],
-        "output": [
-          "text",
-          "audio"
-        ]
+        "input": ["text", "audio"],
+        "output": ["text", "audio"]
       },
-      "backendUrls": [
-        "https://api.openai.com/v1/"
-      ],
+      "backendUrls": ["https://api.openai.com/v1/"],
       "limits": {
         "max_output_tokens": 16384
       },
@@ -4354,35 +5553,23 @@
       "cachedTokensPricePerMillion": null,
       "cachingTokensPricePerMillion": null,
       "additionalPricePerMillion": {
-        "input_tokens_price_per_million_audio": 10,
-        "output_tokens_price_per_million_audio": 20
+        "rates": {
+          "audio_input": "10",
+          "audio_output": "20"
+        }
       },
       "contextWindow": 128000,
-      "capabilities": [
-        "native_streaming",
-        "speech_recognition",
-        "tool_choice"
-      ],
+      "capabilities": ["native_streaming", "speech_recognition", "tool_choice"],
       "modalities": {
-        "input": [
-          "text",
-          "audio"
-        ],
-        "output": [
-          "text",
-          "audio"
-        ]
+        "input": ["text", "audio"],
+        "output": ["text", "audio"]
       },
-      "backendUrls": [
-        "https://api.openai.com/v1/"
-      ],
+      "backendUrls": ["https://api.openai.com/v1/"],
       "limits": {
         "max_output_tokens": 16384
       },
       "metadata": {
-        "aliases": [
-          "gpt-4o-mini-audio-preview-2024-12-17"
-        ],
+        "aliases": ["gpt-4o-mini-audio-preview-2024-12-17"],
         "source_url": "https://developers.openai.com/api/docs/models/gpt-4o-mini-audio-preview",
         "display_name": "GPT-4o Mini Audio",
         "description": "Smaller model capable of audio inputs and outputs",

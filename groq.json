@@ -25,11 +25,21 @@
       },
       "backendUrls": ["https://api.groq.com/openai/v1/"],
       "additionalPricePerMillion": {
-        "batch_input_tokens_price_per_million": 0.075,
-        "batch_output_tokens_price_per_million": 0.3,
-        "flex_input_tokens_price_per_million": 0.15,
-        "flex_output_tokens_price_per_million": 0.6,
-        "flex_cached_tokens_price_per_million": 0.075
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "0.075",
+              "output": "0.3"
+            }
+          },
+          "flex": {
+            "rates": {
+              "input": "0.15",
+              "output": "0.6",
+              "cached_input": "0.075"
+            }
+          }
+        }
       },
       "limits": {
         "tps": 500,
@@ -69,11 +79,21 @@
       },
       "backendUrls": ["https://api.groq.com/openai/v1/"],
       "additionalPricePerMillion": {
-        "batch_input_tokens_price_per_million": 0.0375,
-        "batch_output_tokens_price_per_million": 0.15,
-        "flex_input_tokens_price_per_million": 0.075,
-        "flex_output_tokens_price_per_million": 0.3,
-        "flex_cached_tokens_price_per_million": 0.037
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "0.0375",
+              "output": "0.15"
+            }
+          },
+          "flex": {
+            "rates": {
+              "input": "0.075",
+              "output": "0.3",
+              "cached_input": "0.037"
+            }
+          }
+        }
       },
       "limits": {
         "tps": 1000,
@@ -111,15 +131,21 @@
       },
       "backendUrls": ["https://api.groq.com/openai/v1/"],
       "additionalPricePerMillion": {
-        "flex_input_tokens_price_per_million": 0.8,
-        "flex_output_tokens_price_per_million": 4
+        "services": {
+          "flex": {
+            "rates": {
+              "input": "0.8",
+              "output": "4"
+            }
+          }
+        }
       },
       "limits": {
         "tps": 450,
-        "max_input_images": 3,
         "max_output_tokens": 16384,
         "tpm": 250000,
-        "rpm": 1000
+        "rpm": 1000,
+        "max_images_per_prompt": 3
       },
       "metadata": {
         "preview": true,
@@ -153,9 +179,15 @@
       },
       "backendUrls": ["https://api.groq.com/openai/v1/"],
       "additionalPricePerMillion": {
-        "flex_input_tokens_price_per_million": 0.075,
-        "flex_output_tokens_price_per_million": 0.3,
-        "flex_cached_tokens_price_per_million": 0.037
+        "services": {
+          "flex": {
+            "rates": {
+              "input": "0.075",
+              "output": "0.3",
+              "cached_input": "0.037"
+            }
+          }
+        }
       },
       "limits": {
         "tps": 1000,
@@ -171,6 +203,5 @@
         "quantization": "Groq's TruePoint Numerics"
       }
     }
-  ],
-  "totalCount": 4
+  ]
 }

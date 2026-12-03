@@ -1,6 +1,10 @@
 .DS_Store
 
 /.claude/worktrees/
+/.claude/.cc-writes/
 
 # Local provider evidence and migration reports
 /audits/
+
+# Pinned check tools, installed by scripts/check.ts from scripts/bun.lock
+node_modules/

@@ -1,4 +1,4 @@
-*New models in TARE Internal*
+*New models*
 
 Claude Fable 5.2 is out on the Claude API and on Google Cloud, and a few more models landed with it:
 
