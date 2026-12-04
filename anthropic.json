@@ -37,32 +37,44 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 8,
-        "caching_5m_per_million": 5,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "fast_mode_input_tokens_price_per_million": 8,
-        "fast_mode_output_tokens_price_per_million": 40,
-        "inference_geo_us_multiplier": 1.1,
-        "batch_cached_tokens_price_per_million": 0.1,
-        "batch_caching_tokens_price_per_million": 2.5,
-        "batch_caching_5m_per_million": 2.5,
-        "batch_caching_1h_per_million": 4,
-        "batch_input_tokens_price_per_million": 2,
-        "batch_output_tokens_price_per_million": 10,
-        "fast_mode_cached_tokens_price_per_million": 0.4,
-        "fast_mode_caching_tokens_price_per_million": 10,
-        "fast_mode_caching_5m_per_million": 10,
-        "fast_mode_caching_1h_per_million": 16
+        "rates": {
+          "cache_write_1h": "8"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.1",
+              "cache_write": "2.5",
+              "cache_write_1h": "4",
+              "input": "2",
+              "output": "10"
+            }
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "8",
+              "output": "40",
+              "cached_input": "0.4",
+              "cache_write": "10",
+              "cache_write_1h": "16"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 128000,
-        "extra": {
-          "min_cacheable_prompt_tokens": 512,
-          "tool_use_system_prompt_tokens": 286
-        },
-        "max_images_per_prompt": 600
+        "max_images_per_prompt": 600,
+        "min_cacheable_prompt_tokens": 512,
+        "tool_use_system_prompt_tokens": 286,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -118,32 +130,44 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 10,
-        "caching_5m_per_million": 6.25,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "fast_mode_input_tokens_price_per_million": 10,
-        "fast_mode_output_tokens_price_per_million": 50,
-        "inference_geo_us_multiplier": 1.1,
-        "batch_cached_tokens_price_per_million": 0.25,
-        "batch_caching_tokens_price_per_million": 3.125,
-        "batch_caching_5m_per_million": 3.125,
-        "batch_caching_1h_per_million": 5,
-        "batch_input_tokens_price_per_million": 2.5,
-        "batch_output_tokens_price_per_million": 12.5,
-        "fast_mode_cached_tokens_price_per_million": 1,
-        "fast_mode_caching_tokens_price_per_million": 12.5,
-        "fast_mode_caching_5m_per_million": 12.5,
-        "fast_mode_caching_1h_per_million": 20
+        "rates": {
+          "cache_write_1h": "10"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.25",
+              "cache_write": "3.125",
+              "cache_write_1h": "5",
+              "input": "2.5",
+              "output": "12.5"
+            }
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "10",
+              "output": "50",
+              "cached_input": "1",
+              "cache_write": "12.5",
+              "cache_write_1h": "20"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 128000,
-        "extra": {
-          "min_cacheable_prompt_tokens": 512,
-          "tool_use_system_prompt_tokens": 286
-        },
-        "max_images_per_prompt": 600
+        "max_images_per_prompt": 600,
+        "min_cacheable_prompt_tokens": 512,
+        "tool_use_system_prompt_tokens": 286,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -198,24 +222,31 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 30,
-        "caching_5m_per_million": 18.75,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "batch_cached_tokens_price_per_million": 0.75,
-        "batch_caching_tokens_price_per_million": 9.375,
-        "batch_caching_5m_per_million": 9.375,
-        "batch_caching_1h_per_million": 15,
-        "batch_input_tokens_price_per_million": 7.5,
-        "batch_output_tokens_price_per_million": 37.5
+        "rates": {
+          "cache_write_1h": "30"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.75",
+              "cache_write": "9.375",
+              "cache_write_1h": "15",
+              "input": "7.5",
+              "output": "37.5"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 32000,
-        "extra": {
-          "tool_use_system_prompt_tokens": 313,
-          "min_cacheable_prompt_tokens": 1024
-        }
+        "tool_use_system_prompt_tokens": 313,
+        "min_cacheable_prompt_tokens": 1024,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -229,10 +260,6 @@
         "deprecated_date": "2026-06-05",
         "retirement_date": "2026-08-05",
         "knowledge_cutoff": "2025-01-01",
-        "fallback_policies": [
-          "vertexanthropic/claude-opus-4-1"
-        ],
-        "provider_override": "autofallback",
         "deprecated_reason": "Retired on August 5, 2026 (still available on Amazon Bedrock until January 8, 2027)"
       }
     },
@@ -271,24 +298,31 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 30,
-        "caching_5m_per_million": 18.75,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "batch_cached_tokens_price_per_million": 0.75,
-        "batch_caching_tokens_price_per_million": 9.375,
-        "batch_caching_5m_per_million": 9.375,
-        "batch_caching_1h_per_million": 15,
-        "batch_input_tokens_price_per_million": 7.5,
-        "batch_output_tokens_price_per_million": 37.5
+        "rates": {
+          "cache_write_1h": "30"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.75",
+              "cache_write": "9.375",
+              "cache_write_1h": "15",
+              "input": "7.5",
+              "output": "37.5"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 32000,
-        "extra": {
-          "tool_use_system_prompt_tokens": 313,
-          "min_cacheable_prompt_tokens": 1024
-        }
+        "tool_use_system_prompt_tokens": 313,
+        "min_cacheable_prompt_tokens": 1024,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -302,10 +336,6 @@
         "deprecated_date": "2026-06-05",
         "retirement_date": "2026-08-05",
         "knowledge_cutoff": "2025-01-01",
-        "fallback_policies": [
-          "vertexanthropic/claude-opus-4-1"
-        ],
-        "provider_override": "autofallback",
         "deprecated_reason": "Retired on August 5, 2026 (still available on Amazon Bedrock until January 8, 2027)"
       }
     },
@@ -345,31 +375,43 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 16,
-        "caching_5m_per_million": 10,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "inference_geo_us_multiplier": 1.1,
-        "batch_cached_tokens_price_per_million": 0.1,
-        "batch_caching_tokens_price_per_million": 5,
-        "batch_caching_5m_per_million": 5,
-        "batch_caching_1h_per_million": 8,
-        "batch_input_tokens_price_per_million": 4,
-        "batch_output_tokens_price_per_million": 20,
-        "fast_mode_input_tokens_price_per_million": 16,
-        "fast_mode_output_tokens_price_per_million": 80,
-        "fast_mode_cached_tokens_price_per_million": 0.4,
-        "fast_mode_caching_tokens_price_per_million": 20,
-        "fast_mode_caching_5m_per_million": 20,
-        "fast_mode_caching_1h_per_million": 32
+        "rates": {
+          "cache_write_1h": "16"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.1",
+              "cache_write": "5",
+              "cache_write_1h": "8",
+              "input": "4",
+              "output": "20"
+            }
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "16",
+              "output": "80",
+              "cached_input": "0.4",
+              "cache_write": "20",
+              "cache_write_1h": "32"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 128000,
-        "extra": {
-          "min_cacheable_prompt_tokens": 512
-        },
-        "max_images_per_prompt": 600
+        "max_images_per_prompt": 600,
+        "min_cacheable_prompt_tokens": 512,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -425,31 +467,43 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 16,
-        "caching_5m_per_million": 10,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "inference_geo_us_multiplier": 1.1,
-        "batch_cached_tokens_price_per_million": 0.1,
-        "batch_caching_tokens_price_per_million": 5,
-        "batch_caching_5m_per_million": 5,
-        "batch_caching_1h_per_million": 8,
-        "batch_input_tokens_price_per_million": 4,
-        "batch_output_tokens_price_per_million": 20,
-        "fast_mode_input_tokens_price_per_million": 16,
-        "fast_mode_output_tokens_price_per_million": 80,
-        "fast_mode_cached_tokens_price_per_million": 0.4,
-        "fast_mode_caching_tokens_price_per_million": 20,
-        "fast_mode_caching_5m_per_million": 20,
-        "fast_mode_caching_1h_per_million": 32
+        "rates": {
+          "cache_write_1h": "16"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.1",
+              "cache_write": "5",
+              "cache_write_1h": "8",
+              "input": "4",
+              "output": "20"
+            }
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "16",
+              "output": "80",
+              "cached_input": "0.4",
+              "cache_write": "20",
+              "cache_write_1h": "32"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 128000,
-        "extra": {
-          "min_cacheable_prompt_tokens": 512
-        },
-        "max_images_per_prompt": 600
+        "max_images_per_prompt": 600,
+        "min_cacheable_prompt_tokens": 512,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -505,25 +559,34 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 20,
-        "caching_5m_per_million": 12.5,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "inference_geo_us_multiplier": 1.1,
-        "batch_cached_tokens_price_per_million": 0.125,
-        "batch_caching_tokens_price_per_million": 6.25,
-        "batch_caching_5m_per_million": 6.25,
-        "batch_caching_1h_per_million": 10,
-        "batch_input_tokens_price_per_million": 5,
-        "batch_output_tokens_price_per_million": 25
+        "rates": {
+          "cache_write_1h": "20"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.125",
+              "cache_write": "6.25",
+              "cache_write_1h": "10",
+              "input": "5",
+              "output": "25"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 128000,
-        "extra": {
-          "min_cacheable_prompt_tokens": 512
-        },
-        "max_images_per_prompt": 600
+        "max_images_per_prompt": 600,
+        "min_cacheable_prompt_tokens": 512,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -579,25 +642,34 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 20,
-        "caching_5m_per_million": 12.5,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "inference_geo_us_multiplier": 1.1,
-        "batch_cached_tokens_price_per_million": 0.125,
-        "batch_caching_tokens_price_per_million": 6.25,
-        "batch_caching_5m_per_million": 6.25,
-        "batch_caching_1h_per_million": 10,
-        "batch_input_tokens_price_per_million": 5,
-        "batch_output_tokens_price_per_million": 25
+        "rates": {
+          "cache_write_1h": "20"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.125",
+              "cache_write": "6.25",
+              "cache_write_1h": "10",
+              "input": "5",
+              "output": "25"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 128000,
-        "extra": {
-          "min_cacheable_prompt_tokens": 512
-        },
-        "max_images_per_prompt": 600
+        "max_images_per_prompt": 600,
+        "min_cacheable_prompt_tokens": 512,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -653,25 +725,34 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 20,
-        "caching_5m_per_million": 12.5,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "inference_geo_us_multiplier": 1.1,
-        "batch_cached_tokens_price_per_million": 0.5,
-        "batch_caching_tokens_price_per_million": 6.25,
-        "batch_caching_5m_per_million": 6.25,
-        "batch_caching_1h_per_million": 10,
-        "batch_input_tokens_price_per_million": 5,
-        "batch_output_tokens_price_per_million": 25
+        "rates": {
+          "cache_write_1h": "20"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.5",
+              "cache_write": "6.25",
+              "cache_write_1h": "10",
+              "input": "5",
+              "output": "25"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 128000,
         "max_images_per_prompt": 600,
-        "extra": {
-          "min_cacheable_prompt_tokens": 512
-        }
+        "min_cacheable_prompt_tokens": 512,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -727,25 +808,34 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 20,
-        "caching_5m_per_million": 12.5,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "inference_geo_us_multiplier": 1.1,
-        "batch_cached_tokens_price_per_million": 0.5,
-        "batch_caching_tokens_price_per_million": 6.25,
-        "batch_caching_5m_per_million": 6.25,
-        "batch_caching_1h_per_million": 10,
-        "batch_input_tokens_price_per_million": 5,
-        "batch_output_tokens_price_per_million": 25
+        "rates": {
+          "cache_write_1h": "20"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.5",
+              "cache_write": "6.25",
+              "cache_write_1h": "10",
+              "input": "5",
+              "output": "25"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 128000,
         "max_images_per_prompt": 600,
-        "extra": {
-          "min_cacheable_prompt_tokens": 512
-        }
+        "min_cacheable_prompt_tokens": 512,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -801,26 +891,35 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 10,
-        "caching_5m_per_million": 6.25,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "inference_geo_us_multiplier": 1.1,
-        "batch_cached_tokens_price_per_million": 0.25,
-        "batch_caching_tokens_price_per_million": 3.125,
-        "batch_caching_5m_per_million": 3.125,
-        "batch_caching_1h_per_million": 5,
-        "batch_input_tokens_price_per_million": 2.5,
-        "batch_output_tokens_price_per_million": 12.5
+        "rates": {
+          "cache_write_1h": "10"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.25",
+              "cache_write": "3.125",
+              "cache_write_1h": "5",
+              "input": "2.5",
+              "output": "12.5"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 128000,
-        "extra": {
-          "tool_use_system_prompt_tokens": 290,
-          "min_cacheable_prompt_tokens": 1024
-        },
-        "max_images_per_prompt": 600
+        "max_images_per_prompt": 600,
+        "tool_use_system_prompt_tokens": 290,
+        "min_cacheable_prompt_tokens": 1024,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -876,26 +975,35 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 4,
-        "caching_5m_per_million": 2.5,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "inference_geo_us_multiplier": 1.1,
-        "batch_cached_tokens_price_per_million": 0.05,
-        "batch_caching_tokens_price_per_million": 1.25,
-        "batch_caching_5m_per_million": 1.25,
-        "batch_caching_1h_per_million": 2,
-        "batch_input_tokens_price_per_million": 1,
-        "batch_output_tokens_price_per_million": 5
+        "rates": {
+          "cache_write_1h": "4"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.05",
+              "cache_write": "1.25",
+              "cache_write_1h": "2",
+              "input": "1",
+              "output": "5"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 128000,
-        "extra": {
-          "min_cacheable_prompt_tokens": 512,
-          "tool_use_system_prompt_tokens": 286
-        },
-        "max_images_per_prompt": 600
+        "max_images_per_prompt": 600,
+        "min_cacheable_prompt_tokens": 512,
+        "tool_use_system_prompt_tokens": 286,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -951,39 +1059,61 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 0.2,
-        "caching_5m_per_million": 0.125,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "inference_geo_us_multiplier": 1.1,
-        "input_tokens_price_per_million_high_context": 0.5,
-        "output_tokens_price_per_million_high_context": 2.5,
-        "cached_tokens_price_per_million_high_context": 0.05,
-        "caching_tokens_price_per_million_high_context": 0.625,
-        "caching_5m_per_million_high_context": 0.625,
-        "caching_1h_per_million_high_context": 1,
-        "batch_cached_tokens_price_per_million": 0.005,
-        "batch_caching_tokens_price_per_million": 0.0625,
-        "batch_caching_5m_per_million": 0.0625,
-        "batch_caching_1h_per_million": 0.1,
-        "batch_input_tokens_price_per_million": 0.05,
-        "batch_output_tokens_price_per_million": 0.25,
-        "batch_input_tokens_price_per_million_high_context": 0.25,
-        "batch_output_tokens_price_per_million_high_context": 1.25,
-        "batch_cached_tokens_price_per_million_high_context": 0.025,
-        "batch_caching_tokens_price_per_million_high_context": 0.3125,
-        "batch_caching_5m_per_million_high_context": 0.3125,
-        "batch_caching_1h_per_million_high_context": 0.5
+        "rates": {
+          "cache_write_1h": "0.2"
+        },
+        "context_tiers": [
+          {
+            "threshold": 100000,
+            "comparison": "gt",
+            "rates": {
+              "input": "0.5",
+              "output": "2.5",
+              "cached_input": "0.05",
+              "cache_write": "0.625",
+              "cache_write_1h": "1"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.005",
+              "cache_write": "0.0625",
+              "cache_write_1h": "0.1",
+              "input": "0.05",
+              "output": "0.25"
+            },
+            "context_tiers": [
+              {
+                "threshold": 100000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "0.25",
+                  "output": "1.25",
+                  "cached_input": "0.025",
+                  "cache_write": "0.3125",
+                  "cache_write_1h": "0.5"
+                }
+              }
+            ]
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 128000,
-        "high_context": 100000,
-        "extra": {
-          "min_cacheable_prompt_tokens": 512,
-          "tool_use_system_prompt_tokens": 286
-        },
-        "max_images_per_prompt": 600
+        "max_images_per_prompt": 600,
+        "min_cacheable_prompt_tokens": 512,
+        "tool_use_system_prompt_tokens": 286,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -1039,26 +1169,35 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 4,
-        "caching_5m_per_million": 2.5,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "inference_geo_us_multiplier": 1.1,
-        "batch_cached_tokens_price_per_million": 0.1,
-        "batch_caching_tokens_price_per_million": 1.25,
-        "batch_caching_5m_per_million": 1.25,
-        "batch_caching_1h_per_million": 2,
-        "batch_input_tokens_price_per_million": 1,
-        "batch_output_tokens_price_per_million": 5
+        "rates": {
+          "cache_write_1h": "4"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.1",
+              "cache_write": "1.25",
+              "cache_write_1h": "2",
+              "input": "1",
+              "output": "5"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 128000,
-        "extra": {
-          "tool_use_system_prompt_tokens": 354,
-          "min_cacheable_prompt_tokens": 1024
-        },
-        "max_images_per_prompt": 600
+        "max_images_per_prompt": 600,
+        "tool_use_system_prompt_tokens": 354,
+        "min_cacheable_prompt_tokens": 1024,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -1114,26 +1253,35 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 10,
-        "caching_5m_per_million": 6.25,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "inference_geo_us_multiplier": 1.1,
-        "batch_cached_tokens_price_per_million": 0.25,
-        "batch_caching_tokens_price_per_million": 3.125,
-        "batch_caching_5m_per_million": 3.125,
-        "batch_caching_1h_per_million": 5,
-        "batch_input_tokens_price_per_million": 2.5,
-        "batch_output_tokens_price_per_million": 12.5
+        "rates": {
+          "cache_write_1h": "10"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.25",
+              "cache_write": "3.125",
+              "cache_write_1h": "5",
+              "input": "2.5",
+              "output": "12.5"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 128000,
-        "extra": {
-          "tool_use_system_prompt_tokens": 675,
-          "min_cacheable_prompt_tokens": 2048
-        },
-        "max_images_per_prompt": 600
+        "max_images_per_prompt": 600,
+        "tool_use_system_prompt_tokens": 675,
+        "min_cacheable_prompt_tokens": 2048,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -1189,26 +1337,35 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 6,
-        "caching_5m_per_million": 3.75,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "inference_geo_us_multiplier": 1.1,
-        "batch_cached_tokens_price_per_million": 0.15,
-        "batch_caching_tokens_price_per_million": 1.875,
-        "batch_caching_5m_per_million": 1.875,
-        "batch_caching_1h_per_million": 3,
-        "batch_input_tokens_price_per_million": 1.5,
-        "batch_output_tokens_price_per_million": 7.5
+        "rates": {
+          "cache_write_1h": "6"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.15",
+              "cache_write": "1.875",
+              "cache_write_1h": "3",
+              "input": "1.5",
+              "output": "7.5"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 128000,
-        "extra": {
-          "tool_use_system_prompt_tokens": 497,
-          "min_cacheable_prompt_tokens": 1024
-        },
-        "max_images_per_prompt": 600
+        "max_images_per_prompt": 600,
+        "tool_use_system_prompt_tokens": 497,
+        "min_cacheable_prompt_tokens": 1024,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -1267,26 +1424,35 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 10,
-        "caching_5m_per_million": 6.25,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "inference_geo_us_multiplier": 1.1,
-        "batch_cached_tokens_price_per_million": 0.25,
-        "batch_caching_tokens_price_per_million": 3.125,
-        "batch_caching_5m_per_million": 3.125,
-        "batch_caching_1h_per_million": 5,
-        "batch_input_tokens_price_per_million": 2.5,
-        "batch_output_tokens_price_per_million": 12.5
+        "rates": {
+          "cache_write_1h": "10"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.25",
+              "cache_write": "3.125",
+              "cache_write_1h": "5",
+              "input": "2.5",
+              "output": "12.5"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 128000,
-        "extra": {
-          "tool_use_system_prompt_tokens": 497,
-          "min_cacheable_prompt_tokens": 4096
-        },
-        "max_images_per_prompt": 600
+        "max_images_per_prompt": 600,
+        "tool_use_system_prompt_tokens": 497,
+        "min_cacheable_prompt_tokens": 4096,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -1345,25 +1511,32 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 10,
-        "caching_5m_per_million": 6.25,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "batch_cached_tokens_price_per_million": 0.25,
-        "batch_caching_tokens_price_per_million": 3.125,
-        "batch_caching_5m_per_million": 3.125,
-        "batch_caching_1h_per_million": 5,
-        "batch_input_tokens_price_per_million": 2.5,
-        "batch_output_tokens_price_per_million": 12.5
+        "rates": {
+          "cache_write_1h": "10"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.25",
+              "cache_write": "3.125",
+              "cache_write_1h": "5",
+              "input": "2.5",
+              "output": "12.5"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 64000,
-        "extra": {
-          "tool_use_system_prompt_tokens": 496,
-          "min_cacheable_prompt_tokens": 4096
-        },
-        "max_images_per_prompt": 100
+        "max_images_per_prompt": 100,
+        "tool_use_system_prompt_tokens": 496,
+        "min_cacheable_prompt_tokens": 4096,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -1386,7 +1559,8 @@
         "deprecated": true,
         "deprecated_date": "2026-11-23",
         "retirement_date": "2027-01-22",
-        "deprecated_reason": "replaced by claude-opus-5-5"
+        "deprecated_reason": "replaced by claude-opus-5-5",
+        "replaced_by": "claude-opus-5-5"
       }
     },
     {
@@ -1425,25 +1599,32 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 10,
-        "caching_5m_per_million": 6.25,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "batch_cached_tokens_price_per_million": 0.25,
-        "batch_caching_tokens_price_per_million": 3.125,
-        "batch_caching_5m_per_million": 3.125,
-        "batch_caching_1h_per_million": 5,
-        "batch_input_tokens_price_per_million": 2.5,
-        "batch_output_tokens_price_per_million": 12.5
+        "rates": {
+          "cache_write_1h": "10"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.25",
+              "cache_write": "3.125",
+              "cache_write_1h": "5",
+              "input": "2.5",
+              "output": "12.5"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 64000,
-        "extra": {
-          "tool_use_system_prompt_tokens": 496,
-          "min_cacheable_prompt_tokens": 4096
-        },
-        "max_images_per_prompt": 100
+        "max_images_per_prompt": 100,
+        "tool_use_system_prompt_tokens": 496,
+        "min_cacheable_prompt_tokens": 4096,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -1466,7 +1647,8 @@
         "deprecated": true,
         "deprecated_date": "2026-11-23",
         "retirement_date": "2027-01-22",
-        "deprecated_reason": "replaced by claude-opus-5-5"
+        "deprecated_reason": "replaced by claude-opus-5-5",
+        "replaced_by": "claude-opus-5-5"
       }
     },
     {
@@ -1505,25 +1687,32 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 2,
-        "caching_5m_per_million": 1.25,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "batch_cached_tokens_price_per_million": 0.05,
-        "batch_caching_tokens_price_per_million": 0.625,
-        "batch_caching_5m_per_million": 0.625,
-        "batch_caching_1h_per_million": 1,
-        "batch_input_tokens_price_per_million": 0.5,
-        "batch_output_tokens_price_per_million": 2.5
+        "rates": {
+          "cache_write_1h": "2"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.05",
+              "cache_write": "0.625",
+              "cache_write_1h": "1",
+              "input": "0.5",
+              "output": "2.5"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 64000,
-        "extra": {
-          "tool_use_system_prompt_tokens": 496,
-          "min_cacheable_prompt_tokens": 4096
-        },
-        "max_images_per_prompt": 100
+        "max_images_per_prompt": 100,
+        "tool_use_system_prompt_tokens": 496,
+        "min_cacheable_prompt_tokens": 4096,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -1576,25 +1765,32 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 2,
-        "caching_5m_per_million": 1.25,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "batch_cached_tokens_price_per_million": 0.05,
-        "batch_caching_tokens_price_per_million": 0.625,
-        "batch_caching_5m_per_million": 0.625,
-        "batch_caching_1h_per_million": 1,
-        "batch_input_tokens_price_per_million": 0.5,
-        "batch_output_tokens_price_per_million": 2.5
+        "rates": {
+          "cache_write_1h": "2"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.05",
+              "cache_write": "0.625",
+              "cache_write_1h": "1",
+              "input": "0.5",
+              "output": "2.5"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 64000,
-        "extra": {
-          "tool_use_system_prompt_tokens": 496,
-          "min_cacheable_prompt_tokens": 4096
-        },
-        "max_images_per_prompt": 100
+        "max_images_per_prompt": 100,
+        "tool_use_system_prompt_tokens": 496,
+        "min_cacheable_prompt_tokens": 4096,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -1647,25 +1843,32 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 6,
-        "caching_5m_per_million": 3.75,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "batch_cached_tokens_price_per_million": 0.15,
-        "batch_caching_tokens_price_per_million": 1.875,
-        "batch_caching_5m_per_million": 1.875,
-        "batch_caching_1h_per_million": 3,
-        "batch_input_tokens_price_per_million": 1.5,
-        "batch_output_tokens_price_per_million": 7.5
+        "rates": {
+          "cache_write_1h": "6"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.15",
+              "cache_write": "1.875",
+              "cache_write_1h": "3",
+              "input": "1.5",
+              "output": "7.5"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 64000,
-        "extra": {
-          "tool_use_system_prompt_tokens": 496,
-          "min_cacheable_prompt_tokens": 1024
-        },
-        "max_images_per_prompt": 100
+        "max_images_per_prompt": 100,
+        "tool_use_system_prompt_tokens": 496,
+        "min_cacheable_prompt_tokens": 1024,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -1683,7 +1886,8 @@
         "deprecated": true,
         "deprecated_date": "2026-09-30",
         "retirement_date": "2026-11-30",
-        "deprecated_reason": "Retired on November 30, 2026. Replaced by claude-sonnet-5-5."
+        "deprecated_reason": "Retired on November 30, 2026. Replaced by claude-sonnet-5-5.",
+        "replaced_by": "claude-sonnet-5-5"
       }
     },
     {
@@ -1722,25 +1926,32 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 6,
-        "caching_5m_per_million": 3.75,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "batch_cached_tokens_price_per_million": 0.15,
-        "batch_caching_tokens_price_per_million": 1.875,
-        "batch_caching_5m_per_million": 1.875,
-        "batch_caching_1h_per_million": 3,
-        "batch_input_tokens_price_per_million": 1.5,
-        "batch_output_tokens_price_per_million": 7.5
+        "rates": {
+          "cache_write_1h": "6"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.15",
+              "cache_write": "1.875",
+              "cache_write_1h": "3",
+              "input": "1.5",
+              "output": "7.5"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 64000,
-        "extra": {
-          "tool_use_system_prompt_tokens": 496,
-          "min_cacheable_prompt_tokens": 1024
-        },
-        "max_images_per_prompt": 100
+        "max_images_per_prompt": 100,
+        "tool_use_system_prompt_tokens": 496,
+        "min_cacheable_prompt_tokens": 1024,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -1758,7 +1969,8 @@
         "deprecated": true,
         "deprecated_date": "2026-09-30",
         "retirement_date": "2026-11-30",
-        "deprecated_reason": "Retired on November 30, 2026. Replaced by claude-sonnet-5-5."
+        "deprecated_reason": "Retired on November 30, 2026. Replaced by claude-sonnet-5-5.",
+        "replaced_by": "claude-sonnet-5-5"
       }
     },
     {
@@ -1796,24 +2008,31 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 6,
-        "caching_5m_per_million": 3.75,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "batch_cached_tokens_price_per_million": 0.15,
-        "batch_caching_tokens_price_per_million": 1.875,
-        "batch_caching_5m_per_million": 1.875,
-        "batch_caching_1h_per_million": 3,
-        "batch_input_tokens_price_per_million": 1.5,
-        "batch_output_tokens_price_per_million": 7.5
+        "rates": {
+          "cache_write_1h": "6"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.15",
+              "cache_write": "1.875",
+              "cache_write_1h": "3",
+              "input": "1.5",
+              "output": "7.5"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 64000,
-        "extra": {
-          "min_cacheable_prompt_tokens": 1024,
-          "tool_use_system_prompt_tokens": 313
-        }
+        "min_cacheable_prompt_tokens": 1024,
+        "tool_use_system_prompt_tokens": 313,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -1827,11 +2046,7 @@
         "deprecated_date": "2026-04-14",
         "retirement_date": "2026-06-15",
         "knowledge_cutoff": "2025-01-01",
-        "fallback_policies": [
-          "vertexanthropic/claude-sonnet-4"
-        ],
-        "deprecated_reason": "Retired on June 15, 2026",
-        "provider_override": "autofallback"
+        "deprecated_reason": "Retired on June 15, 2026"
       }
     },
     {
@@ -1869,24 +2084,31 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 30,
-        "caching_5m_per_million": 18.75,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "batch_cached_tokens_price_per_million": 0.75,
-        "batch_caching_tokens_price_per_million": 9.375,
-        "batch_caching_5m_per_million": 9.375,
-        "batch_caching_1h_per_million": 15,
-        "batch_input_tokens_price_per_million": 7.5,
-        "batch_output_tokens_price_per_million": 37.5
+        "rates": {
+          "cache_write_1h": "30"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.75",
+              "cache_write": "9.375",
+              "cache_write_1h": "15",
+              "input": "7.5",
+              "output": "37.5"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 32000,
-        "extra": {
-          "min_cacheable_prompt_tokens": 1024,
-          "tool_use_system_prompt_tokens": 313
-        }
+        "min_cacheable_prompt_tokens": 1024,
+        "tool_use_system_prompt_tokens": 313,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -1900,11 +2122,7 @@
         "deprecated_date": "2026-04-14",
         "retirement_date": "2026-06-15",
         "knowledge_cutoff": "2025-01-01",
-        "fallback_policies": [
-          "vertexanthropic/claude-opus-4"
-        ],
-        "deprecated_reason": "Retired on June 15, 2026",
-        "provider_override": "autofallback"
+        "deprecated_reason": "Retired on June 15, 2026"
       }
     },
     {
@@ -1942,24 +2160,31 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 30,
-        "caching_5m_per_million": 18.75,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "batch_cached_tokens_price_per_million": 0.75,
-        "batch_caching_tokens_price_per_million": 9.375,
-        "batch_caching_5m_per_million": 9.375,
-        "batch_caching_1h_per_million": 15,
-        "batch_input_tokens_price_per_million": 7.5,
-        "batch_output_tokens_price_per_million": 37.5
+        "rates": {
+          "cache_write_1h": "30"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.75",
+              "cache_write": "9.375",
+              "cache_write_1h": "15",
+              "input": "7.5",
+              "output": "37.5"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 32000,
-        "extra": {
-          "min_cacheable_prompt_tokens": 1024,
-          "tool_use_system_prompt_tokens": 313
-        }
+        "min_cacheable_prompt_tokens": 1024,
+        "tool_use_system_prompt_tokens": 313,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -1973,11 +2198,7 @@
         "deprecated_date": "2026-04-14",
         "retirement_date": "2026-06-15",
         "knowledge_cutoff": "2025-01-01",
-        "fallback_policies": [
-          "vertexanthropic/claude-opus-4"
-        ],
-        "deprecated_reason": "Retired on June 15, 2026",
-        "provider_override": "autofallback"
+        "deprecated_reason": "Retired on June 15, 2026"
       }
     },
     {
@@ -2015,24 +2236,31 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 6,
-        "caching_5m_per_million": 3.75,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "batch_cached_tokens_price_per_million": 0.15,
-        "batch_caching_tokens_price_per_million": 1.875,
-        "batch_caching_5m_per_million": 1.875,
-        "batch_caching_1h_per_million": 3,
-        "batch_input_tokens_price_per_million": 1.5,
-        "batch_output_tokens_price_per_million": 7.5
+        "rates": {
+          "cache_write_1h": "6"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.15",
+              "cache_write": "1.875",
+              "cache_write_1h": "3",
+              "input": "1.5",
+              "output": "7.5"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 64000,
-        "extra": {
-          "min_cacheable_prompt_tokens": 1024,
-          "tool_use_system_prompt_tokens": 313
-        }
+        "min_cacheable_prompt_tokens": 1024,
+        "tool_use_system_prompt_tokens": 313,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -2046,11 +2274,7 @@
         "deprecated_date": "2026-04-14",
         "retirement_date": "2026-06-15",
         "knowledge_cutoff": "2025-01-01",
-        "fallback_policies": [
-          "vertexanthropic/claude-sonnet-4"
-        ],
-        "deprecated_reason": "Retired on June 15, 2026",
-        "provider_override": "autofallback"
+        "deprecated_reason": "Retired on June 15, 2026"
       }
     },
     {
@@ -2087,24 +2311,31 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 1.6,
-        "caching_5m_per_million": 1,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "batch_cached_tokens_price_per_million": 0.04,
-        "batch_caching_tokens_price_per_million": 0.5,
-        "batch_caching_5m_per_million": 0.5,
-        "batch_caching_1h_per_million": 0.8,
-        "batch_input_tokens_price_per_million": 0.4,
-        "batch_output_tokens_price_per_million": 2
+        "rates": {
+          "cache_write_1h": "1.6"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.04",
+              "cache_write": "0.5",
+              "cache_write_1h": "0.8",
+              "input": "0.4",
+              "output": "2"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 8000,
-        "extra": {
-          "tool_use_system_prompt_tokens": 264,
-          "min_cacheable_prompt_tokens": 2048
-        }
+        "tool_use_system_prompt_tokens": 264,
+        "min_cacheable_prompt_tokens": 2048,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [
@@ -2155,24 +2386,31 @@
         "https://api.anthropic.com/v1/"
       ],
       "additionalPricePerMillion": {
-        "caching_1h_per_million": 1.6,
-        "caching_5m_per_million": 1,
-        "code_execution_per_hour": 0.05,
-        "web_search_per_thousand_calls": 10,
-        "batch_cached_tokens_price_per_million": 0.04,
-        "batch_caching_tokens_price_per_million": 0.5,
-        "batch_caching_5m_per_million": 0.5,
-        "batch_caching_1h_per_million": 0.8,
-        "batch_input_tokens_price_per_million": 0.4,
-        "batch_output_tokens_price_per_million": 2
+        "rates": {
+          "cache_write_1h": "1.6"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.04",
+              "cache_write": "0.5",
+              "cache_write_1h": "0.8",
+              "input": "0.4",
+              "output": "2"
+            }
+          }
+        },
+        "tools": {
+          "code_execution_per_hour": "0.05",
+          "web_search_per_thousand_calls": "10"
+        }
       },
       "limits": {
         "max_file_size_mb": 500,
         "max_output_tokens": 8000,
-        "extra": {
-          "tool_use_system_prompt_tokens": 264,
-          "min_cacheable_prompt_tokens": 2048
-        }
+        "tool_use_system_prompt_tokens": 264,
+        "min_cacheable_prompt_tokens": 2048,
+        "max_request_size_mb": 128
       },
       "metadata": {
         "aliases": [

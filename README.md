@@ -1,87 +1,67 @@
 # Model Catalogs
 
-This repository holds provider and model catalogs for the Tetrate Agent Router Management Plane.
-[providers.json](providers.json) lists the providers. Each model catalog contains one provider's models, prices, limits, and capabilities.
-[CHANGELOG.md](CHANGELOG.md) records catalog updates, source coverage, and unresolved limitations.
+These files list the providers and models for the Tetrate Agent Router (TARS), along with each model's prices and limits. Catalog sync loads them into the router, and its dashboard imports them.
 
-## Catalog files
+## Files
 
-| File | Provider |
-|---|---|
+| File | Holds |
+| --- | --- |
+| `providers.json` | The list of providers. Each provider has one catalog file below. |
 | `anthropic.json` | Anthropic |
 | `openai.json` | OpenAI |
-| `gemini.json` | Google Gemini |
+| `gemini.json` | Google Gemini API |
 | `xai.json` | xAI |
 | `groq.json` | Groq |
 | `deepinfra.json` | DeepInfra |
 | `vertex.json` | Google Vertex AI (Agent Platform) |
-| `vertexanthropic.json` | Google Vertex AI — Anthropic Claude models |
+| `vertexanthropic.json` | Anthropic Claude models on Google Vertex AI |
+| `CHANGELOG.md` | What each update changed, its sources, and open items |
 
-## Type schema reference
+Keep the `.json` files in the repository root with these names. Deployments download them by URL.
 
-The `schemas/` folder contains the reusable TypeScript contract:
+## Read next
 
-- [models.ts](schemas/models.ts) defines model records, pricing fields, units, null semantics, and threshold boundaries.
-- [providers.ts](schemas/providers.ts) defines provider records.
+| You want to | Read |
+| --- | --- |
+| Learn the record format and its rules | [docs/schema.md](docs/schema.md) |
+| Read the catalog from code, or price a request | [docs/consumers.md](docs/consumers.md) |
+| Understand why the schema looks this way, or change it | [docs/decisions.md](docs/decisions.md) |
+| Add or update models | [AGENTS.md](AGENTS.md), then [docs/schema.md](docs/schema.md). Agents use the [update-models skill](.agents/skills/update-models/SKILL.md). |
 
-Literal field definitions stay beside the types. The runtime validator derives its allowed pricing keys from those definitions.
-TypeScript types do not validate JSON files at runtime.
+## Folders
 
-Related files have separate locations:
+| Folder | Holds |
+| --- | --- |
+| `schemas/` | `models.ts` is the schema source: types and key lists. `catalog.schema.json` is generated from it. `providers.ts` describes `providers.json`. |
+| `scripts/` | `check.ts` runs every check. Also `generate-schema.ts`, the validator `validate-catalogs.ts` with its policy checks `catalog-policy.ts`, and the formatting helper `jsonfmt.ts`. |
+| `tests/` | Tests for the validator, the policy checks, the command line, the key patterns, and the types |
+| `docs/` | The guides above |
+| `announcements/` | Drafts of the release posts |
+| `.agents/skills/update-models/` | The update skill. Also linked at `.claude/skills/update-models`. |
+| `audits/` | Local source evidence and reports. Git ignores this folder. |
 
-| Location | Purpose |
-|---|---|
-| [docs/pricing.md](docs/pricing.md) | Pricing interpretation and update rules |
-| [scripts/validate-catalogs.ts](scripts/validate-catalogs.ts) | Runtime validation of model catalogs |
-| [scripts/catalog-policy.ts](scripts/catalog-policy.ts) | Capability, image-provider, and retirement rules |
-| [tests/](tests/) | Validator regression checks, CLI checks, and the type-check fixture |
+## Validate
 
-## Validation
-
-Catalog validation requires Bun. From the repository root, run:
-
-```sh
-bun scripts/validate-catalogs.ts
-```
-
-After pricing or schema changes, run the regression checks:
-
-```sh
-bun tests/validate.test.ts
-bun tests/catalog-policy.test.ts
-bun tests/validate-cli.test.ts
-```
-
-For schema changes, also run the type check with the TypeScript compiler:
+You need [Bun](https://bun.sh). Run this before you commit:
 
 ```sh
-tsc --noEmit --strict --target es2022 tests/models.typecheck.ts
+bun scripts/check.ts
 ```
 
-A passing validator proves structural consistency. Official provider sources establish current prices, capabilities, and availability.
+It runs every check, and CI runs the same script:
 
-## How to update the catalogs
+- The generated JSON Schema matches `models.ts`.
+- Every catalog passes the JSON Schema, and no catalog or `providers.json` repeats a JSON key.
+- The tests pass.
+- `providers.json` and every catalog pass the validator.
+- The types compile.
 
-An AI agent compares each catalog record with the current provider documentation. Both local updater skills use the same pricing contract.
+It installs the pinned versions of the tools it uses, so Bun is all you need. After you change `schemas/models.ts`, run `bun scripts/generate-schema.ts` first.
 
-1. Open an agent session in this repository.
-2. Invoke the `update-models` skill for your agent:
+The checks prove that the files are consistent, but not that the prices are right. Only the provider's official pages prove that.
 
-| Agent | Local skill | Record rules |
-|---|---|---|
-| Codex | [.agents/skills/update-models/SKILL.md](.agents/skills/update-models/SKILL.md) | [AGENTS.md](AGENTS.md) |
-| Claude Code | [.claude/skills/update-models/SKILL.md](.claude/skills/update-models/SKILL.md) | [CLAUDE.md](CLAUDE.md) |
+`bun scripts/jsonfmt.ts` reports, for each catalog, whether a script may rewrite the whole file or it must be edited by hand. It is a helper, not a check.
 
-Before price changes, read [the pricing contract](docs/pricing.md).
+## Updates
 
-The skill instructs the agent to:
-
-- Read the change feed and the documentation of each provider.
-- Compare every catalog record with the provider record.
-- Apply the changed prices, limits, and capabilities.
-- Add new models and mark deprecated or retired models.
-- Run catalog validation and the required regression checks.
-- Write a dated block at the top of `CHANGELOG.md`.
-
-The `audits/` directory holds local provider evidence and completed migration artifacts. Git ignores this directory, and commits exclude its contents.
-The changelog records material source gaps, unresolved pricing, and source URLs so each committed update remains reviewable.
+An AI agent runs each update with the update-models skill. It reads each provider's change feed and pages, and applies what changed: prices, limits, capabilities, new models, deprecations, and retirements. Then it runs the checks and adds a dated entry to the top of `CHANGELOG.md`.

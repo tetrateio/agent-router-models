@@ -1,0 +1,24 @@
+name: Validate Catalogs
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  # Daily, so a record whose retirement_date has passed fails without waiting for another change.
+  schedule:
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - name: Run every catalog check
+        run: bun scripts/check.ts

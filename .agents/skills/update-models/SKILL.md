@@ -24,9 +24,12 @@ Blocked or conflicting sources leave verification incomplete, even when structur
 
 `AGENTS.md` holds the field rules — accepted modes, capability mapping, the `tool_choice`
 rule — and `schemas/models.ts` holds the record shape. Read both before you touch a
-record. For every pricing update, also read [the shared pricing contract](../../../docs/pricing.md).
+record. For every pricing update, also read [the schema rules](../../../docs/schema.md).
 It defines units, service tiers, threshold boundaries, compatibility rules, and validation.
-Batch prices use absolute `batch_*` cells. The validator rejects the removed `batch_discount_multiplier` field.
+Every price is a decimal string such as `"2.5"`, or `null`. Service prices are absolute cells under `services.<tier>`.
+Key names follow the patterns in `schemas/models.ts`: a cache time or completion window is a duration
+in the key (`cache_write_12h`, `background_2h`), and a tool key is `<tool>_per_<unit>` with the unit the page bills by
+(`web_search_per_thousand_queries`). A new tier, tool, or unit is one word in its word list there.
 Keep supporting audits locally under ignored `audits/`; exclude them from commits.
 Record material source gaps and unresolved pricing in the changelog notes.
 
@@ -43,8 +46,7 @@ Record material source gaps and unresolved pricing in the changelog notes.
 4. **Apply** the drift. Prices and limits take the provider's current value.
 5. **Add** models the provider lists that the catalog lacks, within the `AGENTS.md` modes.
    Apply the pricing eligibility and image-generation availability rules below before adding or enabling a record.
-6. **Validate** using the shared pricing contract. Every catalog must pass `bun scripts/validate-catalogs.ts`.
-   Run its regression checks after schema or pricing changes. Record blocked sources separately; validation does not complete source verification.
+6. **Validate** with `bun scripts/check.ts`. It runs every check, and it must pass. Record blocked sources separately; validation does not complete source verification.
 
 Batch the fetches. Providers are independent, so fetch several at once.
 
@@ -66,18 +68,20 @@ Official feature documentation can establish support through an explicit list of
   columns; `knowledge_cutoff` takes **Reliable knowledge cutoff**, so the value stays
   stable between runs.
 - `/docs/en/about-claude/pricing.md` — tokens, cache multipliers, batch, fast-mode rates,
-  built-in tool pricing ($/1k searches, code execution per hour), `inference_geo` 1.1x.
+  built-in tool pricing (`tools.*`), `multipliers.regional_processing_uplift` 1.1x
+  (`inference_geo: "us"`).
+- `/docs/en/api/overview.md` — request size limits → `limits.max_request_size_mb`.
 - `/docs/en/about-claude/model-deprecations.md`
 - `/docs/en/build-with-claude/context-windows.md` — `contextWindow`, max output,
   image/PDF-page limits per request.
-- `/docs/en/build-with-claude/fast-mode.md` — which models take `fast_mode_*` prices.
+- `/docs/en/build-with-claude/fast-mode.md` — which models take `services.fast_mode` prices.
   Pricing.md has the rate; only this page has eligibility, and the tiers differ: Opus 4.7
   errors on `speed: "fast"` while Opus 4.6 silently falls back and bills standard.
-- `/docs/en/api/overview.md` § Request size limits — `max_file_size_mb`
+- `/docs/en/api/overview.md` § Request size limits — `limits.max_file_size_mb`
   (Messages 32 MB, Files API 500 MB).
-- `/docs/en/build-with-claude/prompt-caching.md` — `min_cacheable_prompt_tokens`.
+- `/docs/en/build-with-claude/prompt-caching.md` — `limits.min_cacheable_prompt_tokens`.
 - `/docs/en/agents-and-tools/tool-use/overview.md` — per-model
-  `tool_use_system_prompt_tokens`.
+  `limits.tool_use_system_prompt_tokens`.
 - Anthropic sells no embedding model. `embeddings.md` documents Voyage AI, a third
   party — Voyage models stay out of the catalog.
 
@@ -90,7 +94,7 @@ Official feature documentation can establish support through an explicit list of
   For each field absent from the index, fetch the model page or applicable feature documentation.
   Include models whose index values did not change.
 - `/api/docs/pricing.md` — tokens, batch, fast mode, built-in tools (web search,
-  containers, file search), per-token image pricing.
+  containers, file search), per-token image pricing (`image_tokens`).
 - `/api/docs/deprecations.md`
 - `/api/docs/guides/tools.md` — which models support web search, file search, code
   interpreter, computer use → `capabilities`.
@@ -98,23 +102,27 @@ Official feature documentation can establish support through an explicit list of
   For models with documented hosted-shell support, use `code_execution`.
   Verify the applicable tool price separately from Code Interpreter pricing.
 - `/api/docs/guides/embeddings.md` — input limits and embedding output semantics.
-- `/api/docs/guides/fast-mode.md` — `fast_mode_*` prices (renamed from Priority
+- `/api/docs/guides/fast-mode.md` — `services.fast_mode` prices (renamed from Priority
   processing on 2026-07-30; both `service_tier` values work).
+- `/api/docs/guides/ultrafast-mode.md` — `services.ultrafast` (`service_tier: "ultrafast"`).
+- `/api/docs/guides/background.md` — discounted completion windows → `services.background_<window>`,
+  stored as exact products of Standard when only a percentage is published.
 - `/api/docs/guides/image-generation.md` — the per-image tier x size table
   (`low/medium/high` x `1024x1024`...) that fills `image_generation`, plus the pixel
   geometry limits (`max_edge_px`, multiples of 16px, pixel bounds, prompt length).
-  Pricing.md carries only the per-token image prices.
+  Pricing.md carries only the per-token image prices, which fill `image_tokens`.
 
 ### Gemini — `ai.google.dev/gemini-api/docs` (no `.md`; server-rendered HTML — strip tags)
 
 - Change feed: `/changelog` (there is no `/release-notes`)
 - `/models` index and `/models/<id>` — "Latest update" on the model page feeds
   `release_date`.
-- `/pricing` — token, grounding, cache, storage, Batch, Flex, and Priority prices.
+- `/pricing` — token, grounding, cache, storage, Batch, Flex, and Priority prices. Map each
+  grounding price to the unit the page bills by, using the [tool units](../../../docs/schema.md#tools).
   Read every applicable service table and its footnotes.
 - `/deprecations`
-- `/tokens` — how images and media convert to tokens → `image_tokens`,
-  per-media token prices.
+- `/tokens` — how images and media convert to tokens → `image_tokens` and the
+  per-media token rates.
 - `/interactions` — lists the agents that answer only on the Interactions API
   (`interactions.create`). Those stay out of the catalog; see Judgment calls.
 
@@ -163,12 +171,12 @@ Official feature documentation can establish support through an explicit list of
     For cents per token, multiply by 10,000 for USD per million tokens.
     For cents per image unit, divide by 100 for USD per image unit.
     Image units, images, and text tokens are distinct billing units.
-    Use `image_generation` prices only for documented rates per generated image, with documented quality and size labels.
+    Use `image_generation` (or `services.<tier>.image_generation`) prices only for documented rates per generated image, with documented quality and size labels.
     Keep unresolved units in the local audit under the **Published but unmapped price** rule.
   - `deprecated` is a unix timestamp, not a boolean — it decides Deprecated vs Retired.
   - `pricing.full` carries input-length tiers that `pricing.short` and the `cents_per_*` fields omit,
     for example "$2.50 in ... <= 32K, $5.0 in ... <= 128K, $6.25 in ... > 128K".
-    Check it on every token-priced record, and record each tier with `high_context` and `high_context_2`.
+    Check it on every token-priced record, and record every tier in `context_tiers` (and `services.<tier>.context_tiers`).
   - `pricing` also carries `discount` / `discount_ends_at` (the Promotional-price rule,
     machine-readable), `rate_per_input_token_cached` (a multiplier of the input price,
     not an absolute price), cache-write rates, and service-tier rates.
@@ -181,8 +189,8 @@ Official feature documentation can establish support through an explicit list of
 - `https://deepinfra.com/<owner>/<name>` and its API tab — validate the displayed price, billing unit, and hosted inputs/outputs.
   A category label or upstream model description does not establish the hosted endpoint's output modality.
   For example, Janus-Pro-1B lists a price per image, while its documented native endpoint returns text about an input image.
-  Record a documented flat input-image charge in `input_image_price_per_image`, in USD per processed input image.
-  Apply the [input image processing contract](../../../docs/pricing.md#input-image-processing) for units, required modalities, and capabilities.
+  Record a documented flat input-image charge in `rates.input_image` (or `services.<tier>.rates.input_image`), in USD per processed input image.
+  Apply the [schema rules](../../../docs/schema.md#rate-keys) for `input_image` units, required modalities, and capabilities.
   Missing token rates alone do not mean that this model has no published price.
 
 ### Vertex / VertexAnthropic — `docs.cloud.google.com/gemini-enterprise-agent-platform`
@@ -225,19 +233,23 @@ handle, not the name on the page.
   disagrees with the direct-API docs on purpose: no code execution or Files API for
   Claude, no web search for Grok, no capability table at all for Mistral.
 - `backendUrls` is `https://aiplatform.googleapis.com/v1/` for every record.
-  `metadata.regions` comes from the Model availability block, `metadata.launch_stage` from
-  the page header.
-- Vertex-only price fields: `non_global_endpoint_multiplier` 1.1 (GA Gemini 3 and later,
-  from 2026-07-01), a cache-storage rate that differs from the Gemini API, and grounding
-  rates that differ per generation — $14 per 1k for Gemini 3, and $35 Search / $45 Web
-  Grounding / $25 Maps for Gemini 2.5.
+  `metadata.regions` comes from the Model availability block. The page header sets
+  `metadata.preview: true` for Preview or Experimental and `metadata.deprecated: true` for Deprecated.
+- Vertex-only price fields: `multipliers.regional_processing_uplift` 1.1 on non-global
+  endpoints (GA Gemini 3 and later, from 2026-07-01), a cache-storage rate that differs from
+  the Gemini API, and grounding rates and units that differ per generation — Gemini 3 and
+  later bill Search and Maps per 1k queries ($14) and grounding with your data per 1k prompts
+  ($2.50); Gemini 2.5 bills Search ($35), Web Grounding for Enterprise ($45), and Maps ($25)
+  per 1k grounded prompts, and grounding with your data per 1k requests ($2.50).
+- `limits.max_request_size_mb`: 500 where the model page lists "GenerateContent API: 500 MiB
+  compressed" (or "Input size limit 500 MiB compressed").
 
 ## Keep the diff honest
 
-`jsonfmt.ts` in this skill's folder decides how you may write a file. Run it with `bun`:
+`scripts/jsonfmt.ts` decides how you may write a file. Run it with `bun`:
 
 ```ts
-import { load, dump } from "./.agents/skills/update-models/jsonfmt.ts"
+import { load, dump } from "./scripts/jsonfmt.ts"
 const { doc, style } = load("groq.json")
 // ...mutate doc...
 dump("groq.json", doc, style)
@@ -246,7 +258,7 @@ dump("groq.json", doc, style)
 A `style` string means a whole-file rewrite reproduces the untouched file byte for byte, so
 a script may mutate `doc` and `dump` it. `style === null` means the file is hand-formatted:
 edit it as text with the Edit tool, one record at a time (`dump` throws). Run `bun
-.agents/skills/update-models/jsonfmt.ts` to see the current state of every file.
+scripts/jsonfmt.ts` to see the current state of every file.
 
 The guard is the point. It proves the diff contains only what you changed.
 
@@ -264,7 +276,7 @@ These recur every run. Decide them the same way each time.
   These models reject the text-only requests that `chat` mode sends.
   For example, OpenAI's `gpt-audio` family answers only when a request has audio input or asks for audio output.
   Otherwise the API returns `400 This model requires that either input content or output modality contain audio`.
-  Keep existing records disabled with their verified prices. Skip new audio-output models and name them under **Models that stay out of the catalog**.
+  Keep existing records disabled with their verified prices; the checks fail if one is enabled. Skip new audio-output models and name them under **Models that stay out of the catalog**.
   Audio input alone does not trigger this rule.
 - **Lifecycle scope** — match notices to exact model IDs and dated snapshots.
   Exact-ID notices take precedence over broader family notices.
@@ -282,14 +294,14 @@ These recur every run. Decide them the same way each time.
   Leave `retirement_date` empty and put the date in the changelog notes.
 - **No published price** — before excluding a model, verify its model page, applicable pricing sources, and linked pricing guides.
   Include token, embedding, image, and other applicable billing units. Explicitly free inference counts as a published zero price.
-  A numeric `input_image_price_per_image`, including zero, qualifies even when every token-price field is null.
+  A numeric `rates.input_image`, including zero, qualifies even when every token-price field is null.
   An ancillary tool charge or multiplier alone does not establish an inference price.
   For new models, leave them out instead of adding disabled records with empty prices.
   For existing models, remove the record only after accessible applicable sources establish that no published inference price exists.
   A missing table row alone does not establish this outcome.
   A model's presence in an index or lifecycle table does not establish a price.
   Name each exclusion and its source under **Models that stay out of the catalog**.
-  A missing individual price cell remains null under the pricing contract when the model has other published inference rates.
+  A missing individual price cell remains null under the schema rules when the model has other published inference rates.
 - **Published but unmapped price** — a published rate whose unit or scope does not fit a declared field is unresolved pricing.
   Preserve its rate, unit, source, and mapping gap in the local audit and changelog **Follow-up work**.
   Keep existing records disabled if their inference prices cannot be represented. Skip new records until the mapping is resolved.
@@ -299,13 +311,13 @@ These recur every run. Decide them the same way each time.
   Apply independent, user-requested disablement even when source verification is blocked.
 - **Conflicting sources** — record both values, their scopes, and their source URLs.
   If the conflict prevents a supported correction, preserve the existing value.
-  Keep a new unresolved price cell null under the pricing contract.
+  Keep a new unresolved price cell null under the schema rules.
   Record the conflict under **Follow-up work**.
 - **Groq Enterprise models** — a model Groq marks Enterprise or Contact sales stays out of
   the catalog. Remove the record when a cataloged model moves to Enterprise, and name it
   under **Models that stay out of the catalog**.
 - **Pricing dimensions** — inventory every additional-pricing key and compare all published service tables.
-  Use [the shared pricing contract](../../../docs/pricing.md) for dimensions, units, service rates, thresholds, and validation.
+  Use [the schema rules](../../../docs/schema.md) for dimensions, units, service rates, thresholds, and validation.
   Record published absolute service rates exactly, including rounded cache prices.
   Verify service eligibility separately from its price.
   Apply each promotion once, within its published dates and scope.
@@ -335,13 +347,13 @@ These recur every run. Decide them the same way each time.
 - **Dash-priced cell** — the Vertex pricing table prints `-` where Google publishes no
   rate. Leave the field `null` and name it under Follow-up work.
 - **Out-of-mode records** — a record whose `mode` falls outside the `AGENTS.md` list
-  (today: `rerank` in `deepinfra.json`). Leave the record as is and name it under
-  Follow-up work until `AGENTS.md` decides.
+  (today: the four `rerank` records in `deepinfra.json`) stays `isEnabled: false`, and the
+  checks fail if one is enabled. Keep its verified prices. Do not add new ones.
 
 ## The changelog block
 
 Write one block at the top of `CHANGELOG.md`, headed `# YYYY-MM-DD TARS MODEL UPDATE` with
-today's date. Run the `simple-english` skill over the block before you finish.
+today's date. Write it in plain English: short sentences and simple words.
 
 The block is for customers. The body carries what a customer acts on. Notes carry the rest.
 
@@ -355,7 +367,7 @@ changes**, **Models that stay out of the catalog**, **Prices that did not change
 **Sources and coverage**. A mirror catalog adds two more: **Prices that differ from the
 direct-API catalogs** and **Capabilities that differ from the direct-API catalogs**.
 
-Field names belong in Notes. `deprecated: true`, `high_context`, `isEnabled`, and the rest
+Field names belong in Notes. `deprecated: true`, `context_tiers`, `isEnabled`, and the rest
 of the schema vocabulary go under **Schema and catalog changes**, never in the body.
 
 A correction to an earlier block goes under **Corrections to earlier updates** with the date

@@ -27,37 +27,72 @@
       },
       "backendUrls": ["https://api.x.ai/v1/"],
       "additionalPricePerMillion": {
-        "input_tokens_price_per_million_high_context": 4,
-        "output_tokens_price_per_million_high_context": 12,
-        "cached_tokens_price_per_million_high_context": 1,
-        "x_search_per_thousand_calls": null,
-        "x_search_per_thousand_posts": 5,
-        "x_search_per_thousand_user_profiles": 10,
-        "web_search_per_thousand_calls": 5,
-        "code_execution_per_thousand_calls": 5,
-        "file_attachments_per_thousand_calls": 5,
-        "collections_search_per_thousand_calls": 2.5,
-        "priority_input_tokens_price_per_million": 4,
-        "priority_input_tokens_price_per_million_high_context": 8,
-        "priority_output_tokens_price_per_million": 12,
-        "priority_output_tokens_price_per_million_high_context": 24,
-        "priority_cached_tokens_price_per_million": 1,
-        "priority_cached_tokens_price_per_million_high_context": 2,
-        "batch_input_tokens_price_per_million": 1.6,
-        "batch_input_tokens_price_per_million_high_context": 3.2,
-        "batch_output_tokens_price_per_million": 4.8,
-        "batch_output_tokens_price_per_million_high_context": 9.6,
-        "batch_cached_tokens_price_per_million": 0.4,
-        "batch_cached_tokens_price_per_million_high_context": 0.8,
-        "regional_processing_uplift_multiplier": 1.1
+        "context_tiers": [
+          {
+            "threshold": 200000,
+            "comparison": "gte",
+            "rates": {
+              "input": "4",
+              "output": "12",
+              "cached_input": "1"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "1.6",
+              "output": "4.8",
+              "cached_input": "0.4"
+            },
+            "context_tiers": [
+              {
+                "threshold": 200000,
+                "comparison": "gte",
+                "rates": {
+                  "input": "3.2",
+                  "output": "9.6",
+                  "cached_input": "0.8"
+                }
+              }
+            ]
+          },
+          "priority": {
+            "rates": {
+              "input": "4",
+              "output": "12",
+              "cached_input": "1"
+            },
+            "context_tiers": [
+              {
+                "threshold": 200000,
+                "comparison": "gte",
+                "rates": {
+                  "input": "8",
+                  "output": "24",
+                  "cached_input": "2"
+                }
+              }
+            ]
+          }
+        },
+        "tools": {
+          "x_search_per_thousand_posts": "5",
+          "x_search_per_thousand_user_profiles": "10",
+          "web_search_per_thousand_calls": "5",
+          "code_execution_per_thousand_calls": "5",
+          "file_attachments_per_thousand_calls": "5",
+          "file_search_per_thousand_calls": "2.5"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
         "rpm": 7200,
         "tpm": 50000000,
-        "high_context": 200000,
         "max_file_size_mb": 512,
-        "max_image_size_mb": 25,
-        "high_context_comparison": "gte"
+        "max_image_size_mb": 25
       },
       "metadata": {
         "aliases": ["grok-4.7-latest"],
@@ -95,37 +130,72 @@
       },
       "backendUrls": ["https://api.x.ai/v1/"],
       "additionalPricePerMillion": {
-        "input_tokens_price_per_million_high_context": 4,
-        "output_tokens_price_per_million_high_context": 12,
-        "cached_tokens_price_per_million_high_context": 1,
-        "x_search_per_thousand_calls": null,
-        "x_search_per_thousand_posts": 5,
-        "x_search_per_thousand_user_profiles": 10,
-        "web_search_per_thousand_calls": 5,
-        "code_execution_per_thousand_calls": 5,
-        "file_attachments_per_thousand_calls": 5,
-        "collections_search_per_thousand_calls": 2.5,
-        "priority_input_tokens_price_per_million": 4,
-        "priority_input_tokens_price_per_million_high_context": 8,
-        "priority_output_tokens_price_per_million": 12,
-        "priority_output_tokens_price_per_million_high_context": 24,
-        "priority_cached_tokens_price_per_million": 1,
-        "priority_cached_tokens_price_per_million_high_context": 2,
-        "batch_input_tokens_price_per_million": 1.6,
-        "batch_input_tokens_price_per_million_high_context": 3.2,
-        "batch_output_tokens_price_per_million": 4.8,
-        "batch_output_tokens_price_per_million_high_context": 9.6,
-        "batch_cached_tokens_price_per_million": 0.4,
-        "batch_cached_tokens_price_per_million_high_context": 0.8,
-        "regional_processing_uplift_multiplier": 1.1
+        "context_tiers": [
+          {
+            "threshold": 200000,
+            "comparison": "gte",
+            "rates": {
+              "input": "4",
+              "output": "12",
+              "cached_input": "1"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "1.6",
+              "output": "4.8",
+              "cached_input": "0.4"
+            },
+            "context_tiers": [
+              {
+                "threshold": 200000,
+                "comparison": "gte",
+                "rates": {
+                  "input": "3.2",
+                  "output": "9.6",
+                  "cached_input": "0.8"
+                }
+              }
+            ]
+          },
+          "priority": {
+            "rates": {
+              "input": "4",
+              "output": "12",
+              "cached_input": "1"
+            },
+            "context_tiers": [
+              {
+                "threshold": 200000,
+                "comparison": "gte",
+                "rates": {
+                  "input": "8",
+                  "output": "24",
+                  "cached_input": "2"
+                }
+              }
+            ]
+          }
+        },
+        "tools": {
+          "x_search_per_thousand_posts": "5",
+          "x_search_per_thousand_user_profiles": "10",
+          "web_search_per_thousand_calls": "5",
+          "code_execution_per_thousand_calls": "5",
+          "file_attachments_per_thousand_calls": "5",
+          "file_search_per_thousand_calls": "2.5"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
       },
       "limits": {
         "rpm": 7200,
         "tpm": 50000000,
-        "high_context": 200000,
         "max_file_size_mb": 512,
-        "max_image_size_mb": 25,
-        "high_context_comparison": "gte"
+        "max_image_size_mb": 25
       },
       "metadata": {
         "aliases": ["grok-4.6-latest"],
@@ -162,36 +232,69 @@
       },
       "backendUrls": ["https://api.x.ai/v1/"],
       "additionalPricePerMillion": {
-        "input_tokens_price_per_million_high_context": 4,
-        "output_tokens_price_per_million_high_context": 12,
-        "cached_tokens_price_per_million_high_context": 0.6,
-        "x_search_per_thousand_calls": null,
-        "x_search_per_thousand_posts": 5,
-        "x_search_per_thousand_user_profiles": 10,
-        "web_search_per_thousand_calls": 5,
-        "code_execution_per_thousand_calls": 5,
-        "file_attachments_per_thousand_calls": 5,
-        "collections_search_per_thousand_calls": 2.5,
-        "priority_input_tokens_price_per_million": 4,
-        "priority_input_tokens_price_per_million_high_context": 8,
-        "priority_output_tokens_price_per_million": 12,
-        "priority_output_tokens_price_per_million_high_context": 24,
-        "priority_cached_tokens_price_per_million": 0.6,
-        "priority_cached_tokens_price_per_million_high_context": 1.2,
-        "batch_input_tokens_price_per_million": 1.6,
-        "batch_input_tokens_price_per_million_high_context": 3.2,
-        "batch_output_tokens_price_per_million": 4.8,
-        "batch_output_tokens_price_per_million_high_context": 9.6,
-        "batch_cached_tokens_price_per_million": 0.24,
-        "batch_cached_tokens_price_per_million_high_context": 0.48
+        "context_tiers": [
+          {
+            "threshold": 200000,
+            "comparison": "gte",
+            "rates": {
+              "input": "4",
+              "output": "12",
+              "cached_input": "0.6"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "1.6",
+              "output": "4.8",
+              "cached_input": "0.24"
+            },
+            "context_tiers": [
+              {
+                "threshold": 200000,
+                "comparison": "gte",
+                "rates": {
+                  "input": "3.2",
+                  "output": "9.6",
+                  "cached_input": "0.48"
+                }
+              }
+            ]
+          },
+          "priority": {
+            "rates": {
+              "input": "4",
+              "output": "12",
+              "cached_input": "0.6"
+            },
+            "context_tiers": [
+              {
+                "threshold": 200000,
+                "comparison": "gte",
+                "rates": {
+                  "input": "8",
+                  "output": "24",
+                  "cached_input": "1.2"
+                }
+              }
+            ]
+          }
+        },
+        "tools": {
+          "x_search_per_thousand_posts": "5",
+          "x_search_per_thousand_user_profiles": "10",
+          "web_search_per_thousand_calls": "5",
+          "code_execution_per_thousand_calls": "5",
+          "file_attachments_per_thousand_calls": "5",
+          "file_search_per_thousand_calls": "2.5"
+        }
       },
       "limits": {
         "rpm": 7200,
         "tpm": 50000000,
-        "high_context": 200000,
         "max_file_size_mb": 512,
-        "max_image_size_mb": 25,
-        "high_context_comparison": "gte"
+        "max_image_size_mb": 25
       },
       "metadata": {
         "aliases": ["grok-4.5-latest", "grok-build-latest"],
@@ -228,36 +331,69 @@
       },
       "backendUrls": ["https://api.x.ai/v1/"],
       "additionalPricePerMillion": {
-        "input_tokens_price_per_million_high_context": 2.5,
-        "output_tokens_price_per_million_high_context": 5,
-        "cached_tokens_price_per_million_high_context": 0.4,
-        "x_search_per_thousand_calls": null,
-        "x_search_per_thousand_posts": 5,
-        "x_search_per_thousand_user_profiles": 10,
-        "web_search_per_thousand_calls": 5,
-        "code_execution_per_thousand_calls": 5,
-        "file_attachments_per_thousand_calls": 5,
-        "collections_search_per_thousand_calls": 2.5,
-        "priority_input_tokens_price_per_million": 2.5,
-        "priority_input_tokens_price_per_million_high_context": 5,
-        "priority_output_tokens_price_per_million": 5,
-        "priority_output_tokens_price_per_million_high_context": 10,
-        "priority_cached_tokens_price_per_million": 0.4,
-        "priority_cached_tokens_price_per_million_high_context": 0.8,
-        "batch_cached_tokens_price_per_million": 0.16,
-        "batch_input_tokens_price_per_million_high_context": 2,
-        "batch_output_tokens_price_per_million_high_context": 4,
-        "batch_cached_tokens_price_per_million_high_context": 0.32,
-        "batch_input_tokens_price_per_million": 1,
-        "batch_output_tokens_price_per_million": 2
+        "context_tiers": [
+          {
+            "threshold": 200000,
+            "comparison": "gte",
+            "rates": {
+              "input": "2.5",
+              "output": "5",
+              "cached_input": "0.4"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.16",
+              "input": "1",
+              "output": "2"
+            },
+            "context_tiers": [
+              {
+                "threshold": 200000,
+                "comparison": "gte",
+                "rates": {
+                  "input": "2",
+                  "output": "4",
+                  "cached_input": "0.32"
+                }
+              }
+            ]
+          },
+          "priority": {
+            "rates": {
+              "input": "2.5",
+              "output": "5",
+              "cached_input": "0.4"
+            },
+            "context_tiers": [
+              {
+                "threshold": 200000,
+                "comparison": "gte",
+                "rates": {
+                  "input": "5",
+                  "output": "10",
+                  "cached_input": "0.8"
+                }
+              }
+            ]
+          }
+        },
+        "tools": {
+          "x_search_per_thousand_posts": "5",
+          "x_search_per_thousand_user_profiles": "10",
+          "web_search_per_thousand_calls": "5",
+          "code_execution_per_thousand_calls": "5",
+          "file_attachments_per_thousand_calls": "5",
+          "file_search_per_thousand_calls": "2.5"
+        }
       },
       "limits": {
         "rpm": 1800,
         "tpm": 10000000,
-        "high_context": 200000,
         "max_file_size_mb": 512,
-        "max_image_size_mb": 25,
-        "high_context_comparison": "gte"
+        "max_image_size_mb": 25
       },
       "metadata": {
         "aliases": ["grok-4.3-latest"],
@@ -294,36 +430,69 @@
       },
       "backendUrls": ["https://api.x.ai/v1/"],
       "additionalPricePerMillion": {
-        "input_tokens_price_per_million_high_context": 2.5,
-        "output_tokens_price_per_million_high_context": 5,
-        "cached_tokens_price_per_million_high_context": 0.4,
-        "x_search_per_thousand_calls": null,
-        "x_search_per_thousand_posts": 5,
-        "x_search_per_thousand_user_profiles": 10,
-        "web_search_per_thousand_calls": 5,
-        "code_execution_per_thousand_calls": 5,
-        "file_attachments_per_thousand_calls": 5,
-        "collections_search_per_thousand_calls": 2.5,
-        "priority_input_tokens_price_per_million": 2.5,
-        "priority_input_tokens_price_per_million_high_context": 5,
-        "priority_output_tokens_price_per_million": 5,
-        "priority_output_tokens_price_per_million_high_context": 10,
-        "priority_cached_tokens_price_per_million": 0.4,
-        "priority_cached_tokens_price_per_million_high_context": 0.8,
-        "batch_cached_tokens_price_per_million": 0.16,
-        "batch_input_tokens_price_per_million_high_context": 2,
-        "batch_output_tokens_price_per_million_high_context": 4,
-        "batch_cached_tokens_price_per_million_high_context": 0.32,
-        "batch_input_tokens_price_per_million": 1,
-        "batch_output_tokens_price_per_million": 2
+        "context_tiers": [
+          {
+            "threshold": 200000,
+            "comparison": "gte",
+            "rates": {
+              "input": "2.5",
+              "output": "5",
+              "cached_input": "0.4"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.16",
+              "input": "1",
+              "output": "2"
+            },
+            "context_tiers": [
+              {
+                "threshold": 200000,
+                "comparison": "gte",
+                "rates": {
+                  "input": "2",
+                  "output": "4",
+                  "cached_input": "0.32"
+                }
+              }
+            ]
+          },
+          "priority": {
+            "rates": {
+              "input": "2.5",
+              "output": "5",
+              "cached_input": "0.4"
+            },
+            "context_tiers": [
+              {
+                "threshold": 200000,
+                "comparison": "gte",
+                "rates": {
+                  "input": "5",
+                  "output": "10",
+                  "cached_input": "0.8"
+                }
+              }
+            ]
+          }
+        },
+        "tools": {
+          "x_search_per_thousand_posts": "5",
+          "x_search_per_thousand_user_profiles": "10",
+          "web_search_per_thousand_calls": "5",
+          "code_execution_per_thousand_calls": "5",
+          "file_attachments_per_thousand_calls": "5",
+          "file_search_per_thousand_calls": "2.5"
+        }
       },
       "limits": {
         "rpm": 1800,
         "tpm": 10000000,
-        "high_context": 200000,
         "max_file_size_mb": 512,
-        "max_image_size_mb": 25,
-        "high_context_comparison": "gte"
+        "max_image_size_mb": 25
       },
       "metadata": {
         "aliases": [
@@ -374,36 +543,69 @@
       },
       "backendUrls": ["https://api.x.ai/v1/"],
       "additionalPricePerMillion": {
-        "input_tokens_price_per_million_high_context": 2.5,
-        "output_tokens_price_per_million_high_context": 5,
-        "cached_tokens_price_per_million_high_context": 0.4,
-        "x_search_per_thousand_calls": null,
-        "x_search_per_thousand_posts": 5,
-        "x_search_per_thousand_user_profiles": 10,
-        "web_search_per_thousand_calls": 5,
-        "code_execution_per_thousand_calls": 5,
-        "file_attachments_per_thousand_calls": 5,
-        "collections_search_per_thousand_calls": 2.5,
-        "priority_input_tokens_price_per_million": 2.5,
-        "priority_input_tokens_price_per_million_high_context": 5,
-        "priority_output_tokens_price_per_million": 5,
-        "priority_output_tokens_price_per_million_high_context": 10,
-        "priority_cached_tokens_price_per_million": 0.4,
-        "priority_cached_tokens_price_per_million_high_context": 0.8,
-        "batch_cached_tokens_price_per_million": 0.16,
-        "batch_input_tokens_price_per_million_high_context": 2,
-        "batch_output_tokens_price_per_million_high_context": 4,
-        "batch_cached_tokens_price_per_million_high_context": 0.32,
-        "batch_input_tokens_price_per_million": 1,
-        "batch_output_tokens_price_per_million": 2
+        "context_tiers": [
+          {
+            "threshold": 200000,
+            "comparison": "gte",
+            "rates": {
+              "input": "2.5",
+              "output": "5",
+              "cached_input": "0.4"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.16",
+              "input": "1",
+              "output": "2"
+            },
+            "context_tiers": [
+              {
+                "threshold": 200000,
+                "comparison": "gte",
+                "rates": {
+                  "input": "2",
+                  "output": "4",
+                  "cached_input": "0.32"
+                }
+              }
+            ]
+          },
+          "priority": {
+            "rates": {
+              "input": "2.5",
+              "output": "5",
+              "cached_input": "0.4"
+            },
+            "context_tiers": [
+              {
+                "threshold": 200000,
+                "comparison": "gte",
+                "rates": {
+                  "input": "5",
+                  "output": "10",
+                  "cached_input": "0.8"
+                }
+              }
+            ]
+          }
+        },
+        "tools": {
+          "x_search_per_thousand_posts": "5",
+          "x_search_per_thousand_user_profiles": "10",
+          "web_search_per_thousand_calls": "5",
+          "code_execution_per_thousand_calls": "5",
+          "file_attachments_per_thousand_calls": "5",
+          "file_search_per_thousand_calls": "2.5"
+        }
       },
       "limits": {
         "rpm": 1800,
         "tpm": 10000000,
-        "high_context": 200000,
         "max_file_size_mb": 512,
-        "max_image_size_mb": 25,
-        "high_context_comparison": "gte"
+        "max_image_size_mb": 25
       },
       "metadata": {
         "aliases": [
@@ -448,36 +650,69 @@
       },
       "backendUrls": ["https://api.x.ai/v1/"],
       "additionalPricePerMillion": {
-        "input_tokens_price_per_million_high_context": 2.5,
-        "output_tokens_price_per_million_high_context": 5,
-        "cached_tokens_price_per_million_high_context": 0.4,
-        "x_search_per_thousand_calls": null,
-        "x_search_per_thousand_posts": 5,
-        "x_search_per_thousand_user_profiles": 10,
-        "web_search_per_thousand_calls": 5,
-        "code_execution_per_thousand_calls": 5,
-        "file_attachments_per_thousand_calls": 5,
-        "collections_search_per_thousand_calls": 2.5,
-        "priority_input_tokens_price_per_million": 2.5,
-        "priority_input_tokens_price_per_million_high_context": 5,
-        "priority_output_tokens_price_per_million": 5,
-        "priority_output_tokens_price_per_million_high_context": 10,
-        "priority_cached_tokens_price_per_million": 0.4,
-        "priority_cached_tokens_price_per_million_high_context": 0.8,
-        "batch_cached_tokens_price_per_million": 0.16,
-        "batch_input_tokens_price_per_million_high_context": 2,
-        "batch_output_tokens_price_per_million_high_context": 4,
-        "batch_cached_tokens_price_per_million_high_context": 0.32,
-        "batch_input_tokens_price_per_million": 1,
-        "batch_output_tokens_price_per_million": 2
+        "context_tiers": [
+          {
+            "threshold": 200000,
+            "comparison": "gte",
+            "rates": {
+              "input": "2.5",
+              "output": "5",
+              "cached_input": "0.4"
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "cached_input": "0.16",
+              "input": "1",
+              "output": "2"
+            },
+            "context_tiers": [
+              {
+                "threshold": 200000,
+                "comparison": "gte",
+                "rates": {
+                  "input": "2",
+                  "output": "4",
+                  "cached_input": "0.32"
+                }
+              }
+            ]
+          },
+          "priority": {
+            "rates": {
+              "input": "2.5",
+              "output": "5",
+              "cached_input": "0.4"
+            },
+            "context_tiers": [
+              {
+                "threshold": 200000,
+                "comparison": "gte",
+                "rates": {
+                  "input": "5",
+                  "output": "10",
+                  "cached_input": "0.8"
+                }
+              }
+            ]
+          }
+        },
+        "tools": {
+          "x_search_per_thousand_posts": "5",
+          "x_search_per_thousand_user_profiles": "10",
+          "web_search_per_thousand_calls": "5",
+          "code_execution_per_thousand_calls": "5",
+          "file_attachments_per_thousand_calls": "5",
+          "file_search_per_thousand_calls": "2.5"
+        }
       },
       "limits": {
         "rpm": 450,
         "tpm": 2500000,
-        "high_context": 200000,
         "max_file_size_mb": 512,
-        "max_image_size_mb": 25,
-        "high_context_comparison": "gte"
+        "max_image_size_mb": 25
       },
       "metadata": {
         "aliases": [
@@ -513,19 +748,21 @@
       },
       "backendUrls": ["https://api.x.ai/v1/"],
       "additionalPricePerMillion": {
+        "rates": {
+          "input_image": "0.01"
+        },
         "image_generation": {
           "low": {
-            "1k": 0.04,
-            "1.5k": 0.05,
-            "2k": 0.06
+            "1k": "0.04",
+            "1.5k": "0.05",
+            "2k": "0.06"
           },
           "medium": {
-            "1k": 0.06,
-            "1.5k": 0.07,
-            "2k": 0.08
+            "1k": "0.06",
+            "1.5k": "0.07",
+            "2k": "0.08"
           }
-        },
-        "input_image_price_per_image": 0.01
+        }
       },
       "limits": {
         "rpm": 300,
@@ -577,13 +814,15 @@
       },
       "backendUrls": ["https://api.x.ai/v1/"],
       "additionalPricePerMillion": {
+        "rates": {
+          "input_image": "0.002"
+        },
         "image_generation": {
           "standard": {
-            "1k": 0.02,
-            "2k": 0.02
+            "1k": "0.02",
+            "2k": "0.02"
           }
-        },
-        "input_image_price_per_image": 0.002
+        }
       },
       "limits": {
         "rpm": 300,

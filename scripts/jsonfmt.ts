@@ -4,7 +4,7 @@
 // in each style and compares bytes. The style that matches is the one `dump`
 // writes back, so the diff shows only real changes.
 //
-//     import { load, dump } from "./.claude/skills/update-models/jsonfmt.ts"
+//     import { load, dump } from "./scripts/jsonfmt.ts"
 //     const { doc, style } = load("xai.json")
 //     if (style) {
 //       // ...mutate doc...
@@ -18,7 +18,7 @@
 // lines nobody changed. Edit those files as text instead.
 //
 // Run directly to report the style of every catalog in the repo:
-//     bun .claude/skills/update-models/jsonfmt.ts
+//     bun scripts/jsonfmt.ts
 
 import { readFileSync, writeFileSync, readdirSync } from "node:fs"
 
@@ -42,29 +42,39 @@ const isScalar = (v: unknown) =>
 const atom = (v: unknown) =>
   v instanceof RawNum ? v.source : JSON.stringify(v)
 
-// style "prettier": arrays inline when the line fits in 80 columns; objects
-// always expand. style "expanded": everything expands (python json.dumps
-// indent=2), except empty objects and arrays.
-function ser(value: unknown, style: string, indent = 0, prefix = 0): string {
+// style "prettier": arrays of scalars inline when the whole line, including a
+// trailing comma, fits in 80 columns; objects always expand. When prettier
+// breaks an array of numbers it packs several per line; this writes one per
+// line instead. No prettier-style catalog has a broken number array, so `load`
+// still matches every one; match prettier's packing before writing one.
+// style "expanded": everything expands (python json.dumps indent=2), except
+// empty objects and arrays.
+//
+// `prefix` is the width of the text before the value on its line (a key and
+// ": "), and `suffix` is the width after it (1 for a trailing comma).
+function ser(value: unknown, style: string, indent = 0, prefix = 0, suffix = 0): string {
   const pad = " ".repeat(indent)
   if (isScalar(value)) return atom(value)
   if (Array.isArray(value)) {
     if (value.length === 0) return "[]"
     if (style === "prettier" && value.every(isScalar)) {
       const flat = "[" + value.map(atom).join(", ") + "]"
-      if (indent + prefix + flat.length <= WIDTH) return flat
+      if (indent + prefix + flat.length + suffix <= WIDTH) return flat
     }
-    const items = value.map((v) => `${pad}  ${ser(v, style, indent + 2)}`)
+    const items = value.map((v, i) => `${pad}  ${ser(v, style, indent + 2, 0, comma(i, value.length))}`)
     return "[\n" + items.join(",\n") + "\n" + pad + "]"
   }
   const entries = Object.entries(value as Record<string, unknown>)
   if (entries.length === 0) return "{}"
-  const items = entries.map(([k, v]) => {
+  const items = entries.map(([k, v], i) => {
     const key = JSON.stringify(k)
-    return `${pad}  ${key}: ${ser(v, style, indent + 2, key.length + 2)}`
+    return `${pad}  ${key}: ${ser(v, style, indent + 2, key.length + 2, comma(i, entries.length))}`
   })
   return "{\n" + items.join(",\n") + "\n" + pad + "}"
 }
+
+/** The width of the comma after item `i` of `n`: 1, or 0 for the last item. */
+const comma = (i: number, n: number) => (i < n - 1 ? 1 : 0)
 
 const STYLES = ["expanded", "prettier"]
 

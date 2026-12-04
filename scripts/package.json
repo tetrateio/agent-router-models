@@ -1,0 +1,11 @@
+{
+  "name": "catalog-checks",
+  "private": true,
+  "description": "Pinned tools for scripts/check.ts. check.ts installs them with: bun install --frozen-lockfile",
+  "devDependencies": {
+    "@types/bun": "1.3.14",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "typescript": "7.0.2"
+  }
+}

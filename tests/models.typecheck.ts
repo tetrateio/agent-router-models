@@ -1,56 +1,113 @@
-// Compile with tsc --noEmit --strict --target es2022 tests/models.typecheck.ts
-import type { AdditionalPricing, ModelLimits } from "../schemas/models"
+// Type-level contract checks. check.ts compiles this file with the rest: tsc -p scripts/tsconfig.json
+import type {
+  AdditionalPricing,
+  ContextTier,
+  ExtractedModel,
+  ModelCatalogFile,
+  ModelLimits,
+  ModelMetadata,
+} from "../schemas/models"
+import type { Providers } from "../schemas/providers"
+
 const valid: AdditionalPricing = {
-  fast_mode_cached_tokens_price_per_million: null,
-  batch_input_tokens_price_per_million_high_context: 1,
-  input_tokens_price_per_million_high_context_2: 6.25,
-  batch_output_tokens_price_per_million_high_context_2: 14.8,
-  priority_caching_1h_per_million: 2,
-  input_image_price_per_image: 0.0005,
-  image_generation: { standard: { "1K": 0.01 } },
-  batch_input_tokens_price_per_million_audio: 0.5,
-  input_tokens_price_per_million_audio_high_context: 0.3,
-  priority_cached_tokens_price_per_million_audio: null,
-  batch_input_video_per_million_tokens: 6,
-  flex_caching_storage_per_million_per_hour: 0.5,
-  batch_input_image_price_per_image: 0.0006,
-  batch_image_generation: { standard: { "1K": 0.067 } },
-  image_tokens: { priority_output_image_tokens_price_per_million: 216 },
-  x_search_per_thousand_posts: 5,
-  x_search_per_thousand_user_profiles: 10,
+  rates: { cache_write_1h: "0.2", cache_write_12h: "0.4", cache_storage_per_hour: "1", audio_input: "1", document_input: "1", input_image: null },
+  image_tokens: {
+    input_image_tokens_price_per_million: "8",
+    output_image_tokens_price_per_million: "30",
+    cached_input_image_tokens_price_per_million: "2",
+  },
+  image_generation: { low: { "1024x1024": "0.006" }, standard: { "1K": "0.04" } },
+  context_tiers: [
+    { threshold: 32000, comparison: "gt", rates: { input: "5", output: "15", cached_input: "1" } },
+    { threshold: 128000, comparison: "gte", rates: { input: "6.25", output: "18.5", cached_input: null } },
+  ],
+  services: {
+    batch: {
+      rates: { input: "2", output: "6", video_input: "6", input_image: "0.0006" },
+      image_tokens: { output_image_tokens_price_per_million: "15" },
+      image_generation: { standard: { "1K": "0.067" } },
+      context_tiers: [{ threshold: 32000, comparison: "gt", rates: { input: "4", output: "12" } }],
+    },
+    flex: { rates: { cache_storage_per_hour: "0.5" } },
+    fast_mode: { rates: { input: "10", output: "60", cached_input: null } },
+    priority: { rates: { input: "3.6", output: "21.6", audio_cached_input: null } },
+    ultrafast: { rates: { input: "12", output: "60", cache_write_12h: "30" } },
+    background_2h: { rates: { input: "1.4", output: "7" } },
+  },
+  tools: { web_search_per_thousand_queries: "14", file_search_per_thousand_calls: "0", code_execution_per_gib_hour: "0.09" },
+  multipliers: { regional_processing_uplift: "1.1" },
 }
-const unpublishedInputImage: AdditionalPricing = { input_image_price_per_image: null }
-const freeInputImage: AdditionalPricing = { input_image_price_per_image: 0 }
-// @ts-expect-error Per-input-image rates use numbers, not decimal strings.
-const stringInputImage: AdditionalPricing = { input_image_price_per_image: "0.0005" }
-// @ts-expect-error Per-input-image rates are scalar, not provider billing wrappers.
-const wrappedInputImage: AdditionalPricing = { input_image_price_per_image: { usd: 0.0005 } }
-// @ts-expect-error Per-input-image rates are not image-token prices.
-const nestedInputImage: AdditionalPricing = { image_tokens: { input_image_price_per_image: 0.0005 } }
+const limits: ModelLimits = {
+  max_input_tokens: 922000,
+  max_request_size_mb: 128,
+  num_inference_steps_minimum: 0,
+  embedding_dimensions: [128, 256],
+  max_long_edge_to_short_edge_ratio: "21:9",
+}
+const metadata: ModelMetadata = {
+  display_name: "Example",
+  description: "Example model",
+  source_url: "https://example.com",
+  provider_override: "autofallback",
+  fallback_policies: ["vertexanthropic/example"],
+  preview: true,
+  deprecated: true,
+  replaced_by: "example-2",
+  options: { quality: ["low", "high"] },
+}
+const file: ModelCatalogFile = { version: "1.0", models: [] as ExtractedModel[] }
+const providersFile: Providers = {
+  version: "1.0",
+  providers: [
+    { name: "openai", apiBaseUrl: "https://api.openai.com/v1", isEnabled: true, metadata: { first_party: true, backend_schema: "openai" } },
+  ],
+}
+
+// @ts-expect-error Prices are decimal strings, not numbers.
+const numericPrice: AdditionalPricing = { tools: { web_search_per_thousand_calls: 10 } }
+// @ts-expect-error Standard text rates belong in the top-level columns.
+const standardInput: AdditionalPricing = { rates: { input: "1" } }
+// @ts-expect-error Image-token rates live in image_tokens, not rates.
+const imageInRates: AdditionalPricing = { rates: { image_output: "30" } }
+// @ts-expect-error Per-image qualities are the five that billing uses.
+const autoQuality: AdditionalPricing = { image_generation: { auto: { "1024x1024": "0.04" } } }
+// @ts-expect-error Unit rates do not vary by context length.
+const storageInTier: ContextTier = { threshold: 200000, comparison: "gt", rates: { cache_storage_per_hour: "1" } }
+// @ts-expect-error Tiers always apply to the whole request; `application` is gone.
+const applicationInTier: ContextTier = { threshold: 200000, comparison: "gt", application: "marginal", rates: { input: "2" } }
+// @ts-expect-error `deferred` is not a service tier.
+const deferred: AdditionalPricing = { services: { deferred: { rates: { input: "1" } } } }
+// @ts-expect-error Video is input-only, so it has no output rate.
+const videoOutput: AdditionalPricing = { rates: { video_output: "1" } }
+// @ts-expect-error Tool keys name a tool from TOOLS, not a provider brand.
+const brandedTool: AdditionalPricing = { tools: { grounding_google_search_per_thousand: "14" } }
+// @ts-expect-error Tool keys need a unit from TOOL_UNITS.
+const unitlessTool: AdditionalPricing = { tools: { web_search_per_thousand: "14" } }
+// @ts-expect-error One regional multiplier; the provider's trigger is in schema.md.
+const regionalBrand: AdditionalPricing = { multipliers: { inference_geo_us: "1.1" } }
+// @ts-expect-error Multipliers are decimal strings, never null.
+const nullMultiplier: AdditionalPricing = { multipliers: { regional_processing_uplift: null } }
+// @ts-expect-error `background` needs a completion window.
+const windowless: AdditionalPricing = { services: { background: { rates: { input: "1" } } } }
 // @ts-expect-error Pricing has no catch-all.
-const unknown: AdditionalPricing = { invented_price: 1 }
-// @ts-expect-error Provisional nesting is no longer supported.
-const nested: AdditionalPricing = { service_tier_prices: {} }
-// @ts-expect-error Additional rates are numeric.
-const stringRate: AdditionalPricing = { web_search_per_thousand_calls: "1" }
-// @ts-expect-error Image token keys are closed too.
-const unknownImage: AdditionalPricing = { image_tokens: { invented_price: 1 } }
-// @ts-expect-error Batch multipliers are no longer part of the pricing contract.
-const legacyBatch: AdditionalPricing = { batch_discount_multiplier: 0.5 }
-// @ts-expect-error Image-token service fields retain the image_tokens container.
-const flatImageToken: AdditionalPricing = { priority_output_image_tokens_price_per_million: 216 }
-// @ts-expect-error Service media fields retain numeric rates.
-const stringAudio: AdditionalPricing = { batch_input_tokens_price_per_million_audio: "0.5" }
-// @ts-expect-error Services are a closed set.
-const unknownService: AdditionalPricing = { economy_input_tokens_price_per_million_audio: 0.5 }
-// @ts-expect-error Storage uses hourly units, without context-token tiers.
-const tieredStorage: AdditionalPricing = { batch_caching_storage_per_million_per_hour_high_context: 1 }
-// @ts-expect-error Per-image service prices retain quality and size dimensions.
-const scalarImage: AdditionalPricing = { flex_image_generation: 0.01 }
-// @ts-expect-error Tool billing units require their exact declared name.
-const ambiguousSearch: AdditionalPricing = { x_search_per_thousand_results: 5 }
-// @ts-expect-error Media rates keep a single context threshold.
-const secondTierAudio: AdditionalPricing = { input_tokens_price_per_million_audio_high_context_2: 1 }
-const limits: ModelLimits = { high_context_comparison: "gte", provider_specific: true }
-const twoThresholds: ModelLimits = { high_context: 32000, high_context_2: 128000, high_context_2_comparison: "gt" }
-void [valid, unpublishedInputImage, freeInputImage, stringInputImage, wrappedInputImage, nestedInputImage, unknown, nested, stringRate, unknownImage, legacyBatch, flatImageToken, stringAudio, unknownService, tieredStorage, scalarImage, ambiguousSearch, secondTierAudio, limits, twoThresholds]
+const unknownPricing: AdditionalPricing = { invented_price: "1" }
+// @ts-expect-error Limits are closed.
+const unknownLimit: ModelLimits = { max_input_images: 3 }
+// @ts-expect-error `launch_stage` is gone; use `preview` and `deprecated`.
+const launchStage: ModelMetadata = { display_name: "X", description: "", source_url: "https://x.com", launch_stage: "ga" }
+// @ts-expect-error The only provider override is "autofallback".
+const override: ModelMetadata = { display_name: "X", description: "", source_url: "https://x.com", provider_override: "vertex" }
+// @ts-expect-error display_name, description, and source_url are required.
+const missingSource: ModelMetadata = { display_name: "X", description: "" }
+// @ts-expect-error The router reads first_party as a boolean.
+const stringFirstParty: Providers = { version: "1.0", providers: [{ name: "openai", apiBaseUrl: "https://api.openai.com/v1", isEnabled: true, metadata: { first_party: "true" } }] }
+// @ts-expect-error Every provider has an apiBaseUrl.
+const noBaseUrl: Providers = { version: "1.0", providers: [{ name: "openai", isEnabled: true }] }
+// @ts-expect-error The envelope stays at version "1.0".
+const badEnvelope: ModelCatalogFile = { version: "2.0", models: [] }
+
+void [
+  valid, limits, metadata, file, providersFile, numericPrice, standardInput, imageInRates, autoQuality,
+  storageInTier, applicationInTier, deferred, videoOutput, brandedTool, unitlessTool, regionalBrand, nullMultiplier, windowless,
+  unknownPricing, unknownLimit, launchStage, override, missingSource, stringFirstParty, noBaseUrl, badEnvelope,
+]
