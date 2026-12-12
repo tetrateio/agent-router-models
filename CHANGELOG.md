@@ -12,10 +12,6 @@ There are no price changes.
 
 - [ChatGPT] GPT-5.2 and GPT-5.5 are marked deprecated.
 
-## Retired Models:
-
-- [OpenAI] GPT-5 nano, GPT-5 mini, GPT-5, GPT-5 Pro, o3, and o3 Pro reached their December 11, 2026 retirement dates and are now disabled.
-
 ## Other Updates:
 
 - [ChatGPT] Added the disabled ChatGPT subscription provider with Responses passthrough metadata.
