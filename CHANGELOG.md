@@ -1,3 +1,40 @@
+# 2026-12-12 MODEL CATALOG UPDATE
+
+## New Models:
+
+- [ChatGPT] Added 12 disabled Codex models with unavailable prices and their catalog context windows. GPT-5.2 and GPT-5.5 are marked deprecated.
+
+## Price Changes:
+
+There are no price changes.
+
+## Deprecated Models:
+
+- [ChatGPT] GPT-5.2 and GPT-5.5 are marked deprecated.
+
+## Retired Models:
+
+- [OpenAI] GPT-5 nano, GPT-5 mini, GPT-5, GPT-5 Pro, o3, and o3 Pro reached their December 11, 2026 retirement dates and are now disabled.
+
+## Other Updates:
+
+- [ChatGPT] Added the disabled ChatGPT subscription provider with Responses passthrough metadata.
+
+## Notes:
+
+### Models that are added but not enabled
+
+- [ChatGPT] All 12 models and the provider remain disabled.
+
+### Schema and catalog changes
+
+- Added `chatgpt.json` and registered the provider in `providers.json`. All model prices are `null`; model records use text input and output, no catalog capabilities, and no backend URLs.
+
+### Sources and coverage
+
+- The ChatGPT plan documentation describes Codex plan availability. Model-specific context windows and deprecation status are included as supplied by the product catalog, but were not independently confirmed against a public model source.
+- The catalog schema has no fields for model record IDs or update timestamps. The product catalog provides no modality, capability, or backend URL fields; text modalities follow the `chat` mode, while capabilities and backend URLs are left empty. No deprecation dates were supplied.
+
 # 2026-12-03 TARS MODEL UPDATE
 
 This update redesigns and simplifies the pricing, limits, and metadata schema of all eight provider catalogs. It tightens validation, generates a JSON Schema from the schema source, adds CI checks, and fixes older data problems. All 545 model records move to the new schema, and the `1.0` file envelope stays the same for the Agent Router and its dashboard. Price keys follow fixed patterns, so a new tier, cache time, tool, or unit is one word in one list. The update also records OpenAI's 12-hour cache writes, Ultrafast and Background tiers, and container memory price, along with replacement models and request-size limits. Prices and lifecycle facts added here come from official pages re-read on December 3, 2026.
