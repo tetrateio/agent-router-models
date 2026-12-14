@@ -25,6 +25,29 @@
       }
     },
     {
+      "model": "gpt-5.3-codex",
+      "provider": "chatgpt",
+      "mode": "responses",
+      "isEnabled": false,
+      "inputTokensPricePerMillion": "1.7500000000",
+      "outputTokensPricePerMillion": "14.0000000000",
+      "cachedTokensPricePerMillion": "0.1750000000",
+      "cachingTokensPricePerMillion": null,
+      "contextWindow": null,
+      "capabilities": ["prompt_caching", "reasoning", "tool_choice", "vision"],
+      "modalities": {
+        "input": ["text", "image"],
+        "output": ["text"]
+      },
+      "backendUrls": [],
+      "metadata": {
+        "display_name": "GPT-5.3-Codex",
+        "description": "Codex model for use with a ChatGPT subscription.",
+        "source_url": "https://learn.chatgpt.com/docs/models",
+        "deprecated": true
+      }
+    },
+    {
       "model": "gpt-5.5",
       "provider": "chatgpt",
       "mode": "responses",
