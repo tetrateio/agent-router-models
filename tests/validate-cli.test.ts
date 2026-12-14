@@ -53,6 +53,12 @@ try {
   match(result.stderr, /providers.json: providers\[0\].apiBaseUrl is required/)
   writeFileSync(join(directory, "providers.json"), providersJson)
 
+  rmSync(join(directory, "vertex.json"))
+  result = run()
+  strictEqual(result.status, 1, "a provider without its catalog file must fail")
+  match(result.stderr, /vertex.json: providers.json lists provider vertex, but its catalog file does not exist/)
+  writeFileSync(join(directory, "vertex.json"), '{"version":"1.0","models":[]}')
+
   const rerank = baseModel({ model: "test-rerank", mode: "rerank" })
   writeFileSync(join(directory, "openai.json"), JSON.stringify({ version: "1.0", models: [rerank] }))
   result = run()
