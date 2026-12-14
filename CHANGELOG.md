@@ -1,3 +1,9 @@
+# 2026-12-12 MODEL CATALOG UPDATE
+
+## Retired Models:
+
+- [OpenAI] GPT-5 nano, GPT-5 mini, GPT-5, GPT-5 Pro, o3, and o3 Pro reached their December 11, 2026 retirement dates and are now disabled.
+
 # 2026-12-03 TARS MODEL UPDATE
 
 This update redesigns and simplifies the pricing, limits, and metadata schema of all eight provider catalogs. It tightens validation, generates a JSON Schema from the schema source, adds CI checks, and fixes older data problems. All 545 model records move to the new schema, and the `1.0` file envelope stays the same for the Agent Router and its dashboard. Price keys follow fixed patterns, so a new tier, cache time, tool, or unit is one word in one list. The update also records OpenAI's 12-hour cache writes, Ultrafast and Background tiers, and container memory price, along with replacement models and request-size limits. Prices and lifecycle facts added here come from official pages re-read on December 3, 2026.
