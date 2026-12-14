@@ -4,231 +4,276 @@
     {
       "model": "gpt-5.2",
       "provider": "chatgpt",
-      "mode": "chat",
+      "mode": "responses",
       "isEnabled": false,
       "inputTokensPricePerMillion": "1.7500000000",
       "outputTokensPricePerMillion": "14.0000000000",
       "cachedTokensPricePerMillion": "0.1750000000",
       "cachingTokensPricePerMillion": null,
-      "contextWindow": 272000,
-      "capabilities": [],
-      "modalities": { "input": ["text"], "output": ["text"] },
+      "contextWindow": null,
+      "capabilities": ["prompt_caching", "reasoning", "tool_choice", "vision"],
+      "modalities": {
+        "input": ["text", "image"],
+        "output": ["text"]
+      },
       "backendUrls": [],
       "metadata": {
         "display_name": "GPT-5.2",
         "description": "Codex model for use with a ChatGPT subscription.",
-        "source_url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+        "source_url": "https://learn.chatgpt.com/docs/models",
         "deprecated": true
       }
     },
     {
       "model": "gpt-5.5",
       "provider": "chatgpt",
-      "mode": "chat",
+      "mode": "responses",
       "isEnabled": false,
       "inputTokensPricePerMillion": "5.0000000000",
       "outputTokensPricePerMillion": "30.0000000000",
       "cachedTokensPricePerMillion": "0.5000000000",
       "cachingTokensPricePerMillion": null,
-      "contextWindow": 272000,
-      "capabilities": [],
-      "modalities": { "input": ["text"], "output": ["text"] },
+      "contextWindow": null,
+      "capabilities": ["prompt_caching", "reasoning", "tool_choice", "vision"],
+      "modalities": {
+        "input": ["text", "image"],
+        "output": ["text"]
+      },
       "backendUrls": [],
       "metadata": {
         "display_name": "GPT-5.5",
         "description": "Codex model for use with a ChatGPT subscription.",
-        "source_url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
-        "deprecated": true
+        "source_url": "https://learn.chatgpt.com/docs/models",
+        "deprecated": true,
+        "retirement_date": "2026-10-14",
+        "replaced_by": "gpt-6.2-sol",
+        "catalog_note": "Retired from Codex with ChatGPT sign-in. The replacement is gpt-6.2-sol on Plus, Pro, Business, Enterprise, and Edu plans and gpt-6-luna on Free and Go plans."
       }
     },
     {
       "model": "gpt-5.6-luna",
       "provider": "chatgpt",
-      "mode": "chat",
+      "mode": "responses",
       "isEnabled": false,
       "inputTokensPricePerMillion": "0.2000000000",
       "outputTokensPricePerMillion": "1.2000000000",
       "cachedTokensPricePerMillion": "0.0200000000",
       "cachingTokensPricePerMillion": "0.2500000000",
-      "contextWindow": 272000,
-      "capabilities": [],
-      "modalities": { "input": ["text"], "output": ["text"] },
+      "contextWindow": null,
+      "capabilities": ["prompt_caching", "reasoning", "tool_choice", "vision"],
+      "modalities": {
+        "input": ["text", "image"],
+        "output": ["text"]
+      },
       "backendUrls": [],
       "metadata": {
         "display_name": "GPT-5.6 Luna",
         "description": "Codex model for use with a ChatGPT subscription.",
-        "source_url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+        "source_url": "https://learn.chatgpt.com/docs/models"
       }
     },
     {
       "model": "gpt-5.6-sol",
       "provider": "chatgpt",
-      "mode": "chat",
+      "mode": "responses",
       "isEnabled": false,
       "inputTokensPricePerMillion": "5.0000000000",
       "outputTokensPricePerMillion": "30.0000000000",
       "cachedTokensPricePerMillion": "0.5000000000",
       "cachingTokensPricePerMillion": "6.2500000000",
-      "contextWindow": 272000,
-      "capabilities": [],
-      "modalities": { "input": ["text"], "output": ["text"] },
+      "contextWindow": null,
+      "capabilities": ["prompt_caching", "reasoning", "tool_choice", "vision"],
+      "modalities": {
+        "input": ["text", "image"],
+        "output": ["text"]
+      },
       "backendUrls": [],
       "metadata": {
         "display_name": "GPT-5.6 Sol",
         "description": "Codex model for use with a ChatGPT subscription.",
-        "source_url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+        "source_url": "https://learn.chatgpt.com/docs/models",
+        "deprecated": true,
+        "deprecated_date": "2026-12-02",
+        "replaced_by": "gpt-6.2-sol"
       }
     },
     {
       "model": "gpt-6.2-sol",
       "provider": "chatgpt",
-      "mode": "chat",
+      "mode": "responses",
       "isEnabled": false,
       "inputTokensPricePerMillion": "2.0000000000",
       "outputTokensPricePerMillion": "10.0000000000",
       "cachedTokensPricePerMillion": "0.1000000000",
       "cachingTokensPricePerMillion": "2.5000000000",
       "contextWindow": 500000,
-      "capabilities": [],
-      "modalities": { "input": ["text"], "output": ["text"] },
+      "capabilities": ["prompt_caching", "reasoning", "tool_choice", "vision"],
+      "modalities": {
+        "input": ["text", "image"],
+        "output": ["text"]
+      },
       "backendUrls": [],
       "metadata": {
         "display_name": "GPT-6.2 Sol",
         "description": "Codex model for use with a ChatGPT subscription.",
-        "source_url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+        "source_url": "https://learn.chatgpt.com/docs/models"
       }
     },
     {
       "model": "gpt-6.2-astra",
       "provider": "chatgpt",
-      "mode": "chat",
+      "mode": "responses",
       "isEnabled": false,
       "inputTokensPricePerMillion": "8.0000000000",
       "outputTokensPricePerMillion": "40.0000000000",
       "cachedTokensPricePerMillion": "0.4000000000",
       "cachingTokensPricePerMillion": "10.0000000000",
       "contextWindow": 272000,
-      "capabilities": [],
-      "modalities": { "input": ["text"], "output": ["text"] },
+      "capabilities": ["prompt_caching", "reasoning", "tool_choice", "vision"],
+      "modalities": {
+        "input": ["text", "image"],
+        "output": ["text"]
+      },
       "backendUrls": [],
       "metadata": {
         "display_name": "GPT-6.2 Astra",
         "description": "Codex model for use with a ChatGPT subscription.",
-        "source_url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+        "source_url": "https://learn.chatgpt.com/docs/models"
       }
     },
     {
       "model": "gpt-6.1-terra",
       "provider": "chatgpt",
-      "mode": "chat",
+      "mode": "responses",
       "isEnabled": false,
       "inputTokensPricePerMillion": "1.0000000000",
       "outputTokensPricePerMillion": "5.0000000000",
       "cachedTokensPricePerMillion": "0.0500000000",
       "cachingTokensPricePerMillion": "1.2500000000",
-      "contextWindow": 500000,
-      "capabilities": [],
-      "modalities": { "input": ["text"], "output": ["text"] },
+      "contextWindow": null,
+      "capabilities": ["prompt_caching", "reasoning", "tool_choice", "vision"],
+      "modalities": {
+        "input": ["text", "image"],
+        "output": ["text"]
+      },
       "backendUrls": [],
       "metadata": {
         "display_name": "GPT-6.1 Terra",
         "description": "Codex model for use with a ChatGPT subscription.",
-        "source_url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+        "source_url": "https://learn.chatgpt.com/docs/models"
       }
     },
     {
       "model": "gpt-6.1-sol",
       "provider": "chatgpt",
-      "mode": "chat",
+      "mode": "responses",
       "isEnabled": false,
       "inputTokensPricePerMillion": "2.0000000000",
       "outputTokensPricePerMillion": "10.0000000000",
       "cachedTokensPricePerMillion": "0.1000000000",
       "cachingTokensPricePerMillion": "2.5000000000",
       "contextWindow": 500000,
-      "capabilities": [],
-      "modalities": { "input": ["text"], "output": ["text"] },
+      "capabilities": ["prompt_caching", "reasoning", "tool_choice", "vision"],
+      "modalities": {
+        "input": ["text", "image"],
+        "output": ["text"]
+      },
       "backendUrls": [],
       "metadata": {
         "display_name": "GPT-6.1 Sol",
         "description": "Codex model for use with a ChatGPT subscription.",
-        "source_url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+        "source_url": "https://learn.chatgpt.com/docs/models"
       }
     },
     {
       "model": "gpt-6-astra",
       "provider": "chatgpt",
-      "mode": "chat",
+      "mode": "responses",
       "isEnabled": false,
       "inputTokensPricePerMillion": "10.0000000000",
       "outputTokensPricePerMillion": "50.0000000000",
       "cachedTokensPricePerMillion": "1.0000000000",
       "cachingTokensPricePerMillion": "12.5000000000",
-      "contextWindow": 272000,
-      "capabilities": [],
-      "modalities": { "input": ["text"], "output": ["text"] },
+      "contextWindow": null,
+      "capabilities": ["prompt_caching", "reasoning", "tool_choice", "vision"],
+      "modalities": {
+        "input": ["text", "image"],
+        "output": ["text"]
+      },
       "backendUrls": [],
       "metadata": {
         "display_name": "GPT-6 Astra",
         "description": "Codex model for use with a ChatGPT subscription.",
-        "source_url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+        "source_url": "https://learn.chatgpt.com/docs/models"
       }
     },
     {
       "model": "gpt-6-sol",
       "provider": "chatgpt",
-      "mode": "chat",
+      "mode": "responses",
       "isEnabled": false,
       "inputTokensPricePerMillion": "2.0000000000",
       "outputTokensPricePerMillion": "10.0000000000",
       "cachedTokensPricePerMillion": "0.2000000000",
       "cachingTokensPricePerMillion": "2.5000000000",
-      "contextWindow": 272000,
-      "capabilities": [],
-      "modalities": { "input": ["text"], "output": ["text"] },
+      "contextWindow": null,
+      "capabilities": ["prompt_caching", "reasoning", "tool_choice", "vision"],
+      "modalities": {
+        "input": ["text", "image"],
+        "output": ["text"]
+      },
       "backendUrls": [],
       "metadata": {
         "display_name": "GPT-6 Sol",
         "description": "Codex model for use with a ChatGPT subscription.",
-        "source_url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+        "source_url": "https://learn.chatgpt.com/docs/models"
       }
     },
     {
       "model": "gpt-6-luna",
       "provider": "chatgpt",
-      "mode": "chat",
+      "mode": "responses",
       "isEnabled": false,
       "inputTokensPricePerMillion": "0.1000000000",
       "outputTokensPricePerMillion": "0.5000000000",
       "cachedTokensPricePerMillion": "0.0100000000",
       "cachingTokensPricePerMillion": "0.1250000000",
-      "contextWindow": 272000,
-      "capabilities": [],
-      "modalities": { "input": ["text"], "output": ["text"] },
+      "contextWindow": null,
+      "capabilities": ["prompt_caching", "reasoning", "tool_choice", "vision"],
+      "modalities": {
+        "input": ["text", "image"],
+        "output": ["text"]
+      },
       "backendUrls": [],
       "metadata": {
         "display_name": "GPT-6 Luna",
         "description": "Codex model for use with a ChatGPT subscription.",
-        "source_url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+        "source_url": "https://learn.chatgpt.com/docs/models"
       }
     },
     {
       "model": "gpt-5.6-terra",
       "provider": "chatgpt",
-      "mode": "chat",
+      "mode": "responses",
       "isEnabled": false,
       "inputTokensPricePerMillion": "2.0000000000",
       "outputTokensPricePerMillion": "12.0000000000",
       "cachedTokensPricePerMillion": "0.2000000000",
       "cachingTokensPricePerMillion": "2.5000000000",
-      "contextWindow": 272000,
-      "capabilities": [],
-      "modalities": { "input": ["text"], "output": ["text"] },
+      "contextWindow": null,
+      "capabilities": ["prompt_caching", "reasoning", "tool_choice", "vision"],
+      "modalities": {
+        "input": ["text", "image"],
+        "output": ["text"]
+      },
       "backendUrls": [],
       "metadata": {
         "display_name": "GPT-5.6 Terra",
         "description": "Codex model for use with a ChatGPT subscription.",
-        "source_url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+        "source_url": "https://learn.chatgpt.com/docs/models",
+        "deprecated": true,
+        "deprecated_date": "2026-12-02",
+        "replaced_by": "gpt-6.1-terra"
       }
     }
   ]

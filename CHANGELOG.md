@@ -2,7 +2,7 @@
 
 ## New Models:
 
-- [ChatGPT] Added 12 disabled Codex models with their catalog context windows. Their prices are the OpenAI API list prices of the same models, used as estimates, since ChatGPT plans do not bill per token. GPT-5.2 and GPT-5.5 are marked deprecated.
+- [ChatGPT] Added 12 disabled Codex models for use with a ChatGPT plan. Their prices are the OpenAI API list prices of the same-named models, used as estimates, since ChatGPT plans do not bill per token.
 
 ## Price Changes:
 
@@ -10,7 +10,9 @@ There are no price changes.
 
 ## Deprecated Models:
 
-- [ChatGPT] GPT-5.2 and GPT-5.5 are marked deprecated.
+- [ChatGPT] GPT-5.2 is deprecated.
+- [ChatGPT] GPT-5.5 retired from Codex with ChatGPT sign-in on October 14, 2026. Its replacement is GPT-6.2 Sol (`gpt-6.2-sol`) on Plus, Pro, Business, Enterprise, and Edu plans and GPT-6 Luna (`gpt-6-luna`) on Free and Go plans.
+- [ChatGPT] GPT-5.6 Sol and GPT-5.6 Terra left the Codex model picker on December 2, 2026, and threads switch automatically to GPT-6.2 Sol and GPT-6.1 Terra starting December 23. Some workspaces keep them longer, so no retirement date is set.
 
 ## Retired Models:
 
@@ -28,12 +30,13 @@ There are no price changes.
 
 ### Schema and catalog changes
 
-- Added `chatgpt.json` and registered the provider in `providers.json`. Model prices are copied from the same-named records in `openai.json` (input, output, cached and cache-write per million tokens); GPT-5.2 and GPT-5.5 have no cache-write price there, so it stays `null`. Model records use text input and output, no catalog capabilities, and no backend URLs.
+- Added `chatgpt.json` and registered the provider in `providers.json`. The models use the `responses` mode, matching the provider's Responses passthrough. Prices, capabilities (`prompt_caching`, `reasoning`, `tool_choice`, `vision`), and text and image input are copied from the same-named records in `openai.json`; GPT-5.2 and GPT-5.5 have no cache-write price there, so it stays `null`.
+- The provider uses `authType: "none"`: requests carry the user's own ChatGPT sign-in, so the router holds no credential for it.
 
 ### Sources and coverage
 
-- The ChatGPT plan documentation describes Codex plan availability. Model-specific context windows and deprecation status are included as supplied by the product catalog, but were not independently confirmed against a public model source.
-- The catalog schema has no fields for model record IDs or update timestamps. The product catalog provides no modality, capability, or backend URL fields; text modalities follow the `chat` mode, while capabilities and backend URLs are left empty. No deprecation dates were supplied.
+- Model facts come from the [ChatGPT models page](https://learn.chatgpt.com/docs/models), read December 14, 2026. It states a default context window only for GPT-6.2 Sol (500,000), GPT-6.1 Sol (500,000), and GPT-6.2 Astra (272,000); the other nine models have `contextWindow: null`.
+- GPT-6.3 Astra (`gpt-6.3-astra`) is on the models page but is not added: `openai.json` has no record of it to take prices from.
 
 # 2026-12-03 TARS MODEL UPDATE
 

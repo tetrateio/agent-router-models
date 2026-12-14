@@ -2,19 +2,6 @@
   "version": "1.0",
   "providers": [
     {
-      "name": "chatgpt",
-      "displayName": "ChatGPT",
-      "apiBaseUrl": "https://chatgpt.com",
-      "authType": "none",
-      "metadata": {
-        "passthrough_only": true,
-        "passthrough_formats": ["openai-responses"],
-        "backend_schema": "openai",
-        "schema_version": "backend-api/codex"
-      },
-      "isEnabled": false
-    },
-    {
       "name": "anthropic",
       "displayName": "Anthropic",
       "apiBaseUrl": "https://api.anthropic.com",
@@ -34,6 +21,20 @@
         }
       },
       "isEnabled": true
+    },
+    {
+      "name": "chatgpt",
+      "displayName": "ChatGPT",
+      "apiBaseUrl": "https://chatgpt.com",
+      "authType": "none",
+      "metadata": {
+        "type": "openai",
+        "passthrough_only": true,
+        "passthrough_formats": ["openai-responses"],
+        "backend_schema": "openai",
+        "schema_version": "backend-api/codex"
+      },
+      "isEnabled": false
     },
     {
       "name": "deepinfra",
