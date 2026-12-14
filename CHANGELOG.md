@@ -1,8 +1,42 @@
 # 2026-12-12 MODEL CATALOG UPDATE
 
+## New Models:
+
+- [ChatGPT] Added 13 disabled Codex models for use with a ChatGPT plan. Their prices are the OpenAI API list prices of the same-named models, used as estimates, since ChatGPT plans do not bill per token.
+
+## Price Changes:
+
+There are no price changes.
+
+## Deprecated Models:
+
+- [ChatGPT] GPT-5.2 and GPT-5.3-Codex are deprecated in Codex with ChatGPT sign-in.
+- [ChatGPT] GPT-5.6 Sol and GPT-5.6 Terra left the Codex model picker on December 2, 2026, and threads switch automatically to GPT-6.2 Sol and GPT-6.1 Terra starting December 23. Some workspaces keep them longer, so no retirement date is set.
+
 ## Retired Models:
 
+- [ChatGPT] GPT-5.5 retired from Codex with ChatGPT sign-in on October 14, 2026. Its replacement is GPT-6.2 Sol (`gpt-6.2-sol`) on Plus, Pro, Business, Enterprise, and Edu plans and GPT-6 Luna (`gpt-6-luna`) on Free and Go plans.
 - [OpenAI] GPT-5 nano, GPT-5 mini, GPT-5, GPT-5 Pro, o3, and o3 Pro reached their December 11, 2026 retirement dates and are now disabled.
+
+## Other Updates:
+
+- [ChatGPT] Added the disabled ChatGPT subscription provider with Responses passthrough metadata.
+
+## Notes:
+
+### Models that are added but not enabled
+
+- [ChatGPT] All 13 models and the provider remain disabled.
+
+### Schema and catalog changes
+
+- Added `chatgpt.json` and registered the provider in `providers.json`. The models use the `responses` mode, matching the provider's Responses passthrough. Prices, capabilities (`prompt_caching`, `reasoning`, `tool_choice`, `vision`), and text and image input are copied from the same-named records in `openai.json`; GPT-5.2, GPT-5.3-Codex, and GPT-5.5 have no cache-write price there, so it stays `null`.
+- The provider uses `authType: "none"`: requests carry the user's own ChatGPT sign-in, so the router holds no credential for it.
+
+### Sources and coverage
+
+- Model facts come from the [ChatGPT models page](https://learn.chatgpt.com/docs/models), read December 14, 2026. It states a default context window only for GPT-6.2 Sol (500,000), GPT-6.1 Sol (500,000), and GPT-6.2 Astra (272,000); the other ten models have `contextWindow: null`.
+- GPT-6.3 Astra (`gpt-6.3-astra`) is on the models page but is not added: `openai.json` has no record of it to take prices from.
 
 # 2026-12-03 TARS MODEL UPDATE
 
