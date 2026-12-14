@@ -1966,7 +1966,7 @@
       "model": "deepinfra/inclusionAI/Ling-3.0-flash",
       "provider": "deepinfra",
       "mode": "chat",
-      "isEnabled": true,
+      "isEnabled": false,
       "inputTokensPricePerMillion": "0.060",
       "outputTokensPricePerMillion": "0.180",
       "cachedTokensPricePerMillion": "0.012",
@@ -2003,7 +2003,7 @@
         "quantization": "fp4",
         "deprecated": true,
         "retirement_date": "2026-12-15",
-        "deprecated_reason": "Scheduled for retirement on DeepInfra on 2026-12-15. Replacement: inclusionAI/Ling-3.2-flash."
+        "deprecated_reason": "Retired on DeepInfra on 2026-12-15. Replacement: inclusionAI/Ling-3.2-flash."
       }
     },
     {
@@ -8081,7 +8081,7 @@
       "model": "deepinfra/inclusionAI/Ling-3.0-flash-VL",
       "provider": "deepinfra",
       "mode": "chat",
-      "isEnabled": true,
+      "isEnabled": false,
       "inputTokensPricePerMillion": "0.0600000000",
       "outputTokensPricePerMillion": "0.1800000000",
       "cachedTokensPricePerMillion": "0.0120000000",
@@ -8119,7 +8119,7 @@
         "quantization": "fp4",
         "deprecated": true,
         "retirement_date": "2026-12-15",
-        "deprecated_reason": "Scheduled for retirement on DeepInfra on 2026-12-15. Replacement: inclusionAI/Ling-3.2-flash."
+        "deprecated_reason": "Retired on DeepInfra on 2026-12-15. Replacement: inclusionAI/Ling-3.2-flash."
       }
     },
     {

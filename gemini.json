@@ -92,7 +92,7 @@
       "model": "gemini-4-argon",
       "provider": "gemini",
       "mode": "chat",
-      "isEnabled": true,
+      "isEnabled": false,
       "inputTokensPricePerMillion": "4.0000000000",
       "outputTokensPricePerMillion": "20.0000000000",
       "cachedTokensPricePerMillion": "0.2000000000",
@@ -171,7 +171,7 @@
         "deprecated": true,
         "deprecated_date": "2026-12-01",
         "retirement_date": "2026-12-15",
-        "deprecated_reason": "Deprecated on December 1, 2026. Retires on December 15, 2026: Google routes API requests to gemini-4-carbon at Gemini 4 Carbon rates.",
+        "deprecated_reason": "Deprecated on December 1, 2026. Retired on December 15, 2026: Google routes API requests to gemini-4-carbon at Gemini 4 Carbon rates.",
         "replaced_by": "gemini-4-carbon",
         "reasoning_efforts": [
           "low",
