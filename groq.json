@@ -6,9 +6,9 @@
       "provider": "groq",
       "mode": "chat",
       "isEnabled": true,
-      "inputTokensPricePerMillion": "0.1500000000",
-      "outputTokensPricePerMillion": "0.6000000000",
-      "cachedTokensPricePerMillion": "0.0750000000",
+      "inputTokensPricePerMillion": "0.3300000000",
+      "outputTokensPricePerMillion": "0.7100000000",
+      "cachedTokensPricePerMillion": "0.1700000000",
       "cachingTokensPricePerMillion": null,
       "contextWindow": 131072,
       "capabilities": [
@@ -28,15 +28,15 @@
         "services": {
           "batch": {
             "rates": {
-              "input": "0.075",
-              "output": "0.3"
+              "input": "0.165",
+              "output": "0.355"
             }
           },
           "flex": {
             "rates": {
-              "input": "0.15",
-              "output": "0.6",
-              "cached_input": "0.075"
+              "input": "0.33",
+              "output": "0.71",
+              "cached_input": "0.17"
             }
           }
         }
@@ -60,9 +60,9 @@
       "provider": "groq",
       "mode": "chat",
       "isEnabled": true,
-      "inputTokensPricePerMillion": "0.0750000000",
-      "outputTokensPricePerMillion": "0.3000000000",
-      "cachedTokensPricePerMillion": "0.0370000000",
+      "inputTokensPricePerMillion": "0.1700000000",
+      "outputTokensPricePerMillion": "0.3600000000",
+      "cachedTokensPricePerMillion": "0.0900000000",
       "cachingTokensPricePerMillion": null,
       "contextWindow": 131072,
       "capabilities": [
@@ -82,15 +82,15 @@
         "services": {
           "batch": {
             "rates": {
-              "input": "0.0375",
-              "output": "0.15"
+              "input": "0.085",
+              "output": "0.18"
             }
           },
           "flex": {
             "rates": {
-              "input": "0.075",
-              "output": "0.3",
-              "cached_input": "0.037"
+              "input": "0.17",
+              "output": "0.36",
+              "cached_input": "0.09"
             }
           }
         }
@@ -161,9 +161,9 @@
       "provider": "groq",
       "mode": "chat",
       "isEnabled": true,
-      "inputTokensPricePerMillion": "0.0750000000",
-      "outputTokensPricePerMillion": "0.3000000000",
-      "cachedTokensPricePerMillion": "0.0370000000",
+      "inputTokensPricePerMillion": "0.1700000000",
+      "outputTokensPricePerMillion": "0.3600000000",
+      "cachedTokensPricePerMillion": "0.0900000000",
       "cachingTokensPricePerMillion": null,
       "contextWindow": 131072,
       "capabilities": [
@@ -182,9 +182,9 @@
         "services": {
           "flex": {
             "rates": {
-              "input": "0.075",
-              "output": "0.3",
-              "cached_input": "0.037"
+              "input": "0.17",
+              "output": "0.36",
+              "cached_input": "0.09"
             }
           }
         }
