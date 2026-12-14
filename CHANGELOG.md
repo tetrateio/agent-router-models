@@ -2,7 +2,7 @@
 
 ## New Models:
 
-- [ChatGPT] Added 12 disabled Codex models with unavailable prices and their catalog context windows. GPT-5.2 and GPT-5.5 are marked deprecated.
+- [ChatGPT] Added 12 disabled Codex models with their catalog context windows. Their prices are the OpenAI API list prices of the same models, used as estimates, since ChatGPT plans do not bill per token. GPT-5.2 and GPT-5.5 are marked deprecated.
 
 ## Price Changes:
 
@@ -24,7 +24,7 @@ There are no price changes.
 
 ### Schema and catalog changes
 
-- Added `chatgpt.json` and registered the provider in `providers.json`. All model prices are `null`; model records use text input and output, no catalog capabilities, and no backend URLs.
+- Added `chatgpt.json` and registered the provider in `providers.json`. Model prices are copied from the same-named records in `openai.json` (input, output, cached and cache-write per million tokens); GPT-5.2 and GPT-5.5 have no cache-write price there, so it stays `null`. Model records use text input and output, no catalog capabilities, and no backend URLs.
 
 ### Sources and coverage
 
