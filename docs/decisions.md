@@ -145,7 +145,7 @@ The rule lives in the validator so Standard and service tiers can share one `Ima
 
 ### D13. One provider list
 
-A provider list hard-coded in the scripts repeated `providers.json`, so it was removed, and `providers.json` is now the only list. `provider` must match the router's provider-name rule, `^[a-z0-9]+$`, and the file name. Any other `.json` file in the root fails the checks, so a catalog can't be added without registering its provider.
+A provider list hard-coded in the scripts repeated `providers.json`, so it was removed, and `providers.json` is now the only list. `provider` must match the router's provider-name rule, `^[a-z0-9]+$`, and the file name. Any other `.json` file in the root fails the checks, so a catalog can't be added without registering its provider. Every listed provider must also have its `<name>.json` file, so a provider can't be registered without its catalog.
 
 ### D14. Where each rule lives
 

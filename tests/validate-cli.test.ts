@@ -1,5 +1,5 @@
 // Run: bun tests/validate-cli.test.ts
-import { strictEqual, match } from "node:assert"
+import { strictEqual, match, doesNotMatch } from "node:assert"
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
@@ -52,12 +52,6 @@ try {
   strictEqual(result.status, 1, "a provider without apiBaseUrl must fail")
   match(result.stderr, /providers.json: providers\[0\].apiBaseUrl is required/)
   writeFileSync(join(directory, "providers.json"), providersJson)
-
-  rmSync(join(directory, "vertex.json"))
-  result = run()
-  strictEqual(result.status, 1, "a provider without its catalog file must fail")
-  match(result.stderr, /vertex.json: providers.json lists provider vertex, but its catalog file does not exist/)
-  writeFileSync(join(directory, "vertex.json"), '{"version":"1.0","models":[]}')
 
   const rerank = baseModel({ model: "test-rerank", mode: "rerank" })
   writeFileSync(join(directory, "openai.json"), JSON.stringify({ version: "1.0", models: [rerank] }))
@@ -126,8 +120,9 @@ try {
 
   rmSync(join(directory, "groq.json"))
   result = run()
-  strictEqual(result.status, 1, "missing providers must fail")
-  match(result.stderr, /groq.json/)
+  strictEqual(result.status, 1, "a provider without its catalog file must fail")
+  match(result.stderr, /groq.json: providers.json lists provider groq, but its catalog file does not exist/)
+  doesNotMatch(result.stderr, /ENOENT/, "a missing catalog must be reported once, not read")
 
   rmSync(join(directory, "providers.json"))
   result = run()
