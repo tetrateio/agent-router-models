@@ -545,6 +545,14 @@ export function orphanFileErrors(files: readonly string[], providers: readonly s
     .map(f => `${f}: catalog file is not registered in providers.json`)
 }
 
+/** Every provider in `providers.json` must have its `<name>.json` catalog beside it; readers fetch it by that name. */
+export function missingFileErrors(files: readonly string[], providers: readonly string[]): string[] {
+  const present = new Set(files)
+  return providers
+    .filter(p => !present.has(`${p}.json`))
+    .map(p => `${p}.json: providers.json lists provider ${p}, but its catalog file does not exist`)
+}
+
 /**
  * Each `metadata.fallback_policies` entry must be the `<provider>/<model>` of
  * another catalog record, and an enabled record's entries must be enabled.
@@ -635,10 +643,13 @@ if (import.meta.main) {
   } catch (error) {
     report(`providers.json: ${error instanceof Error ? error.message : error}`)
   }
-  for (const error of orphanFileErrors(readdirSync("."), providers)) report(error)
+  const files = readdirSync(".")
+  for (const error of orphanFileErrors(files, providers)) report(error)
+  for (const error of missingFileErrors(files, providers)) report(error)
 
   for (const provider of providers) {
     const file = `${provider}.json`
+    if (!files.includes(file)) continue
     try {
       const doc = readJson(file)
       for (const error of catalogFileErrors(doc, provider)) report(`${file}: ${error}`)

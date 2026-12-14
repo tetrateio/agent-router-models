@@ -1,5 +1,5 @@
 // Key grammars and atom tables against the catalogs. Run: bun tests/grammar.test.ts
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import {
   LIMIT_FIELDS,
   METADATA_FIELDS,
@@ -41,7 +41,8 @@ const used = {
   metadata: new Set<string>(),
 }
 const unparsed: string[] = []
-for (const provider of providers)
+// A missing catalog is reported by validate-catalogs.ts, not here.
+for (const provider of providers.filter(p => existsSync(`${p}.json`)))
   for (const m of JSON.parse(readFileSync(`${provider}.json`, "utf8")).models as Bag[]) {
     const p: Bag = m.additionalPricePerMillion ?? {}
     const id = `${provider}/${m.model}`
