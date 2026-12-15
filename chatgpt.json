@@ -21,7 +21,8 @@
         "display_name": "GPT-5.2",
         "description": "Codex model for use with a ChatGPT subscription.",
         "source_url": "https://learn.chatgpt.com/docs/models",
-        "deprecated": true
+        "deprecated": true,
+        "deprecated_reason": "Deprecated in Codex with ChatGPT sign-in. OpenAI gives no retirement date or replacement."
       }
     },
     {
@@ -44,55 +45,8 @@
         "display_name": "GPT-5.3-Codex",
         "description": "Codex model for use with a ChatGPT subscription.",
         "source_url": "https://learn.chatgpt.com/docs/models",
-        "deprecated": true
-      }
-    },
-    {
-      "model": "gpt-5.5",
-      "provider": "chatgpt",
-      "mode": "responses",
-      "isEnabled": false,
-      "inputTokensPricePerMillion": "5.0000000000",
-      "outputTokensPricePerMillion": "30.0000000000",
-      "cachedTokensPricePerMillion": "0.5000000000",
-      "cachingTokensPricePerMillion": null,
-      "contextWindow": null,
-      "capabilities": ["prompt_caching", "reasoning", "tool_choice", "vision"],
-      "modalities": {
-        "input": ["text", "image"],
-        "output": ["text"]
-      },
-      "backendUrls": [],
-      "metadata": {
-        "display_name": "GPT-5.5",
-        "description": "Codex model for use with a ChatGPT subscription.",
-        "source_url": "https://learn.chatgpt.com/docs/models",
         "deprecated": true,
-        "retirement_date": "2026-10-14",
-        "replaced_by": "gpt-6.2-sol",
-        "catalog_note": "Retired from Codex with ChatGPT sign-in. The replacement is gpt-6.2-sol on Plus, Pro, Business, Enterprise, and Edu plans and gpt-6-luna on Free and Go plans."
-      }
-    },
-    {
-      "model": "gpt-5.6-luna",
-      "provider": "chatgpt",
-      "mode": "responses",
-      "isEnabled": false,
-      "inputTokensPricePerMillion": "0.2000000000",
-      "outputTokensPricePerMillion": "1.2000000000",
-      "cachedTokensPricePerMillion": "0.0200000000",
-      "cachingTokensPricePerMillion": "0.2500000000",
-      "contextWindow": null,
-      "capabilities": ["prompt_caching", "reasoning", "tool_choice", "vision"],
-      "modalities": {
-        "input": ["text", "image"],
-        "output": ["text"]
-      },
-      "backendUrls": [],
-      "metadata": {
-        "display_name": "GPT-5.6 Luna",
-        "description": "Codex model for use with a ChatGPT subscription.",
-        "source_url": "https://learn.chatgpt.com/docs/models"
+        "deprecated_reason": "Deprecated in Codex with ChatGPT sign-in. OpenAI gives no retirement date or replacement."
       }
     },
     {
@@ -117,7 +71,8 @@
         "source_url": "https://learn.chatgpt.com/docs/models",
         "deprecated": true,
         "deprecated_date": "2026-12-02",
-        "replaced_by": "gpt-6.2-sol"
+        "replaced_by": "gpt-6.2-sol",
+        "deprecated_reason": "Removed from the Codex model picker on December 2, 2026. From December 23, 2026, Codex switches threads that use it to gpt-6.2-sol. Some workspaces keep it longer."
       }
     },
     {
@@ -129,7 +84,7 @@
       "outputTokensPricePerMillion": "10.0000000000",
       "cachedTokensPricePerMillion": "0.1000000000",
       "cachingTokensPricePerMillion": "2.5000000000",
-      "contextWindow": 500000,
+      "contextWindow": 872000,
       "capabilities": ["prompt_caching", "reasoning", "tool_choice", "vision"],
       "modalities": {
         "input": ["text", "image"],
@@ -138,6 +93,28 @@
       "backendUrls": [],
       "metadata": {
         "display_name": "GPT-6.2 Sol",
+        "description": "Codex model for use with a ChatGPT subscription.",
+        "source_url": "https://learn.chatgpt.com/docs/models"
+      }
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "provider": "chatgpt",
+      "mode": "responses",
+      "isEnabled": false,
+      "inputTokensPricePerMillion": "8.0000000000",
+      "outputTokensPricePerMillion": "40.0000000000",
+      "cachedTokensPricePerMillion": "0.4000000000",
+      "cachingTokensPricePerMillion": "10.0000000000",
+      "contextWindow": 872000,
+      "capabilities": ["prompt_caching", "reasoning", "tool_choice", "vision"],
+      "modalities": {
+        "input": ["text", "image"],
+        "output": ["text"]
+      },
+      "backendUrls": [],
+      "metadata": {
+        "display_name": "GPT-6.3 Astra",
         "description": "Codex model for use with a ChatGPT subscription.",
         "source_url": "https://learn.chatgpt.com/docs/models"
       }
@@ -296,7 +273,8 @@
         "source_url": "https://learn.chatgpt.com/docs/models",
         "deprecated": true,
         "deprecated_date": "2026-12-02",
-        "replaced_by": "gpt-6.1-terra"
+        "replaced_by": "gpt-6.1-terra",
+        "deprecated_reason": "Removed from the Codex model picker on December 2, 2026. From December 23, 2026, Codex switches threads that use it to gpt-6.1-terra. Some workspaces keep it longer."
       }
     }
   ]

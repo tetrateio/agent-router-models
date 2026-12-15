@@ -70,7 +70,8 @@
         "https://generativelanguage.googleapis.com/v1beta/openai/"
       ],
       "limits": {
-        "max_output_tokens": 65536
+        "max_output_tokens": 65536,
+        "min_cacheable_prompt_tokens": 4096
       },
       "metadata": {
         "aliases": [
@@ -91,7 +92,7 @@
       "model": "gemini-4-argon",
       "provider": "gemini",
       "mode": "chat",
-      "isEnabled": true,
+      "isEnabled": false,
       "inputTokensPricePerMillion": "4.0000000000",
       "outputTokensPricePerMillion": "20.0000000000",
       "cachedTokensPricePerMillion": "0.2000000000",
@@ -156,7 +157,8 @@
         "https://generativelanguage.googleapis.com/v1beta/openai/"
       ],
       "limits": {
-        "max_output_tokens": 65536
+        "max_output_tokens": 65536,
+        "min_cacheable_prompt_tokens": 4096
       },
       "metadata": {
         "aliases": [
@@ -166,6 +168,11 @@
         "description": "Our efficient Gemini 4 frontier reasoning model. It delivers Gemini 4 intelligence with faster responses and lower token spend per turn compared to Gemini 4 Carbon across complex coding, agentic, math, and science tasks. Like Carbon, it supports a unified 1M-token context window and long decode up to 1M tokens.",
         "display_name": "Gemini 4 Argon",
         "release_date": "2026-10-13",
+        "deprecated": true,
+        "deprecated_date": "2026-12-01",
+        "retirement_date": "2026-12-15",
+        "deprecated_reason": "Deprecated on December 1, 2026. Retired on December 15, 2026: Google routes API requests to gemini-4-carbon at Gemini 4 Carbon rates.",
+        "replaced_by": "gemini-4-carbon",
         "reasoning_efforts": [
           "low",
           "medium",
@@ -242,7 +249,8 @@
         "https://generativelanguage.googleapis.com/v1beta/openai/"
       ],
       "limits": {
-        "max_output_tokens": 65536
+        "max_output_tokens": 65536,
+        "min_cacheable_prompt_tokens": 4096
       },
       "metadata": {
         "aliases": [
@@ -329,7 +337,8 @@
         "https://generativelanguage.googleapis.com/v1beta/openai/"
       ],
       "limits": {
-        "max_output_tokens": 65536
+        "max_output_tokens": 65536,
+        "min_cacheable_prompt_tokens": 4096
       },
       "metadata": {
         "aliases": [
@@ -422,7 +431,8 @@
         "https://generativelanguage.googleapis.com/v1beta/openai/"
       ],
       "limits": {
-        "max_output_tokens": 65536
+        "max_output_tokens": 65536,
+        "min_cacheable_prompt_tokens": 4096
       },
       "metadata": {
         "aliases": [
@@ -437,101 +447,6 @@
           "medium",
           "high"
         ]
-      }
-    },
-    {
-      "model": "gemini-3.7-flash",
-      "provider": "gemini",
-      "mode": "chat",
-      "isEnabled": false,
-      "inputTokensPricePerMillion": "0.7500000000",
-      "outputTokensPricePerMillion": "3.7500000000",
-      "cachedTokensPricePerMillion": "0.0750000000",
-      "cachingTokensPricePerMillion": "0.0750000000",
-      "additionalPricePerMillion": {
-        "rates": {
-          "cache_storage_per_hour": "0.5"
-        },
-        "services": {
-          "batch": {
-            "rates": {
-              "input": "0.375",
-              "output": "1.875",
-              "cached_input": "0.0375",
-              "cache_storage_per_hour": "0.5"
-            }
-          },
-          "flex": {
-            "rates": {
-              "input": "0.375",
-              "output": "1.875",
-              "cached_input": "0.0375",
-              "cache_storage_per_hour": "0.5"
-            }
-          },
-          "priority": {
-            "rates": {
-              "input": "1.35",
-              "output": "6.75",
-              "cached_input": "0.135",
-              "cache_storage_per_hour": "0.5"
-            }
-          }
-        },
-        "tools": {
-          "web_search_per_thousand_requests": "14",
-          "maps_search_per_thousand_queries": "14"
-        }
-      },
-      "contextWindow": 1048576,
-      "capabilities": [
-        "code_execution",
-        "computer_use",
-        "file_upload",
-        "pdf_support",
-        "prompt_caching",
-        "reasoning",
-        "speech_recognition",
-        "structured_outputs",
-        "tool_choice",
-        "url_context",
-        "vision",
-        "web_search"
-      ],
-      "modalities": {
-        "input": [
-          "audio",
-          "document",
-          "image",
-          "text",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "backendUrls": [
-        "https://generativelanguage.googleapis.com/v1beta/openai/"
-      ],
-      "limits": {
-        "max_output_tokens": 65536
-      },
-      "metadata": {
-        "aliases": [
-          "gemini-3.7-flash"
-        ],
-        "source_url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.7-flash",
-        "description": "Our previous-generation Flash model for complex coding, agentic workflows, and reliable multi-step execution.",
-        "display_name": "Gemini 3.7 Flash",
-        "release_date": "2026-08-13",
-        "reasoning_efforts": [
-          "low",
-          "medium",
-          "high"
-        ],
-        "deprecated": true,
-        "deprecated_date": "2026-10-08",
-        "deprecated_reason": "Deprecated on October 8, 2026. Google routes API requests to gemini-3.8-flash and announces no shutdown date."
       }
     },
     {
@@ -609,7 +524,8 @@
         "https://generativelanguage.googleapis.com/v1beta/openai/"
       ],
       "limits": {
-        "max_output_tokens": 65536
+        "max_output_tokens": 65536,
+        "min_cacheable_prompt_tokens": 4096
       },
       "metadata": {
         "aliases": [
@@ -625,96 +541,6 @@
           "medium",
           "high"
         ]
-      }
-    },
-    {
-      "model": "gemini-3.5-flash",
-      "provider": "gemini",
-      "mode": "chat",
-      "isEnabled": false,
-      "inputTokensPricePerMillion": "1.5000000000",
-      "outputTokensPricePerMillion": "9.0000000000",
-      "cachedTokensPricePerMillion": "0.1500000000",
-      "cachingTokensPricePerMillion": "0.1500000000",
-      "additionalPricePerMillion": {
-        "rates": {
-          "cache_storage_per_hour": "1"
-        },
-        "services": {
-          "batch": {
-            "rates": {
-              "input": "0.75",
-              "output": "4.5",
-              "cached_input": "0.075",
-              "cache_storage_per_hour": "1"
-            }
-          },
-          "flex": {
-            "rates": {
-              "input": "0.75",
-              "output": "4.5",
-              "cached_input": "0.08",
-              "cache_storage_per_hour": "1"
-            }
-          },
-          "priority": {
-            "rates": {
-              "input": "2.7",
-              "output": "16.2",
-              "cached_input": "0.27",
-              "cache_storage_per_hour": "1"
-            }
-          }
-        },
-        "tools": {
-          "web_search_per_thousand_requests": "14",
-          "maps_search_per_thousand_queries": "14"
-        }
-      },
-      "contextWindow": 1048576,
-      "capabilities": [
-        "code_execution",
-        "computer_use",
-        "file_upload",
-        "pdf_support",
-        "prompt_caching",
-        "reasoning",
-        "speech_recognition",
-        "structured_outputs",
-        "tool_choice",
-        "url_context",
-        "vision",
-        "web_search"
-      ],
-      "modalities": {
-        "input": [
-          "audio",
-          "document",
-          "image",
-          "text",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "backendUrls": [
-        "https://generativelanguage.googleapis.com/v1beta/openai/"
-      ],
-      "limits": {
-        "max_output_tokens": 65536
-      },
-      "metadata": {
-        "aliases": [
-          "gemini-3.5-flash"
-        ],
-        "source_url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash",
-        "description": "Our legacy Flash model, providing baseline speed and foundational performance for routine, high-throughput workloads.",
-        "display_name": "Gemini 3.5 Flash",
-        "release_date": "2026-05-19",
-        "deprecated": true,
-        "deprecated_date": "2026-10-08",
-        "deprecated_reason": "Deprecated on October 8, 2026. Google routes API requests to gemini-3.6-flash and announces no shutdown date."
       }
     },
     {
@@ -910,7 +736,8 @@
           "low",
           "medium",
           "high"
-        ]
+        ],
+        "replaced_by": "gemini-3.5-flash-lite"
       }
     },
     {
@@ -1032,7 +859,8 @@
         "https://generativelanguage.googleapis.com/v1beta/openai/"
       ],
       "limits": {
-        "max_output_tokens": 65536
+        "max_output_tokens": 65536,
+        "min_cacheable_prompt_tokens": 4096
       },
       "metadata": {
         "aliases": [
@@ -1291,6 +1119,91 @@
       }
     },
     {
+      "model": "gemini-nano-banana-3",
+      "provider": "gemini",
+      "mode": "image_generation",
+      "isEnabled": true,
+      "inputTokensPricePerMillion": "1.5000000000",
+      "outputTokensPricePerMillion": "7.5000000000",
+      "cachedTokensPricePerMillion": null,
+      "cachingTokensPricePerMillion": null,
+      "additionalPricePerMillion": {
+        "image_tokens": {
+          "input_image_tokens_price_per_million": "1.5",
+          "output_image_tokens_price_per_million": "30"
+        },
+        "image_generation": {
+          "standard": {
+            "1K": "0.0336",
+            "2K": "0.0504",
+            "4K": "0.113",
+            "8K": "0.3402"
+          }
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "0.75",
+              "output": "3.75"
+            },
+            "image_tokens": {
+              "input_image_tokens_price_per_million": "0.75",
+              "output_image_tokens_price_per_million": "15"
+            },
+            "image_generation": {
+              "standard": {
+                "1K": "0.0168",
+                "2K": "0.0252",
+                "4K": "0.0567",
+                "8K": "0.1701"
+              }
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_requests": "14"
+        }
+      },
+      "contextWindow": 131072,
+      "capabilities": [
+        "image_generation",
+        "reasoning",
+        "vision",
+        "web_search"
+      ],
+      "modalities": {
+        "input": [
+          "image",
+          "text",
+          "video"
+        ],
+        "output": [
+          "image",
+          "text"
+        ]
+      },
+      "backendUrls": [
+        "https://generativelanguage.googleapis.com/v1beta/openai/"
+      ],
+      "limits": {
+        "max_output_tokens": 65536
+      },
+      "metadata": {
+        "aliases": [
+          "gemini-nano-banana-3"
+        ],
+        "source_url": "https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-3",
+        "description": "Image generation and editing model with native alpha transparency, layer decomposition, and object segmentation across 1K, 2K, 4K, and 8K resolutions.",
+        "display_name": "Gemini Nano Banana 3",
+        "release_date": "2026-12-08",
+        "reasoning_efforts": [
+          "minimal",
+          "medium",
+          "high"
+        ]
+      }
+    },
+    {
       "model": "gemini-nano-banana-2.1",
       "provider": "gemini",
       "mode": "image_generation",
@@ -1457,11 +1370,12 @@
         "release_date": "2026-05-28",
         "deprecated": true,
         "deprecated_date": "2026-10-06",
-        "deprecated_reason": "Deprecated on October 6, 2026 with no shutdown date announced. Replacement: gemini-nano-banana-2.1.",
+        "deprecated_reason": "Deprecated on October 6, 2026 with no shutdown date announced. Replacement: gemini-nano-banana-3.",
         "reasoning_efforts": [
           "minimal",
           "high"
-        ]
+        ],
+        "replaced_by": "gemini-nano-banana-3"
       }
     },
     {
@@ -1615,250 +1529,6 @@
       }
     },
     {
-      "model": "gemini-2.5-pro",
-      "provider": "gemini",
-      "mode": "chat",
-      "isEnabled": false,
-      "inputTokensPricePerMillion": "1.2500000000",
-      "outputTokensPricePerMillion": "10.0000000000",
-      "cachedTokensPricePerMillion": "0.1250000000",
-      "cachingTokensPricePerMillion": "0.1250000000",
-      "additionalPricePerMillion": {
-        "rates": {
-          "cache_storage_per_hour": "4.5"
-        },
-        "context_tiers": [
-          {
-            "threshold": 200000,
-            "comparison": "gt",
-            "rates": {
-              "input": "2.5",
-              "cached_input": "0.25",
-              "output": "15",
-              "cache_write": "0.25"
-            }
-          }
-        ],
-        "services": {
-          "batch": {
-            "rates": {
-              "input": "0.625",
-              "output": "5",
-              "cached_input": "0.125",
-              "cache_storage_per_hour": "4.5"
-            },
-            "context_tiers": [
-              {
-                "threshold": 200000,
-                "comparison": "gt",
-                "rates": {
-                  "input": "1.25",
-                  "output": "7.5",
-                  "cached_input": "0.25"
-                }
-              }
-            ]
-          },
-          "flex": {
-            "rates": {
-              "input": "0.625",
-              "output": "5",
-              "cached_input": "0.125",
-              "cache_storage_per_hour": "4.5"
-            },
-            "context_tiers": [
-              {
-                "threshold": 200000,
-                "comparison": "gt",
-                "rates": {
-                  "input": "1.25",
-                  "output": "7.5",
-                  "cached_input": "0.25"
-                }
-              }
-            ]
-          },
-          "priority": {
-            "rates": {
-              "input": "2.25",
-              "output": "18",
-              "cached_input": "0.225",
-              "cache_storage_per_hour": "8.1"
-            },
-            "context_tiers": [
-              {
-                "threshold": 200000,
-                "comparison": "gt",
-                "rates": {
-                  "input": "4.5",
-                  "output": "27",
-                  "cached_input": "0.45"
-                }
-              }
-            ]
-          }
-        },
-        "tools": {
-          "web_search_per_thousand_prompts": "35",
-          "maps_search_per_thousand_prompts": "25"
-        }
-      },
-      "contextWindow": 1048576,
-      "capabilities": [
-        "code_execution",
-        "file_upload",
-        "pdf_support",
-        "prompt_caching",
-        "reasoning",
-        "speech_recognition",
-        "structured_outputs",
-        "tool_choice",
-        "url_context",
-        "vision",
-        "web_search"
-      ],
-      "modalities": {
-        "input": [
-          "audio",
-          "document",
-          "image",
-          "text",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "backendUrls": [
-        "https://generativelanguage.googleapis.com/v1beta/openai/"
-      ],
-      "limits": {
-        "max_output_tokens": 65536
-      },
-      "metadata": {
-        "aliases": [
-          "gemini-2.5-pro"
-        ],
-        "source_url": "https://ai.google.dev/gemini-api/docs/models/gemini-2.5-pro",
-        "description": "Google's advanced model for complex tasks, deep reasoning, and coding.",
-        "display_name": "Gemini 2.5 Pro",
-        "release_date": "2025-06-17",
-        "knowledge_cutoff": "2025-01-01",
-        "deprecated": true,
-        "deprecated_date": "2026-11-02",
-        "retirement_date": "2026-12-01",
-        "deprecated_reason": "Deprecated on November 2, 2026. Retired on December 1, 2026: Google routes API requests to gemini-3.8-flash at Gemini 3.8 Flash rates.",
-        "reasoning_efforts": [
-          "low",
-          "medium",
-          "high"
-        ]
-      }
-    },
-    {
-      "model": "gemini-2.5-flash",
-      "provider": "gemini",
-      "mode": "chat",
-      "isEnabled": false,
-      "inputTokensPricePerMillion": "0.3000000000",
-      "outputTokensPricePerMillion": "2.5000000000",
-      "cachedTokensPricePerMillion": "0.0300000000",
-      "cachingTokensPricePerMillion": "0.0300000000",
-      "additionalPricePerMillion": {
-        "rates": {
-          "cache_storage_per_hour": "1",
-          "audio_input": "1",
-          "audio_cached_input": "0.1",
-          "audio_cache_write": null
-        },
-        "services": {
-          "batch": {
-            "rates": {
-              "input": "0.15",
-              "output": "1.25",
-              "cached_input": "0.03",
-              "cache_storage_per_hour": "1",
-              "audio_input": "0.5",
-              "audio_cached_input": "0.1"
-            }
-          },
-          "flex": {
-            "rates": {
-              "input": "0.15",
-              "output": "1.25",
-              "cached_input": "0.03",
-              "cache_storage_per_hour": "1",
-              "audio_input": "0.5",
-              "audio_cached_input": "0.1"
-            }
-          },
-          "priority": {
-            "rates": {
-              "input": "0.54",
-              "output": "4.5",
-              "cached_input": "0.054",
-              "cache_storage_per_hour": "1.8",
-              "audio_input": "1.8",
-              "audio_cached_input": "0.18"
-            }
-          }
-        },
-        "tools": {
-          "web_search_per_thousand_prompts": "35",
-          "maps_search_per_thousand_prompts": "25"
-        }
-      },
-      "contextWindow": 1048576,
-      "capabilities": [
-        "code_execution",
-        "file_upload",
-        "prompt_caching",
-        "reasoning",
-        "speech_recognition",
-        "structured_outputs",
-        "tool_choice",
-        "url_context",
-        "vision",
-        "web_search"
-      ],
-      "modalities": {
-        "input": [
-          "audio",
-          "image",
-          "text",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "backendUrls": [
-        "https://generativelanguage.googleapis.com/v1beta/openai/"
-      ],
-      "limits": {
-        "max_output_tokens": 65536
-      },
-      "metadata": {
-        "aliases": [
-          "gemini-2.5-flash"
-        ],
-        "source_url": "https://ai.google.dev/gemini-api/docs/models/gemini-2.5-flash",
-        "description": "A price-performance model for low-latency, high-volume tasks that require reasoning.",
-        "display_name": "Gemini 2.5 Flash",
-        "release_date": "2025-06-17",
-        "knowledge_cutoff": "2025-01-01",
-        "deprecated": true,
-        "deprecated_date": "2026-11-02",
-        "retirement_date": "2026-12-01",
-        "deprecated_reason": "Deprecated on November 2, 2026. Retired on December 1, 2026: Google routes API requests to gemini-3.5-flash-lite at Gemini 3.5 Flash-Lite rates.",
-        "reasoning_efforts": [
-          "low",
-          "medium",
-          "high"
-        ]
-      }
-    },
-    {
       "model": "gemini-2.5-flash-lite",
       "provider": "gemini",
       "mode": "chat",
@@ -1965,7 +1635,7 @@
       "mode": "image_generation",
       "isEnabled": true,
       "inputTokensPricePerMillion": "0.3000000000",
-      "outputTokensPricePerMillion": null,
+      "outputTokensPricePerMillion": "2.5000000000",
       "cachedTokensPricePerMillion": null,
       "cachingTokensPricePerMillion": null,
       "additionalPricePerMillion": {
@@ -1982,7 +1652,7 @@
           "batch": {
             "rates": {
               "input": "0.15",
-              "output": null
+              "output": "1.25"
             },
             "image_tokens": {
               "input_image_tokens_price_per_million": "0.15"
@@ -1996,7 +1666,7 @@
           "flex": {
             "rates": {
               "input": "0.15",
-              "output": null
+              "output": "1.25"
             },
             "image_tokens": {
               "input_image_tokens_price_per_million": "0.15"
@@ -2010,7 +1680,7 @@
           "priority": {
             "rates": {
               "input": "0.54",
-              "output": null
+              "output": "4.5"
             },
             "image_tokens": {
               "input_image_tokens_price_per_million": "0.54"
@@ -2054,7 +1724,8 @@
         "release_date": "2025-10-02",
         "knowledge_cutoff": "2025-06-01",
         "deprecated": true,
-        "deprecated_reason": "Google lists March 15, 2027 as the earliest possible shutdown date. Replacement: gemini-3.1-flash-lite-image."
+        "deprecated_reason": "Google lists March 15, 2027 as the earliest possible shutdown date. Replacement: gemini-3.1-flash-lite-image.",
+        "replaced_by": "gemini-3.1-flash-lite-image"
       }
     },
     {
@@ -2170,7 +1841,8 @@
           "output_dimensionality": [
             "128-3072"
           ]
-        }
+        },
+        "replaced_by": "gemini-embedding-2"
       }
     },
     {
@@ -2338,7 +2010,8 @@
         "deprecated": true,
         "retirement_date": "2026-07-28",
         "deprecated_reason": "Shut down on July 28, 2026. Replacement: gemini-3.8-flash.",
-        "release_date": "2025-10-07"
+        "release_date": "2025-10-07",
+        "replaced_by": "gemini-3.8-flash"
       }
     }
   ]

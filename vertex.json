@@ -30,6 +30,7 @@
         "tools": {
           "web_search_per_thousand_queries": "14",
           "maps_search_per_thousand_queries": "14",
+          "enterprise_web_search_per_thousand_queries": "14",
           "file_search_per_thousand_prompts": "2.5"
         },
         "multipliers": {
@@ -121,6 +122,7 @@
         "tools": {
           "web_search_per_thousand_queries": "14",
           "maps_search_per_thousand_queries": "14",
+          "enterprise_web_search_per_thousand_queries": "14",
           "file_search_per_thousand_prompts": "2.5"
         },
         "multipliers": {
@@ -210,6 +212,7 @@
         "tools": {
           "web_search_per_thousand_queries": "14",
           "maps_search_per_thousand_queries": "14",
+          "enterprise_web_search_per_thousand_queries": "14",
           "file_search_per_thousand_prompts": "2.5"
         },
         "multipliers": {
@@ -302,6 +305,7 @@
         "tools": {
           "web_search_per_thousand_queries": "14",
           "maps_search_per_thousand_queries": "14",
+          "enterprise_web_search_per_thousand_queries": "14",
           "file_search_per_thousand_prompts": "2.5"
         },
         "multipliers": {
@@ -391,6 +395,7 @@
         "tools": {
           "web_search_per_thousand_queries": "14",
           "maps_search_per_thousand_queries": "14",
+          "enterprise_web_search_per_thousand_queries": "14",
           "file_search_per_thousand_prompts": "2.5"
         },
         "multipliers": {
@@ -483,6 +488,7 @@
         "tools": {
           "web_search_per_thousand_queries": "14",
           "maps_search_per_thousand_queries": "14",
+          "enterprise_web_search_per_thousand_queries": "14",
           "file_search_per_thousand_prompts": "2.5"
         },
         "multipliers": {
@@ -575,6 +581,7 @@
         "tools": {
           "web_search_per_thousand_queries": "14",
           "maps_search_per_thousand_queries": "14",
+          "enterprise_web_search_per_thousand_queries": "14",
           "file_search_per_thousand_prompts": "2.5"
         },
         "multipliers": {
@@ -677,6 +684,7 @@
         "tools": {
           "web_search_per_thousand_queries": "14",
           "maps_search_per_thousand_queries": "14",
+          "enterprise_web_search_per_thousand_queries": "14",
           "file_search_per_thousand_prompts": "2.5"
         },
         "multipliers": {
@@ -754,6 +762,13 @@
           "cache_storage_per_hour": "1"
         },
         "services": {
+          "batch": {
+            "rates": {
+              "input": "0.75",
+              "cached_input": "0.075",
+              "output": "3.75"
+            }
+          },
           "flex": {
             "rates": {
               "input": "0.75",
@@ -772,6 +787,7 @@
         "tools": {
           "web_search_per_thousand_queries": "14",
           "maps_search_per_thousand_queries": "14",
+          "enterprise_web_search_per_thousand_queries": "14",
           "file_search_per_thousand_prompts": "2.5"
         },
         "multipliers": {
@@ -864,6 +880,7 @@
         "tools": {
           "web_search_per_thousand_queries": "14",
           "maps_search_per_thousand_queries": "14",
+          "enterprise_web_search_per_thousand_queries": "14",
           "file_search_per_thousand_prompts": "2.5"
         },
         "multipliers": {
@@ -967,6 +984,7 @@
         "tools": {
           "web_search_per_thousand_queries": "14",
           "maps_search_per_thousand_queries": "14",
+          "enterprise_web_search_per_thousand_queries": "14",
           "file_search_per_thousand_prompts": "2.5"
         },
         "multipliers": {
@@ -1065,6 +1083,7 @@
         "tools": {
           "web_search_per_thousand_queries": "14",
           "maps_search_per_thousand_queries": "14",
+          "enterprise_web_search_per_thousand_queries": "14",
           "file_search_per_thousand_prompts": "2.5"
         },
         "multipliers": {
@@ -1167,6 +1186,7 @@
         "tools": {
           "web_search_per_thousand_queries": "14",
           "maps_search_per_thousand_queries": "14",
+          "enterprise_web_search_per_thousand_queries": "14",
           "file_search_per_thousand_prompts": "2.5"
         },
         "multipliers": {
@@ -1272,6 +1292,7 @@
         "tools": {
           "web_search_per_thousand_queries": "14",
           "maps_search_per_thousand_queries": "14",
+          "enterprise_web_search_per_thousand_queries": "14",
           "file_search_per_thousand_prompts": "2.5"
         },
         "multipliers": {
@@ -1412,6 +1433,7 @@
         "tools": {
           "web_search_per_thousand_queries": "14",
           "maps_search_per_thousand_queries": "14",
+          "enterprise_web_search_per_thousand_queries": "14",
           "file_search_per_thousand_prompts": "2.5"
         }
       },
@@ -1547,6 +1569,7 @@
         "tools": {
           "web_search_per_thousand_queries": "14",
           "maps_search_per_thousand_queries": "14",
+          "enterprise_web_search_per_thousand_queries": "14",
           "file_search_per_thousand_prompts": "2.5"
         }
       },
@@ -1586,7 +1609,7 @@
         "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-1-pro",
         "description": "Gemini 3.1 Pro Preview endpoint optimized to prioritize custom tools in agentic workflows that mix custom tools and bash.",
         "display_name": "Gemini 3.1 Pro Preview Custom Tools",
-        "release_date": "2026-02-19",
+        "release_date": "2026-02-23",
         "preview": true,
         "upstream_model": "gemini-3.1-pro-preview-customtools",
         "regions": [
@@ -4190,6 +4213,60 @@
       }
     },
     {
+      "model": "vertex/meta/muse-ember-1.1",
+      "provider": "vertex",
+      "mode": "responses",
+      "isEnabled": true,
+      "inputTokensPricePerMillion": "0.0700000000",
+      "outputTokensPricePerMillion": "0.3500000000",
+      "cachedTokensPricePerMillion": "0.0020000000",
+      "cachingTokensPricePerMillion": null,
+      "contextWindow": 1048576,
+      "capabilities": [
+        "reasoning",
+        "structured_outputs",
+        "tool_choice",
+        "vision"
+      ],
+      "modalities": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "backendUrls": [
+        "https://aiplatform.googleapis.com/v1/"
+      ],
+      "metadata": {
+        "aliases": [
+          "muse-ember-1.1"
+        ],
+        "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/meta/muse-ember-1-1",
+        "description": "Meta's efficient multilingual reasoning model for high-volume agent tasks, including tool calls, coding subtasks, routing, structured extraction, and long-document processing.",
+        "display_name": "Muse Ember 1.1",
+        "release_date": "2026-12-08",
+        "reasoning_efforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "regions": [
+          "global"
+        ],
+        "preview": true,
+        "upstream_model": "meta/muse-ember-1.1"
+      },
+      "limits": {
+        "max_output_tokens": 524288
+      }
+    },
+    {
       "model": "vertex/meta/muse-ember-1.0",
       "provider": "vertex",
       "mode": "responses",
@@ -4421,6 +4498,435 @@
       }
     },
     {
+      "model": "vertex/gpt-6.3-astra",
+      "provider": "vertex",
+      "mode": "responses",
+      "isEnabled": false,
+      "inputTokensPricePerMillion": "8.0000000000",
+      "outputTokensPricePerMillion": "40.0000000000",
+      "cachedTokensPricePerMillion": "0.4000000000",
+      "cachingTokensPricePerMillion": "10.0000000000",
+      "additionalPricePerMillion": {
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "16",
+              "output": "60",
+              "cached_input": "0.8",
+              "cache_write": "20"
+            }
+          }
+        ]
+      },
+      "contextWindow": 1050000,
+      "capabilities": [
+        "prompt_caching",
+        "reasoning",
+        "structured_outputs",
+        "tool_choice",
+        "vision"
+      ],
+      "modalities": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "backendUrls": [
+        "https://aiplatform.googleapis.com/v1/"
+      ],
+      "metadata": {
+        "aliases": [
+          "gpt-6.3-astra"
+        ],
+        "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/openai/gpt-6-3-astra",
+        "description": "A high-capability partner model from OpenAI, built for demanding professional work such as implementing and testing complex code changes and producing deliverables that follow supplied templates.",
+        "display_name": "GPT 6.3 Astra",
+        "regions": [
+          "global",
+          "us"
+        ],
+        "upstream_model": "gpt-6.3-astra"
+      },
+      "limits": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      }
+    },
+    {
+      "model": "vertex/gpt-6.2-astra",
+      "provider": "vertex",
+      "mode": "responses",
+      "isEnabled": false,
+      "inputTokensPricePerMillion": "8.0000000000",
+      "outputTokensPricePerMillion": "40.0000000000",
+      "cachedTokensPricePerMillion": "0.4000000000",
+      "cachingTokensPricePerMillion": "10.0000000000",
+      "additionalPricePerMillion": {
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "16",
+              "output": "60",
+              "cached_input": "0.8",
+              "cache_write": "20"
+            }
+          }
+        ]
+      },
+      "contextWindow": 1050000,
+      "capabilities": [
+        "prompt_caching",
+        "reasoning",
+        "structured_outputs",
+        "tool_choice",
+        "vision"
+      ],
+      "modalities": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "backendUrls": [
+        "https://aiplatform.googleapis.com/v1/"
+      ],
+      "metadata": {
+        "aliases": [
+          "gpt-6.2-astra"
+        ],
+        "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/openai/gpt-6-2-astra",
+        "description": "A high-capability partner model from OpenAI, built for demanding professional work such as implementing and testing complex code changes and producing deliverables that follow supplied templates.",
+        "display_name": "GPT 6.2 Astra",
+        "regions": [
+          "global",
+          "us"
+        ],
+        "upstream_model": "gpt-6.2-astra"
+      },
+      "limits": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      }
+    },
+    {
+      "model": "vertex/gpt-6-astra",
+      "provider": "vertex",
+      "mode": "responses",
+      "isEnabled": false,
+      "inputTokensPricePerMillion": "10.0000000000",
+      "outputTokensPricePerMillion": "50.0000000000",
+      "cachedTokensPricePerMillion": "1.0000000000",
+      "cachingTokensPricePerMillion": "12.5000000000",
+      "additionalPricePerMillion": {
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "20",
+              "output": "75",
+              "cached_input": "2",
+              "cache_write": "25"
+            }
+          }
+        ]
+      },
+      "contextWindow": 1050000,
+      "capabilities": [
+        "prompt_caching",
+        "reasoning",
+        "structured_outputs",
+        "tool_choice",
+        "vision"
+      ],
+      "modalities": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "backendUrls": [
+        "https://aiplatform.googleapis.com/v1/"
+      ],
+      "metadata": {
+        "aliases": [
+          "gpt-6-astra"
+        ],
+        "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/openai/gpt-6-astra",
+        "description": "The highest-capability partner model from OpenAI for complex multi-step reasoning, difficult engineering tasks, and long-horizon agent workflows.",
+        "display_name": "GPT 6.0 Astra",
+        "regions": [
+          "global",
+          "us"
+        ],
+        "preview": true,
+        "upstream_model": "gpt-6-astra"
+      },
+      "limits": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      }
+    },
+    {
+      "model": "vertex/gpt-6.2-sol",
+      "provider": "vertex",
+      "mode": "responses",
+      "isEnabled": false,
+      "inputTokensPricePerMillion": "2.0000000000",
+      "outputTokensPricePerMillion": "10.0000000000",
+      "cachedTokensPricePerMillion": "0.1000000000",
+      "cachingTokensPricePerMillion": "2.5000000000",
+      "additionalPricePerMillion": {
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "4",
+              "output": "15",
+              "cached_input": "0.2",
+              "cache_write": "5"
+            }
+          }
+        ]
+      },
+      "contextWindow": 1050000,
+      "capabilities": [
+        "prompt_caching",
+        "reasoning",
+        "structured_outputs",
+        "tool_choice",
+        "vision"
+      ],
+      "modalities": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "backendUrls": [
+        "https://aiplatform.googleapis.com/v1/"
+      ],
+      "metadata": {
+        "aliases": [
+          "gpt-6.2-sol"
+        ],
+        "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/openai/gpt-6-2-sol",
+        "description": "A fast, versatile partner model from OpenAI for everyday professional work, including feature implementation, debugging, code review, and recurring business workflows.",
+        "display_name": "GPT 6.2 Sol",
+        "regions": [
+          "global",
+          "us"
+        ],
+        "upstream_model": "gpt-6.2-sol"
+      },
+      "limits": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      }
+    },
+    {
+      "model": "vertex/gpt-6.1-sol",
+      "provider": "vertex",
+      "mode": "responses",
+      "isEnabled": false,
+      "inputTokensPricePerMillion": "2.0000000000",
+      "outputTokensPricePerMillion": "10.0000000000",
+      "cachedTokensPricePerMillion": "0.1000000000",
+      "cachingTokensPricePerMillion": "2.5000000000",
+      "additionalPricePerMillion": {
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "4",
+              "output": "15",
+              "cached_input": "0.2",
+              "cache_write": "5"
+            }
+          }
+        ]
+      },
+      "contextWindow": 1050000,
+      "capabilities": [
+        "prompt_caching",
+        "reasoning",
+        "structured_outputs",
+        "tool_choice",
+        "vision"
+      ],
+      "modalities": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "backendUrls": [
+        "https://aiplatform.googleapis.com/v1/"
+      ],
+      "metadata": {
+        "aliases": [
+          "gpt-6.1-sol"
+        ],
+        "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/openai/gpt-6-1-sol",
+        "description": "The flagship partner model from OpenAI for autonomous coding, agentic tool orchestration, and complex analytical workloads.",
+        "display_name": "GPT 6.1 Sol",
+        "regions": [
+          "global",
+          "us"
+        ],
+        "preview": true,
+        "upstream_model": "gpt-6.1-sol"
+      },
+      "limits": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      }
+    },
+    {
+      "model": "vertex/gpt-6.1-terra",
+      "provider": "vertex",
+      "mode": "responses",
+      "isEnabled": false,
+      "inputTokensPricePerMillion": "1.0000000000",
+      "outputTokensPricePerMillion": "5.0000000000",
+      "cachedTokensPricePerMillion": "0.0500000000",
+      "cachingTokensPricePerMillion": "1.2500000000",
+      "additionalPricePerMillion": {
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "2",
+              "output": "7.5",
+              "cached_input": "0.1",
+              "cache_write": "2.5"
+            }
+          }
+        ]
+      },
+      "contextWindow": 1050000,
+      "capabilities": [
+        "prompt_caching",
+        "reasoning",
+        "structured_outputs",
+        "tool_choice",
+        "vision"
+      ],
+      "modalities": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "backendUrls": [
+        "https://aiplatform.googleapis.com/v1/"
+      ],
+      "metadata": {
+        "aliases": [
+          "gpt-6.1-terra"
+        ],
+        "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/openai/gpt-6-1-terra",
+        "description": "A high-throughput, cost-balanced partner reasoning model from OpenAI for general enterprise workloads and high-volume automation.",
+        "display_name": "GPT 6.1 Terra",
+        "regions": [
+          "global",
+          "us"
+        ],
+        "upstream_model": "gpt-6.1-terra"
+      },
+      "limits": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      }
+    },
+    {
+      "model": "vertex/gpt-6-luna",
+      "provider": "vertex",
+      "mode": "responses",
+      "isEnabled": false,
+      "inputTokensPricePerMillion": "0.1000000000",
+      "outputTokensPricePerMillion": "0.5000000000",
+      "cachedTokensPricePerMillion": "0.0100000000",
+      "cachingTokensPricePerMillion": "0.1250000000",
+      "additionalPricePerMillion": {
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "0.2",
+              "output": "0.75",
+              "cached_input": "0.02",
+              "cache_write": "0.25"
+            }
+          }
+        ]
+      },
+      "contextWindow": 1050000,
+      "capabilities": [
+        "prompt_caching",
+        "reasoning",
+        "structured_outputs",
+        "tool_choice",
+        "vision"
+      ],
+      "modalities": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "backendUrls": [
+        "https://aiplatform.googleapis.com/v1/"
+      ],
+      "metadata": {
+        "aliases": [
+          "gpt-6-luna"
+        ],
+        "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/openai/gpt-6-luna",
+        "description": "A low-latency partner model from OpenAI, optimized for fast interactive coding assistants and latency-sensitive enterprise workloads.",
+        "display_name": "GPT 6.0 Luna",
+        "regions": [
+          "global",
+          "us"
+        ],
+        "upstream_model": "gpt-6-luna"
+      },
+      "limits": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      }
+    },
+    {
       "model": "vertex/intfloat/multilingual-e5-large-instruct-maas",
       "provider": "vertex",
       "mode": "embedding",
@@ -4578,7 +5084,10 @@
           }
         },
         "tools": {
-          "web_search_per_thousand_queries": "14"
+          "web_search_per_thousand_queries": "14",
+          "maps_search_per_thousand_queries": "14",
+          "enterprise_web_search_per_thousand_queries": "14",
+          "file_search_per_thousand_prompts": "2.5"
         }
       },
       "contextWindow": 1048576,

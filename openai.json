@@ -2,6 +2,169 @@
   "version": "1.0",
   "models": [
     {
+      "model": "gpt-6.3-astra",
+      "provider": "openai",
+      "mode": "responses",
+      "isEnabled": true,
+      "inputTokensPricePerMillion": "8.0000000000",
+      "outputTokensPricePerMillion": "40.0000000000",
+      "cachedTokensPricePerMillion": "0.4000000000",
+      "cachingTokensPricePerMillion": "10.0000000000",
+      "contextWindow": 1050000,
+      "capabilities": [
+        "code_execution",
+        "computer_use",
+        "file_upload",
+        "image_generation",
+        "native_streaming",
+        "prompt_caching",
+        "reasoning",
+        "speech_recognition",
+        "structured_outputs",
+        "tool_choice",
+        "vision",
+        "web_search"
+      ],
+      "modalities": {
+        "input": ["text", "image", "audio"],
+        "output": ["text"]
+      },
+      "backendUrls": ["https://api.openai.com/v1/"],
+      "additionalPricePerMillion": {
+        "rates": {
+          "cache_write_12h": "20",
+          "audio_input": "8",
+          "audio_cached_input": "0.4"
+        },
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "16",
+              "cached_input": "0.8",
+              "cache_write": "20",
+              "cache_write_12h": "40",
+              "output": "60",
+              "audio_input": null,
+              "audio_cached_input": null
+            }
+          }
+        ],
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "4",
+              "cached_input": "0.2",
+              "cache_write": "5",
+              "cache_write_12h": "10",
+              "output": "20"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "8",
+                  "cached_input": "0.4",
+                  "cache_write": "10",
+                  "cache_write_12h": "20",
+                  "output": "30"
+                }
+              }
+            ]
+          },
+          "fast_mode": {
+            "rates": {
+              "input": "16",
+              "cached_input": "0.8",
+              "cache_write": "20",
+              "cache_write_12h": "40",
+              "output": "80"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "32",
+                  "cached_input": "1.6",
+                  "cache_write": "40",
+                  "cache_write_12h": "80",
+                  "output": "120"
+                }
+              }
+            ]
+          },
+          "background_2h": {
+            "rates": {
+              "input": "5.6",
+              "cached_input": "0.28",
+              "cache_write": "7",
+              "cache_write_12h": "14",
+              "output": "28"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "11.2",
+                  "cached_input": "0.56",
+                  "cache_write": "14",
+                  "cache_write_12h": "28",
+                  "output": "42"
+                }
+              }
+            ]
+          },
+          "background_8h": {
+            "rates": {
+              "input": "4.8",
+              "cached_input": "0.24",
+              "cache_write": "6",
+              "cache_write_12h": "12",
+              "output": "24"
+            },
+            "context_tiers": [
+              {
+                "threshold": 272000,
+                "comparison": "gt",
+                "rates": {
+                  "input": "9.6",
+                  "cached_input": "0.48",
+                  "cache_write": "12",
+                  "cache_write_12h": "24",
+                  "output": "36"
+                }
+              }
+            ]
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10",
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
+        },
+        "multipliers": {
+          "regional_processing_uplift": "1.1"
+        }
+      },
+      "limits": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      },
+      "metadata": {
+        "source_url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+        "description": "Our flagship model for your hardest projects",
+        "display_name": "GPT-6.3 Astra",
+        "release_date": "2026-12-11",
+        "knowledge_cutoff": "2026-05-18",
+        "reasoning_efforts": ["low", "medium", "high", "xhigh", "max"],
+        "aliases": ["gpt-6.3-astra"]
+      }
+    },
+    {
       "model": "gpt-6.2-astra",
       "provider": "openai",
       "mode": "responses",
@@ -138,7 +301,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         },
         "multipliers": {
           "regional_processing_uplift": "1.1"
@@ -150,7 +314,7 @@
       },
       "metadata": {
         "source_url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
-        "description": "Our most capable model for your hardest projects, from start to finish.",
+        "description": "A reasoning model for coding, computer use, and document editing.",
         "display_name": "GPT-6.2 Astra",
         "release_date": "2026-11-17",
         "knowledge_cutoff": "2026-05-18",
@@ -294,7 +458,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         },
         "multipliers": {
           "regional_processing_uplift": "1.1"
@@ -450,7 +615,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         },
         "multipliers": {
           "regional_processing_uplift": "1.1"
@@ -629,7 +795,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         },
         "multipliers": {
           "regional_processing_uplift": "1.1"
@@ -764,7 +931,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         },
         "multipliers": {
           "regional_processing_uplift": "1.1"
@@ -943,7 +1111,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         },
         "multipliers": {
           "regional_processing_uplift": "1.1"
@@ -1100,7 +1269,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         },
         "multipliers": {
           "regional_processing_uplift": "1.1"
@@ -1235,7 +1405,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         },
         "multipliers": {
           "regional_processing_uplift": "1.1"
@@ -1369,7 +1540,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         },
         "multipliers": {
           "regional_processing_uplift": "1.1"
@@ -1503,7 +1675,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         },
         "multipliers": {
           "regional_processing_uplift": "1.1"
@@ -1537,7 +1710,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "contextWindow": 400000,
@@ -1600,7 +1774,8 @@
         ],
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "contextWindow": 1050000,
@@ -1677,7 +1852,8 @@
         ],
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -1707,7 +1883,8 @@
       "additionalPricePerMillion": {
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "contextWindow": 400000,
@@ -1773,7 +1950,8 @@
       "additionalPricePerMillion": {
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -1952,7 +2130,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -1968,7 +2147,7 @@
         "deprecated": true,
         "deprecated_date": "2026-06-11",
         "retirement_date": "2026-12-11",
-        "deprecated_reason": "replaced by gpt-6-luna",
+        "deprecated_reason": "Retired December 11, 2026. Migrate to gpt-6-luna.",
         "replaced_by": "gpt-6-luna"
       }
     },
@@ -2027,7 +2206,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -2043,7 +2223,7 @@
         "deprecated": true,
         "deprecated_date": "2026-06-11",
         "retirement_date": "2026-12-11",
-        "deprecated_reason": "replaced by gpt-6.1-terra",
+        "deprecated_reason": "Retired December 11, 2026. Migrate to gpt-6.1-terra.",
         "replaced_by": "gpt-6.1-terra"
       }
     },
@@ -2103,7 +2283,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -2120,7 +2301,7 @@
         "deprecated": true,
         "deprecated_date": "2026-06-11",
         "retirement_date": "2026-12-11",
-        "deprecated_reason": "replaced by gpt-6.2-sol",
+        "deprecated_reason": "Retired December 11, 2026. Migrate to gpt-6.2-sol.",
         "replaced_by": "gpt-6.2-sol"
       }
     },
@@ -2153,7 +2334,8 @@
       "additionalPricePerMillion": {
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -2311,7 +2493,8 @@
         "deprecated": true,
         "deprecated_date": "2026-10-01",
         "retirement_date": "2027-04-01",
-        "deprecated_reason": "Retires on April 1, 2027. Replacement: gpt-6-sol."
+        "deprecated_reason": "Retires on April 1, 2027. Replacement: gpt-6.2-sol.",
+        "replaced_by": "gpt-6.2-sol"
       }
     },
     {
@@ -2445,7 +2628,8 @@
           }
         },
         "tools": {
-          "web_search_per_thousand_calls": "10"
+          "web_search_per_thousand_calls": "10",
+          "file_search_per_thousand_calls": "2.5"
         },
         "multipliers": {
           "regional_processing_uplift": "1.1"
@@ -2614,7 +2798,8 @@
       "additionalPricePerMillion": {
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -2775,7 +2960,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         },
         "multipliers": {
           "regional_processing_uplift": "1.1"
@@ -2939,7 +3125,8 @@
       "additionalPricePerMillion": {
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -3112,7 +3299,8 @@
           }
         },
         "tools": {
-          "web_search_per_thousand_calls": "10"
+          "web_search_per_thousand_calls": "10",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -3128,7 +3316,7 @@
         "deprecated": true,
         "deprecated_date": "2026-06-11",
         "retirement_date": "2026-12-11",
-        "deprecated_reason": "replaced by gpt-6.2-sol with reasoning.mode: pro",
+        "deprecated_reason": "Retired December 11, 2026. Migrate to gpt-6.2-sol with reasoning.mode: pro in the Responses API.",
         "replaced_by": "gpt-6.2-sol"
       }
     },
@@ -3208,7 +3396,8 @@
           }
         },
         "tools": {
-          "web_search_per_thousand_calls": "10"
+          "web_search_per_thousand_calls": "10",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -3279,7 +3468,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -3350,7 +3540,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -3366,7 +3557,8 @@
         "deprecated": true,
         "deprecated_date": "2026-10-01",
         "retirement_date": "2027-04-01",
-        "deprecated_reason": "Retires on April 1, 2027. Replacement: gpt-6-sol."
+        "deprecated_reason": "Retires on April 1, 2027. Replacement: gpt-6.2-sol.",
+        "replaced_by": "gpt-6.2-sol"
       }
     },
     {
@@ -3398,7 +3590,8 @@
       "additionalPricePerMillion": {
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -3471,7 +3664,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -3486,7 +3680,7 @@
         "deprecated": true,
         "deprecated_date": "2026-06-11",
         "retirement_date": "2026-12-11",
-        "deprecated_reason": "replaced by gpt-6.2-sol",
+        "deprecated_reason": "Retired December 11, 2026. Migrate to gpt-6.2-sol.",
         "replaced_by": "gpt-6.2-sol"
       }
     },
@@ -3545,7 +3739,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -3610,7 +3805,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -3621,7 +3817,12 @@
         "source_url": "https://developers.openai.com/api/docs/models/gpt-4.1",
         "description": "Smartest non-reasoning model",
         "display_name": "GPT-4.1",
-        "knowledge_cutoff": "2024-06-01"
+        "knowledge_cutoff": "2024-06-01",
+        "deprecated": true,
+        "deprecated_date": "2026-10-14",
+        "retirement_date": "2027-01-14",
+        "deprecated_reason": "Retires on January 14, 2027. Replacement: gpt-6-luna.",
+        "replaced_by": "gpt-6-luna"
       }
     },
     {
@@ -3671,7 +3872,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -3682,7 +3884,12 @@
         "source_url": "https://developers.openai.com/api/docs/models/gpt-4.1-mini",
         "description": "Smaller, faster version of GPT-4.1",
         "display_name": "GPT-4.1 mini",
-        "knowledge_cutoff": "2024-06-01"
+        "knowledge_cutoff": "2024-06-01",
+        "deprecated": true,
+        "deprecated_date": "2026-10-14",
+        "retirement_date": "2027-01-14",
+        "deprecated_reason": "Retires on January 14, 2027. Replacement: gpt-6-luna.",
+        "replaced_by": "gpt-6-luna"
       }
     },
     {
@@ -3730,7 +3937,8 @@
           }
         },
         "tools": {
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -3854,6 +4062,9 @@
               "output": "300"
             }
           }
+        },
+        "tools": {
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -3947,7 +4158,8 @@
           }
         },
         "tools": {
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -3999,6 +4211,9 @@
               "output": "30"
             }
           }
+        },
+        "tools": {
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -4054,7 +4269,8 @@
         "deprecated": true,
         "deprecated_date": "2026-10-14",
         "retirement_date": "2027-01-14",
-        "deprecated_reason": "Retires on January 14, 2027. Replacement: gpt-6-luna."
+        "deprecated_reason": "Retires on January 14, 2027. Replacement: gpt-6-luna.",
+        "replaced_by": "gpt-6-luna"
       }
     },
     {
@@ -4160,7 +4376,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -4177,7 +4394,11 @@
         "description": "Fast, intelligent, flexible GPT model",
         "display_name": "GPT-4o",
         "knowledge_cutoff": "2023-10-01",
-        "deprecated": false
+        "deprecated": true,
+        "deprecated_date": "2026-10-14",
+        "retirement_date": "2027-01-14",
+        "deprecated_reason": "Retires on January 14, 2027. Replacement: gpt-6-luna.",
+        "replaced_by": "gpt-6-luna"
       }
     },
     {
@@ -4213,7 +4434,8 @@
         "deprecated": true,
         "deprecated_date": "2026-10-14",
         "retirement_date": "2027-01-14",
-        "deprecated_reason": "Retires on January 14, 2027. Replacement: gpt-6-luna."
+        "deprecated_reason": "Retires on January 14, 2027. Replacement: gpt-6-luna.",
+        "replaced_by": "gpt-6-luna"
       }
     },
     {
@@ -4263,7 +4485,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -4274,7 +4497,12 @@
         "source_url": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
         "description": "Fast, affordable small model for focused tasks",
         "display_name": "GPT-4o mini",
-        "knowledge_cutoff": "2023-10-01"
+        "knowledge_cutoff": "2023-10-01",
+        "deprecated": true,
+        "deprecated_date": "2026-10-14",
+        "retirement_date": "2027-01-14",
+        "deprecated_reason": "Retires on January 14, 2027. Replacement: gpt-6-luna.",
+        "replaced_by": "gpt-6-luna"
       }
     },
     {
@@ -4509,7 +4737,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         },
         "multipliers": {
           "regional_processing_uplift": "1.1"
@@ -4583,7 +4812,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         },
         "multipliers": {
           "regional_processing_uplift": "1.1"
@@ -4658,7 +4888,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         },
         "multipliers": {
           "regional_processing_uplift": "1.1"
@@ -4725,7 +4956,8 @@
         },
         "tools": {
           "web_search_per_thousand_calls": "10",
-          "code_execution_per_gib_hour": "0.09"
+          "code_execution_per_gib_hour": "0.09",
+          "file_search_per_thousand_calls": "2.5"
         },
         "multipliers": {
           "regional_processing_uplift": "1.1"
@@ -4745,7 +4977,8 @@
         "deprecated": true,
         "deprecated_date": "2026-10-01",
         "retirement_date": "2027-04-01",
-        "deprecated_reason": "Retires on April 1, 2027. Replacement: gpt-6-luna."
+        "deprecated_reason": "Retires on April 1, 2027. Replacement: gpt-6-luna.",
+        "replaced_by": "gpt-6-luna"
       }
     },
     {
@@ -4784,7 +5017,8 @@
           }
         },
         "tools": {
-          "web_search_per_thousand_calls": "10"
+          "web_search_per_thousand_calls": "10",
+          "file_search_per_thousand_calls": "2.5"
         }
       },
       "limits": {
@@ -4799,7 +5033,7 @@
         "deprecated": true,
         "deprecated_date": "2026-06-11",
         "retirement_date": "2026-12-11",
-        "deprecated_reason": "replaced by gpt-6.2-sol with reasoning.mode: pro",
+        "deprecated_reason": "Retired December 11, 2026. Migrate to gpt-6.2-sol with reasoning.mode: pro in the Responses API.",
         "replaced_by": "gpt-6.2-sol"
       }
     },
@@ -5458,7 +5692,8 @@
         "deprecated": true,
         "deprecated_date": "2026-07-20",
         "retirement_date": "2027-01-20",
-        "deprecated_reason": "Retires on January 20, 2027. Replacement: gpt-audio-1.5."
+        "deprecated_reason": "Retires on January 20, 2027. Replacement: gpt-audio-1.5.",
+        "replaced_by": "gpt-audio-1.5"
       }
     },
     {
@@ -5499,7 +5734,8 @@
         "deprecated": true,
         "deprecated_date": "2026-07-20",
         "retirement_date": "2027-01-20",
-        "deprecated_reason": "Retires on January 20, 2027. Replacement: gpt-audio-1.5."
+        "deprecated_reason": "Retires on January 20, 2027. Replacement: gpt-audio-1.5.",
+        "replaced_by": "gpt-audio-1.5"
       }
     },
     {

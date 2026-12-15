@@ -1959,14 +1959,14 @@
         "display_name": "ibm-granite/granite-4.2-8b",
         "deprecated": true,
         "retirement_date": "2026-12-03",
-        "deprecated_reason": "Scheduled for retirement on DeepInfra on 2026-12-03. Replacement: Qwen/Qwen3.5-9B."
+        "deprecated_reason": "Retired on DeepInfra on 2026-12-03. Replacement: Qwen/Qwen3.5-9B."
       }
     },
     {
       "model": "deepinfra/inclusionAI/Ling-3.0-flash",
       "provider": "deepinfra",
       "mode": "chat",
-      "isEnabled": true,
+      "isEnabled": false,
       "inputTokensPricePerMillion": "0.060",
       "outputTokensPricePerMillion": "0.180",
       "cachedTokensPricePerMillion": "0.012",
@@ -2000,7 +2000,10 @@
         "source_url": "https://deepinfra.com/inclusionAI/Ling-3.0-flash",
         "description": "The model prioritizes token efficiency and agentic inference at production scale, stretching what developers can achieve within limited token, latency, and serving-cost budgets.",
         "display_name": "inclusionAI/Ling-3.0-flash",
-        "quantization": "fp4"
+        "quantization": "fp4",
+        "deprecated": true,
+        "retirement_date": "2026-12-15",
+        "deprecated_reason": "Retired on DeepInfra on 2026-12-15. Replacement: inclusionAI/Ling-3.2-flash."
       }
     },
     {
@@ -2046,13 +2049,52 @@
       }
     },
     {
+      "model": "deepinfra/inclusionAI/Ling-3.2-flash",
+      "provider": "deepinfra",
+      "mode": "chat",
+      "isEnabled": true,
+      "inputTokensPricePerMillion": "0.3000000000",
+      "outputTokensPricePerMillion": "0.9000000000",
+      "cachedTokensPricePerMillion": "0.0600000000",
+      "cachingTokensPricePerMillion": null,
+      "contextWindow": 262144,
+      "capabilities": [
+        "prompt_caching",
+        "reasoning",
+        "structured_outputs",
+        "tool_choice",
+        "vision"
+      ],
+      "modalities": {
+        "input": ["image", "text", "video"],
+        "output": ["text"]
+      },
+      "backendUrls": ["https://api.deepinfra.com/v1/openai/"],
+      "additionalPricePerMillion": {
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "0.24",
+              "output": "0.72"
+            }
+          }
+        }
+      },
+      "metadata": {
+        "source_url": "https://deepinfra.com/inclusionAI/Ling-3.2-flash",
+        "display_name": "inclusionAI/Ling-3.2-flash",
+        "description": "inclusionAI's native multimodal MoE (560B total, 25B active) for agentic coding, long documents, and image and video understanding, with a 262k-token context.",
+        "quantization": "fp4"
+      }
+    },
+    {
       "model": "deepinfra/inclusionAI/LingSante-3.1-air-VL",
       "provider": "deepinfra",
       "mode": "chat",
       "isEnabled": true,
-      "inputTokensPricePerMillion": "0.0600000000",
-      "outputTokensPricePerMillion": "0.1800000000",
-      "cachedTokensPricePerMillion": "0.0120000000",
+      "inputTokensPricePerMillion": "0.1200000000",
+      "outputTokensPricePerMillion": "0.3600000000",
+      "cachedTokensPricePerMillion": "0.0240000000",
       "cachingTokensPricePerMillion": null,
       "contextWindow": 131072,
       "capabilities": [
@@ -2071,8 +2113,8 @@
         "services": {
           "batch": {
             "rates": {
-              "input": "0.048",
-              "output": "0.144"
+              "input": "0.096",
+              "output": "0.288"
             }
           }
         }
@@ -2084,7 +2126,10 @@
         "source_url": "https://deepinfra.com/inclusionAI/LingSante-3.1-air-VL",
         "display_name": "inclusionAI/LingSante-3.1-air-VL",
         "description": "A medical vision-language model from Ant Group: send text and up to 16 images (scans, skin and meal photos, lab reports) and get careful, structured answers. Use it to draft imaging reports, assess health questions from photos, answer clinical questions and run medical agents with tool calling and JSON output. 124B MoE with 5.5B active parameters, 131K context, thinking on by default. A research model, not a medical device: have qualified professionals review its output.",
-        "quantization": "fp4"
+        "quantization": "fp4",
+        "deprecated": true,
+        "retirement_date": "2027-01-10",
+        "deprecated_reason": "Scheduled for retirement on DeepInfra on 2027-01-10."
       }
     },
     {
@@ -2563,7 +2608,10 @@
         "source_url": "https://deepinfra.com/microsoft/phi-4",
         "description": "Phi-4 is a model built upon a blend of synthetic datasets, data from filtered public domain websites, and acquired academic books and Q&A datasets. The goal of this approach was to ensure that small capable models were trained with data focused on high quality and advanced reasoning.",
         "display_name": "microsoft/phi-4",
-        "quantization": "bfloat16"
+        "quantization": "bfloat16",
+        "deprecated": true,
+        "retirement_date": "2026-12-31",
+        "deprecated_reason": "Scheduled for retirement on DeepInfra on 2026-12-31. Replacement: google/gemma-4-26B-A4B-it."
       }
     },
     {
@@ -3658,7 +3706,8 @@
       "metadata": {
         "source_url": "https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Lightning",
         "description": "NVIDIA Nemotron 3.5 Lightning is NVIDIA's fastest open model for always-on agents and high-volume specialized tasks. It delivers a substantial leap in agentic capability over its predecessor Nemotron 3 Nano, with up to 4x higher throughput on a 1M-token context.",
-        "display_name": "nvidia/NVIDIA-Nemotron-3.5-Lightning"
+        "display_name": "nvidia/NVIDIA-Nemotron-3.5-Lightning",
+        "quantization": "fp4"
       }
     },
     {
@@ -5298,6 +5347,45 @@
       }
     },
     {
+      "model": "deepinfra/Qwen/Qwen4-35B-A3B",
+      "provider": "deepinfra",
+      "mode": "chat",
+      "isEnabled": true,
+      "inputTokensPricePerMillion": "0.0600000000",
+      "outputTokensPricePerMillion": "0.3600000000",
+      "cachedTokensPricePerMillion": "0.0030000000",
+      "cachingTokensPricePerMillion": null,
+      "contextWindow": 1048576,
+      "capabilities": [
+        "prompt_caching",
+        "reasoning",
+        "structured_outputs",
+        "tool_choice",
+        "vision"
+      ],
+      "modalities": {
+        "input": ["image", "text", "video"],
+        "output": ["text"]
+      },
+      "backendUrls": ["https://api.deepinfra.com/v1/openai/"],
+      "additionalPricePerMillion": {
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "0.048",
+              "output": "0.288"
+            }
+          }
+        }
+      },
+      "metadata": {
+        "source_url": "https://deepinfra.com/Qwen/Qwen4-35B-A3B",
+        "display_name": "Qwen/Qwen4-35B-A3B",
+        "description": "Qwen4-35B-A3B is an open-weight mixture-of-experts vision-language model from Qwen, with 35B total and 3B active parameters. It is built for long-horizon agent work such as coding, task automation and professional workflows, reads images alongside text, offers a 1M-token context window, and has thinking that can be tuned or turned off per request.",
+        "quantization": "fp4"
+      }
+    },
+    {
       "model": "deepinfra/Qwen/Qwen4-Max",
       "provider": "deepinfra",
       "mode": "chat",
@@ -5415,7 +5503,7 @@
         "quantization": "fp8",
         "deprecated": true,
         "retirement_date": "2026-12-01",
-        "deprecated_reason": "Scheduled for retirement on DeepInfra on 2026-12-01. Replacement: meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo."
+        "deprecated_reason": "Retired on DeepInfra on 2026-12-01. Replacement: meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo."
       }
     },
     {
@@ -5459,7 +5547,7 @@
         "quantization": "fp8",
         "deprecated": true,
         "retirement_date": "2026-12-01",
-        "deprecated_reason": "Scheduled for retirement on DeepInfra on 2026-12-01. Replacement: meta-llama/Llama-3.3-70B-Instruct-Turbo."
+        "deprecated_reason": "Retired on DeepInfra on 2026-12-01. Replacement: meta-llama/Llama-3.3-70B-Instruct-Turbo."
       }
     },
     {
@@ -5672,7 +5760,7 @@
         "source_url": "https://deepinfra.com/tencent/Hy4",
         "display_name": "tencent/Hy4",
         "description": "Hy4 is a 770B-parameter Mixture-of-Experts flagship model from the Tencent Hy Team, with 49B parameters activated per token, a 1M-token context window and image understanding. It uses Gated DeepSeek Sparse Attention with IndexCache, and improves on Hy4 preview in instruction following, long-context reasoning, long-horizon agentic tasks, computer use, coding and deep research.",
-        "quantization": "fp4"
+        "quantization": "fp8"
       }
     },
     {
@@ -5714,7 +5802,7 @@
         "source_url": "https://deepinfra.com/tencent/Hy4-flash",
         "display_name": "tencent/Hy4-flash",
         "description": "Hy4 flash is the most cost-effective model from the Tencent Hy Team, with 220B total parameters (including 64B Engram n-gram embedding parameters), 12B activated per token, text and image input, and a 1M-token context window. It combines hybrid sparse and sliding-window attention, LatentMoE and Engram, and scores slightly above Hy4 preview on everyday productivity tasks at a fraction of the cost.",
-        "quantization": "fp4"
+        "quantization": "fp8"
       }
     },
     {
@@ -6426,9 +6514,9 @@
       "provider": "deepinfra",
       "mode": "chat",
       "isEnabled": true,
-      "inputTokensPricePerMillion": "0.0900000000",
-      "outputTokensPricePerMillion": "0.3000000000",
-      "cachedTokensPricePerMillion": "0.0180000000",
+      "inputTokensPricePerMillion": "0.1500000000",
+      "outputTokensPricePerMillion": "0.5000000000",
+      "cachedTokensPricePerMillion": "0.0300000000",
       "cachingTokensPricePerMillion": null,
       "contextWindow": 1048576,
       "capabilities": [
@@ -6447,8 +6535,8 @@
         "services": {
           "batch": {
             "rates": {
-              "input": "0.072",
-              "output": "0.24"
+              "input": "0.12",
+              "output": "0.4"
             }
           }
         }
@@ -7993,7 +8081,7 @@
       "model": "deepinfra/inclusionAI/Ling-3.0-flash-VL",
       "provider": "deepinfra",
       "mode": "chat",
-      "isEnabled": true,
+      "isEnabled": false,
       "inputTokensPricePerMillion": "0.0600000000",
       "outputTokensPricePerMillion": "0.1800000000",
       "cachedTokensPricePerMillion": "0.0120000000",
@@ -8028,7 +8116,10 @@
         "source_url": "https://deepinfra.com/inclusionAI/Ling-3.0-flash-VL",
         "display_name": "inclusionAI/Ling-3.0-flash-VL",
         "description": "The multimodal version built on Ling-3.0-flash — 124B total / ~5.5B active per token, with native text, image, and video understanding. It’s mainly designed for multimodal agentic workflows, long-context understanding, and multi-step reasoning.",
-        "quantization": "fp4"
+        "quantization": "fp4",
+        "deprecated": true,
+        "retirement_date": "2026-12-15",
+        "deprecated_reason": "Retired on DeepInfra on 2026-12-15. Replacement: inclusionAI/Ling-3.2-flash."
       }
     },
     {
@@ -8575,7 +8666,7 @@
         "description": "The SDXL Turbo model, developed by Stability AI, is an optimized, fast text-to-image generative model. It is a distilled version of SDXL 1.0, leveraging Adversarial Diffusion Distillation (ADD) to generate high-quality images in less steps.",
         "deprecated": true,
         "retirement_date": "2026-12-01",
-        "deprecated_reason": "Scheduled for retirement on DeepInfra on 2026-12-01. Replacement: black-forest-labs/FLUX-1-schnell."
+        "deprecated_reason": "Retired on DeepInfra on 2026-12-01. Replacement: black-forest-labs/FLUX-1-schnell."
       }
     },
     {
@@ -9425,7 +9516,10 @@
         "source_url": "https://deepinfra.com/Wan-AI/Wan2.6-Image-Edit",
         "display_name": "Wan-AI/Wan2.6-Image-Edit",
         "description": "An all-round image generation model that supports joint text–image reasoning, multi-image creative fusion, commercial-grade consistency, aesthetic style transfer, and precise control of framing and lighting, significantly enhancing consistency, controllability, and expressiveness in image generation.",
-        "catalog_note": "The provider lists a native inference endpoint but does not mark this model as OpenAI-compatible."
+        "catalog_note": "The provider lists a native inference endpoint but does not mark this model as OpenAI-compatible.",
+        "deprecated": true,
+        "retirement_date": "2026-12-14",
+        "deprecated_reason": "Retired on DeepInfra on 2026-12-14. Replacement: Qwen/Qwen-Image-3.0-Pro."
       }
     },
     {
@@ -11246,7 +11340,10 @@
       "metadata": {
         "source_url": "https://deepinfra.com/Wan-AI/Wan2.6-T2I",
         "display_name": "Wan-AI/Wan2.6-T2I",
-        "description": "Wan2.6 text to image, Upgraded visual quality, aesthetics, and instruction-following deliver precise style control, realistic portraits, long-text understanding, and broad historical/cultural IP coverage, enabling high-quality, highly expressive visual generation."
+        "description": "Wan2.6 text to image, Upgraded visual quality, aesthetics, and instruction-following deliver precise style control, realistic portraits, long-text understanding, and broad historical/cultural IP coverage, enabling high-quality, highly expressive visual generation.",
+        "deprecated": true,
+        "retirement_date": "2026-12-14",
+        "deprecated_reason": "Retired on DeepInfra on 2026-12-14. Replacement: Qwen/Qwen-Image-3.0-Pro."
       }
     },
     {

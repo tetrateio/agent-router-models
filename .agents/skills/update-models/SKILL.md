@@ -7,7 +7,7 @@ disable-model-invocation: true
 # Update the provider catalogs
 
 Refresh `anthropic.json`, `openai.json`, `gemini.json`, `xai.json`, `groq.json`,
-`deepinfra.json`, `vertex.json`, and `vertexanthropic.json` against each provider's current
+`deepinfra.json`, `vertex.json`, `vertexanthropic.json`, and `chatgpt.json` against each provider's current
 documentation, then write one dated block at the top of `CHANGELOG.md`.
 For a focused review or correction, apply only the requested scope and state that scope in the changelog.
 
@@ -243,6 +243,39 @@ handle, not the name on the page.
   per 1k grounded prompts, and grounding with your data per 1k requests ($2.50).
 - `limits.max_request_size_mb`: 500 where the model page lists "GenerateContent API: 500 MiB
   compressed" (or "Input size limit 500 MiB compressed").
+
+### ChatGPT — `learn.chatgpt.com/docs/models`
+
+`chatgpt.json` lists the Codex models that a ChatGPT sign-in can use. Requests pass through to the
+Responses API on the user's own ChatGPT sign-in. The provider and every record stay `isEnabled: false`
+until the catalog owner turns them on. Refresh this file after `openai.json`, because it copies from that file.
+
+- `https://learn.chatgpt.com/docs/models` is the only source for which models a ChatGPT sign-in can use,
+  their Codex context windows, and their retirements. It links two change feeds: the
+  [Model Release Notes](https://help.openai.com/en/articles/9624314-model-release-notes) and the
+  [Codex changelog](https://learn.chatgpt.com/docs/changelog).
+  Read both since the last ChatGPT coverage date in `CHANGELOG.md`.
+- Scope: a model the page lists for ChatGPT sign-in that has a same-named `openai.json` record.
+  A listed model without an `openai.json` record stays out until one exists.
+  Name it under **Models that stay out of the catalog**.
+- Copy from the same-named `openai.json` record:
+  - the four top-level prices;
+  - those of `prompt_caching`, `reasoning`, `tool_choice`, and `vision` that the OpenAI record has;
+  - its `text` and `image` input.
+  Output is `text`. The record has `mode: "responses"`, empty `backendUrls`, and no `additionalPricePerMillion` or `limits`.
+  `metadata` holds `display_name`, `description` ("Codex model for use with a ChatGPT subscription."),
+  `source_url` (the models page), and the lifecycle fields.
+- `contextWindow` is the largest context the page gives for that model. Use the `model_context_window` maximum when
+  the page states one, and the Codex default otherwise. Use `null` when the page states neither.
+- Lifecycle facts apply to ChatGPT sign-in only. A ChatGPT retirement does not change `openai.json`, and an API
+  retirement changes `chatgpt.json` only if the models page says so. For this file, these rules replace the
+  general **Retired** rule below: a retired ChatGPT record is removed, not kept disabled.
+  - Retired for ChatGPT sign-in, or no longer named anywhere on the models page: remove the record.
+    A model that only left the model picker is still listed. Follow the next rule for it.
+  - Removed from the model picker with a dated automatic switch: set `deprecated: true`, `deprecated_date` (the
+    removal date), `replaced_by`, and `deprecated_reason`. Set `retirement_date` to the switch date only if the
+    switch applies to every workspace. If OpenAI lists exceptions, leave `retirement_date` unset.
+  - Deprecated with no date: set `deprecated: true` and `deprecated_reason` only.
 
 ## Keep the diff honest
 

@@ -173,7 +173,7 @@
         "aliases": [
           "claude-opus-5"
         ],
-        "source_url": "https://platform.claude.com/docs/en/about-claude/models/whats-new-opus-5",
+        "source_url": "https://platform.claude.com/docs/en/models/opus-5/overview",
         "description": "For complex agentic coding and enterprise work.",
         "display_name": "Claude Opus 5",
         "release_date": "2026-07-24",
@@ -260,7 +260,8 @@
         "deprecated_date": "2026-06-05",
         "retirement_date": "2026-08-05",
         "knowledge_cutoff": "2025-01-01",
-        "deprecated_reason": "Retired on August 5, 2026 (still available on Amazon Bedrock until January 8, 2027)"
+        "deprecated_reason": "Retired on August 5, 2026 (still available on Amazon Bedrock until January 8, 2027)",
+        "replaced_by": "claude-opus-4-8"
       }
     },
     {
@@ -336,7 +337,8 @@
         "deprecated_date": "2026-06-05",
         "retirement_date": "2026-08-05",
         "knowledge_cutoff": "2025-01-01",
-        "deprecated_reason": "Retired on August 5, 2026 (still available on Amazon Bedrock until January 8, 2027)"
+        "deprecated_reason": "Retired on August 5, 2026 (still available on Amazon Bedrock until January 8, 2027)",
+        "replaced_by": "claude-opus-4-8"
       }
     },
     {
@@ -758,7 +760,7 @@
         "aliases": [
           "claude-fable-5"
         ],
-        "source_url": "https://platform.claude.com/docs/en/about-claude/models/introducing-claude-fable-5-and-claude-mythos-5",
+        "source_url": "https://platform.claude.com/docs/en/models/fable-5/overview",
         "description": "Next-generation intelligence for long-running agents.",
         "display_name": "Claude Fable 5",
         "release_date": "2026-06-09",
@@ -841,7 +843,7 @@
         "aliases": [
           "claude-mythos-5"
         ],
-        "source_url": "https://platform.claude.com/docs/en/about-claude/models/introducing-claude-fable-5-and-claude-mythos-5",
+        "source_url": "https://platform.claude.com/docs/en/models/mythos-5/overview",
         "description": "Most capable model for cybersecurity and biology research. The same model as Claude Fable 5, for organizations verified through Anthropic's verification programs.",
         "display_name": "Claude Mythos 5",
         "release_date": "2026-06-09",
@@ -925,7 +927,7 @@
         "aliases": [
           "claude-opus-4-8"
         ],
-        "source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+        "source_url": "https://platform.claude.com/docs/en/models/opus-4-8/overview",
         "description": "Anthropic's most capable Opus-tier model for complex reasoning, long-horizon agentic coding, and high-autonomy work.",
         "display_name": "Claude Opus 4.8",
         "release_date": "2026-05-28",
@@ -1203,7 +1205,7 @@
         "aliases": [
           "claude-sonnet-5"
         ],
-        "source_url": "https://platform.claude.com/docs/en/about-claude/models/whats-new-sonnet-5",
+        "source_url": "https://platform.claude.com/docs/en/models/sonnet-5/overview",
         "description": "The best combination of speed and intelligence.",
         "display_name": "Claude Sonnet 5",
         "release_date": "2026-06-30",
@@ -1287,7 +1289,7 @@
         "aliases": [
           "claude-opus-4-7"
         ],
-        "source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+        "source_url": "https://platform.claude.com/docs/en/models/opus-4-7/overview",
         "description": "Previous-generation Opus-tier model for complex reasoning and agentic coding.",
         "display_name": "Claude Opus 4.7",
         "release_date": "2026-04-16",
@@ -1371,7 +1373,7 @@
         "aliases": [
           "claude-sonnet-4-6"
         ],
-        "source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+        "source_url": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview",
         "description": "Our best combination of speed and intelligence.",
         "display_name": "Claude Sonnet 4.6",
         "release_date": "2026-02-17",
@@ -1458,7 +1460,7 @@
         "aliases": [
           "claude-opus-4-6"
         ],
-        "source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+        "source_url": "https://platform.claude.com/docs/en/models/opus-4-6/overview",
         "description": "Our most intelligent model for building agents and coding.",
         "display_name": "Claude Opus 4.6",
         "release_date": "2026-02-05",
@@ -1542,7 +1544,7 @@
         "aliases": [
           "claude-opus-4-5"
         ],
-        "source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+        "source_url": "https://platform.claude.com/docs/en/models/opus-4-5/overview",
         "description": "Premium model combining maximum intelligence with practical performance.",
         "display_name": "Claude Opus 4.5",
         "release_date": "2025-11-24",
@@ -1630,7 +1632,7 @@
         "aliases": [
           "claude-opus-4-5"
         ],
-        "source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+        "source_url": "https://platform.claude.com/docs/en/models/opus-4-5/overview",
         "description": "Premium model combining maximum intelligence with practical performance.",
         "display_name": "Claude Opus 4.5",
         "release_date": "2025-11-24",
@@ -1718,7 +1720,7 @@
         "aliases": [
           "claude-haiku-4-5"
         ],
-        "source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+        "source_url": "https://platform.claude.com/docs/en/models/haiku-4-5/overview",
         "description": "Our fastest model with near-frontier intelligence.",
         "display_name": "Claude Haiku 4.5",
         "release_date": "2025-10-15",
@@ -1796,7 +1798,7 @@
         "aliases": [
           "claude-haiku-4-5"
         ],
-        "source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+        "source_url": "https://platform.claude.com/docs/en/models/haiku-4-5/overview",
         "description": "Our fastest model with near-frontier intelligence.",
         "display_name": "Claude Haiku 4.5",
         "release_date": "2025-10-15",
@@ -1874,7 +1876,7 @@
         "aliases": [
           "claude-sonnet-4-5"
         ],
-        "source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
         "description": "Our smartest model for complex agents and coding.",
         "display_name": "Claude Sonnet 4.5",
         "release_date": "2025-09-29",
@@ -1957,7 +1959,7 @@
         "aliases": [
           "claude-sonnet-4-5"
         ],
-        "source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
         "description": "Our smartest model for complex agents and coding.",
         "display_name": "Claude Sonnet 4.5",
         "release_date": "2025-09-29",
@@ -2039,14 +2041,15 @@
           "claude-sonnet-4-0"
         ],
         "deprecated": true,
-        "source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
         "description": "Our smartest model for complex agents and coding.",
         "display_name": "Claude Sonnet 4",
         "release_date": "2025-05-14",
         "deprecated_date": "2026-04-14",
         "retirement_date": "2026-06-15",
         "knowledge_cutoff": "2025-01-01",
-        "deprecated_reason": "Retired on June 15, 2026"
+        "deprecated_reason": "Retired on June 15, 2026",
+        "replaced_by": "claude-sonnet-5-5"
       }
     },
     {
@@ -2115,14 +2118,15 @@
           "claude-opus-4-0"
         ],
         "deprecated": true,
-        "source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
         "description": "Premium model combining maximum intelligence with practical performance.",
         "display_name": "Claude Opus 4",
         "release_date": "2025-05-14",
         "deprecated_date": "2026-04-14",
         "retirement_date": "2026-06-15",
         "knowledge_cutoff": "2025-01-01",
-        "deprecated_reason": "Retired on June 15, 2026"
+        "deprecated_reason": "Retired on June 15, 2026",
+        "replaced_by": "claude-opus-4-8"
       }
     },
     {
@@ -2191,14 +2195,15 @@
           "claude-opus-4-0"
         ],
         "deprecated": true,
-        "source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
         "description": "Premium model combining maximum intelligence with practical performance.",
         "display_name": "Claude Opus 4",
         "release_date": "2025-05-14",
         "deprecated_date": "2026-04-14",
         "retirement_date": "2026-06-15",
         "knowledge_cutoff": "2025-01-01",
-        "deprecated_reason": "Retired on June 15, 2026"
+        "deprecated_reason": "Retired on June 15, 2026",
+        "replaced_by": "claude-opus-4-8"
       }
     },
     {
@@ -2267,14 +2272,15 @@
           "claude-sonnet-4-0"
         ],
         "deprecated": true,
-        "source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
         "description": "Our smartest model for complex agents and coding.",
         "display_name": "Claude Sonnet 4",
         "release_date": "2025-05-14",
         "deprecated_date": "2026-04-14",
         "retirement_date": "2026-06-15",
         "knowledge_cutoff": "2025-01-01",
-        "deprecated_reason": "Retired on June 15, 2026"
+        "deprecated_reason": "Retired on June 15, 2026",
+        "replaced_by": "claude-sonnet-5-5"
       }
     },
     {
@@ -2349,7 +2355,8 @@
         "deprecated_date": "2025-12-19",
         "retirement_date": "2026-02-19",
         "knowledge_cutoff": "2024-07-01",
-        "deprecated_reason": "Retired on February 19, 2026"
+        "deprecated_reason": "Retired on February 19, 2026",
+        "replaced_by": "claude-haiku-4-5-20251001"
       }
     },
     {
@@ -2424,7 +2431,8 @@
         "deprecated_date": "2025-12-19",
         "retirement_date": "2026-02-19",
         "knowledge_cutoff": "2024-07-01",
-        "deprecated_reason": "Retired on February 19, 2026"
+        "deprecated_reason": "Retired on February 19, 2026",
+        "replaced_by": "claude-haiku-4-5-20251001"
       }
     }
   ]

@@ -1,54 +1,51 @@
 *New models*
 
-Claude Fable 5.2 is out on the Claude API and on Google Cloud, and a few more models landed with it:
+GPT-6.3 Astra is OpenAI's new flagship, and a few more models landed with it:
 
-• Anthropic *Claude Fable 5.2* — *$8 / $40* per 1M tokens, 1,000,000-token context, 128K max output. Batch is $4 / $20, and fast mode is $16 / $80. It takes text, images, and PDFs. Google Cloud has it at the same prices on the global, `us`, and `eu` endpoints.
-• OpenAI *GPT Image 2.6 Sunburst* and *Flare* — *$30* per 1M image output tokens. Input costs $5 per 1M text tokens and $8 per 1M image tokens. Sunburst is for detailed visual work, and Flare is for fast iteration. Image API only, no Batch.
-• Google Cloud *Meta Muse Wonder 1.0* ($4 / $20), *Muse Ember 1.0* ($0.10 / $0.50, or $0.30 / $1.50 above 200K tokens), and *Muse Spark 1.3* ($1.25 / $4.25). 1M context. Preview, global endpoint, and Responses API only.
-• Google Cloud *Gemini Robotics ER 2 Preview* — *$1 / $5* through Dec 31, then $2 / $10. A robotics reasoning model with a 131K context. Global endpoint only.
-• DeepInfra *Kimi K3.1 Pro* — *$1.90 / $9.50* (5% off), 1M context, text and image input.
-• Gemini *Embedding 001* is back on the Gemini API at $0.15 per 1M tokens. It is deprecated, so use Gemini Embedding 2 for new work.
+• OpenAI *GPT-6.3 Astra* — *$8 / $40* per 1M tokens, 1,050,000-token context, 128K max output. Prompts over 272K input tokens cost $16 / $60. Batch is half price, and Fast mode is double. It takes text, images, and audio, and reasoning effort goes from low to max.
+• Gemini *Nano Banana 3* — image generation and editing. *$1.50* input and $7.50 text output per 1M tokens, and *$30* per 1M image output tokens: about $0.034 for a 1K image and $0.34 for an 8K image. Batch is half price.
+• Google Cloud *Meta Muse Ember 1.1* — *$0.07 / $0.35*, 1M context, 524K max output. It was free through Dec 15. Preview, global endpoint, and Responses API only.
+• DeepInfra *Ling 3.2 Flash* — *$0.30 / $0.90*, 262K context, text, image, and video input. It replaces Ling 3.0 Flash.
+• DeepInfra *Qwen4-35B-A3B* — *$0.06 / $0.36*, 1M context, text, image, and video input.
 
 *Also worth knowing* :information_source:
 
 :lock: *Added, but turned off*
-• *Claude Mythos 5.2* — the same model as Fable 5.2, only for organizations in Anthropic's verification programs.
-• *GPT-6-Cyber* — $20 / $100, for authorized vulnerability research. It needs a Daybreak Red account and an extra approval.
+• *Seven OpenAI models on Google Cloud* — GPT-6.3 Astra, GPT-6.2 Astra, GPT-6 Astra, GPT-6.2 Sol, GPT-6.1 Sol, GPT-6.1 Terra, and GPT-6 Luna. Google gives access by application, and two of them are in Private Preview.
+• *ChatGPT sign-in* — GPT-6.3 Astra is added to the Codex models for use with a ChatGPT plan. That provider stays off.
 
-:no_entry: *Retired since Oct 27*
-• *Oct 29* — DeepInfra MythoMax L2 13B (use L3 8B Lunaris) and Step 5 Preview (use GLM-5.3 Flash).
-• *Nov 2* — DeepInfra Hermes 3 Llama 3.1 405B and 70B. Use DeepSeek V4.1 Flash 1017.
-• *Nov 2* — xAI Grok Imagine Image Quality. Requests now go to Grok Imagine Image 2.0 at low quality.
-• *Nov 3* — DeepInfra Meta Llama 3.1 70B Instruct Turbo. Use Llama 3.3 70B Instruct Turbo.
-• *Nov 6* — Gemini Embedding 2 Preview. Requests now go to Gemini Embedding 2 at the same prices.
-• Gemini 3.7 Flash and 3.5 Flash on the Gemini API. Google sends their requests to Gemini 3.8 Flash and 3.6 Flash, so TARS turns both off. Both stay available on Google Cloud.
+:no_entry: *Retired since Dec 1*
+• *Dec 3* — DeepInfra Granite 4.2 8B. Use Qwen3.5 9B.
+• *Dec 8* — Claude Sonnet 4.5 on Google Cloud. Google moved the date from Nov 30 and names Claude Sonnet 4.6 as the replacement.
+• *Dec 11* — OpenAI GPT-5, GPT-5 mini, GPT-5 nano, GPT-5 pro, o3, and o3-pro. Use GPT-6.2 Sol (with `reasoning.mode: pro` for the pro models), GPT-6.1 Terra, or GPT-6 Luna.
+• *Dec 15* — Gemini 4 Argon. Requests now go to Gemini 4 Carbon at the same price.
+• *Dec 15* — DeepInfra Ling 3.0 Flash and Ling 3.0 Flash VL. Use Ling 3.2 Flash.
+• Gemini 3.7 Flash, 3.5 Flash, 2.5 Pro, and 2.5 Flash leave the Gemini API catalog. Google sends their requests to Gemini 3.8 Flash, 3.6 Flash, and 3.5 Flash-Lite.
 
 :calendar: *Retiring soon*
-• *Nov 15* — DeepInfra Ling 3.1 Flash. Use DeepSeek V4.1 Flash 1017.
-• *Nov 19* — Gemini 3.6 Flash on Google Cloud. Use Gemini 3.8 Flash.
-• *Nov 30* — Claude Sonnet 4.5 on the Claude API and Google Cloud. Use Claude Sonnet 5.5. Fast mode for Claude Opus 4.8 also ends. Use fast mode on Claude Opus 5.5.
-• *Dec 1* — Gemini 2.5 Pro and 2.5 Flash on the Gemini API. Pro requests go to Gemini 3.8 Flash, and Flash requests go to Gemini 3.5 Flash-Lite.
-• *Dec 1* — OpenAI GPT Image 1.5, GPT Image 1 Mini, and ChatGPT Image Latest. Use GPT Image 2.6 Sunburst or Flare.
-• *Dec 11* — OpenAI GPT-5, GPT-5 mini/nano/pro, o3, and o3-pro.
+• *Dec 31* — DeepInfra Phi-4. Use Gemma 4 26B A4B.
+• *Jan 10, 2027* — DeepInfra LingSante 3.1 Air VL. DeepInfra names no replacement.
+• *Jan 14, 2027* — OpenAI GPT-4o, GPT-4o mini, GPT-4.1, and GPT-4.1 mini. Use GPT-6 Luna.
+• *Apr 1, 2027* — OpenAI GPT-5.1 and GPT-5.3-Codex. OpenAI now names GPT-6.2 Sol as the replacement.
 
 :moneybag: *Price changes*
-• *Hy4 Preview* — its 5% promotion ended: $0.792 / $2.376 → *$0.834 / $2.501*
-• *MiMo V2.6 Flash* — its 35% promotion ended: $0.091 / $0.182 → *$0.14 / $0.28*
-• *Nemotron 3 Super* — input $0.085 → *$0.075*. Output stays at $0.40.
-• *Claude web search on Google Cloud* — now *$10 per 1,000 searches* for every Claude model.
-• *Gemini 3 Pro Image* — the Gemini API no longer offers Flex or Priority for it. Standard and Batch prices stay.
-• *Coming up* — The GPT-5.6 Sol promotion ($4 / $20) ends Nov 30. Gemini 4 Argon doubles to $4 / $20 on Dec 1. On Jan 1, 2027, Gemini 3.8 Flash goes to $1.50 / $7.50, and Robotics ER 2 goes to $2 / $10.
+• *Groq GPT-OSS 120B* — $0.15 / $0.60 → *$0.33 / $0.71*
+• *Groq GPT-OSS 20B* and *GPT-OSS Safeguard 20B* — $0.075 / $0.30 → *$0.17 / $0.36*
+• *GLM-5.3-Flash* — its 40% promotion ended: $0.09 / $0.30 → *$0.15 / $0.50*
+• *LingSante 3.1 Air VL* — doubled: $0.06 / $0.18 → *$0.12 / $0.36*
+• *OpenAI file search* — now listed at *$2.50 per 1,000 calls* on 44 Responses models.
+• *Web Grounding for Enterprise on Google Cloud* — now listed at *$14 per 1,000 queries* on 17 Gemini 3 and Gemini 4 models.
+• *Coming up* — On Jan 1, 2027, Gemini 3.8 Flash and 3.6 Flash go to $1.50 / $7.50, and Gemini Robotics ER 2 goes to $2 / $10. On Jan 12, 2027, cache writes on Gemini 4 models cost 1.25 times the input price.
 
 :warning: *On promotional rates*
-DeepInfra has 12 promotions with no published end date. Kimi K3.1 Pro (5% off) is new. The Hy4 Preview and MiMo V2.6 Flash promotions also had no published end date, and both ended in this period. Budget for the list price.
+DeepInfra has 13 promotions with no published end date, 10 of them on enabled models. The GLM-5.3-Flash promotion also had no published end date, and it ended in this period. Budget for the list price.
 
 :globe_with_meridians: *Availability and limits*
-• Claude API Messages requests now take up to 128 MB, up from 32 MB.
-• Grok 4.7 on Google Cloud is now generally available on the global and US endpoints. Grok Imagine Image 2.0 now also runs in `us-saltlake-2`.
-• Claude models on Google Cloud now list structured outputs. An organization policy turns the feature off by default.
-• Five DeepInfra DeepSeek models now return up to 393,216 output tokens, and DeepSeek V3.1 up to 163,840.
+• Gemini 3.8 Flash Cyber on Google Cloud adds Batch, at $0.75 / $3.75.
+• Prompt caching on Gemini 4 Neon, Carbon, and Hydrogen, Gemini 3.8 Flash, 3.6 Flash, and 3.1 Pro Preview needs at least 4,096 input tokens.
+• OpenAI self-serve fine-tuning shut down on Dec 15. Fast mode with EU data residency ends on Jan 11, 2027 for GPT-5.2, GPT-5.4, and GPT-5.4 mini.
 
 :wrench: *Catalog fixes*
-• Claude records now show the 500 MB Files API upload limit. Before, they showed 32 MB, the old request limit.
-• xAI per-minute rate limits now match the values that xAI publishes. For example, Grok 4.7 is 7,200 RPM, not 9,000.
-• Grok on Google Cloud no longer lists prompt caching, because Google does not list it for Grok. The cache-hit prices stay.
+• Retired Claude models now name their replacement: Claude Opus 4.1 and Opus 4 point to Opus 4.8, Sonnet 4 to Sonnet 5.5, and Haiku 3.5 to Haiku 4.5.
+• Deprecated Gemini models and GPT Audio and GPT Audio mini now name their replacement too.
+• Gemini 2.5 Flash Image now shows its text output price, $2.50 per 1M tokens.

@@ -1,3 +1,15 @@
+*TARS Model Catalog Update — December 14, 2026*
+
+- *Added:* OpenAI GPT-6.3 Astra, the new OpenAI flagship ($8 / $40, 1M context; $16 / $60 above 272K input tokens). Gemini Nano Banana 3 for image generation and editing ($1.50 input, $30 per 1M image output tokens). Meta Muse Ember 1.1 on Google Cloud, in Preview ($0.07 / $0.35, 1M context). DeepInfra adds Ling 3.2 Flash ($0.30 / $0.90) and Qwen4-35B-A3B ($0.06 / $0.36).
+- *Retired:* GPT-5, GPT-5 mini, GPT-5 nano, GPT-5 pro, o3, and o3-pro retired on Dec 11. Use GPT-6.2 Sol, GPT-6.1 Terra, or GPT-6 Luna. Gemini 4 Argon retired on Dec 15. Google now sends its requests to Gemini 4 Carbon, at the same price. DeepInfra Ling 3.0 Flash and Ling 3.0 Flash VL retired on Dec 15. Use Ling 3.2 Flash. Claude Sonnet 4.5 on Google Cloud ran until Dec 8, not Nov 30. DeepInfra Granite 4.2 8B retired on Dec 3. Use Qwen3.5 9B. Gemini 3.7 Flash, 3.5 Flash, 2.5 Pro, and 2.5 Flash are removed from the Gemini API catalog. Google sends their requests to newer Flash models.
+- *Deprecated:* DeepInfra Phi-4 retires Dec 31 (use Gemma 4 26B A4B), and LingSante 3.1 Air VL retires Jan 10, 2027. GPT-4o, GPT-4o mini, GPT-4.1, and GPT-4.1 mini retire Jan 14, 2027. Use GPT-6 Luna.
+- *Price changes:* Groq GPT-OSS 120B rises to $0.33 / $0.71, and GPT-OSS 20B and GPT-OSS Safeguard 20B rise to $0.17 / $0.36. The DeepInfra GLM-5.3-Flash promotion ended: $0.15 / $0.50. DeepInfra LingSante 3.1 Air VL doubles to $0.12 / $0.36. OpenAI file search is now listed at $2.50 per 1,000 calls on 44 Responses models. On Jan 1, 2027, Gemini 3.8 Flash and 3.6 Flash go to $1.50 / $7.50.
+- *Other updates:* Gemini 3.8 Flash Cyber on Google Cloud adds Batch. Prompt caching on Gemini 4 models, Gemini 3.8 Flash, 3.6 Flash, and 3.1 Pro Preview needs at least 4,096 input tokens. Google Cloud lists Web Grounding for Enterprise at $14 per 1,000 queries on 17 Gemini models. Retired Claude models and deprecated Gemini and GPT Audio models now name their replacements. OpenAI self-serve fine-tuning shut down on Dec 15.
+
+Please move off retired models, and check deprecated models before their dates. See the [TARS model catalog](https://router.tetrate.ai/models/) for details.
+
+---
+
 *TARS Model Catalog Update — December 1, 2026*
 
 - *Added:* No new models.
