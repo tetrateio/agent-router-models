@@ -25,7 +25,7 @@
         "input": ["image", "text"],
         "output": ["text"]
       },
-      "backendUrls": ["https://api.x.ai/v1/"],
+      "backendUrls": ["https://api.grok.com/v1/"],
       "additionalPricePerMillion": {
         "context_tiers": [
           {
@@ -128,7 +128,7 @@
         "input": ["image", "text"],
         "output": ["text"]
       },
-      "backendUrls": ["https://api.x.ai/v1/"],
+      "backendUrls": ["https://api.grok.com/v1/"],
       "additionalPricePerMillion": {
         "context_tiers": [
           {
@@ -230,7 +230,7 @@
         "input": ["image", "text"],
         "output": ["text"]
       },
-      "backendUrls": ["https://api.x.ai/v1/"],
+      "backendUrls": ["https://api.grok.com/v1/"],
       "additionalPricePerMillion": {
         "context_tiers": [
           {
@@ -329,7 +329,7 @@
         "input": ["image", "text"],
         "output": ["text"]
       },
-      "backendUrls": ["https://api.x.ai/v1/"],
+      "backendUrls": ["https://api.grok.com/v1/"],
       "additionalPricePerMillion": {
         "context_tiers": [
           {
@@ -428,7 +428,7 @@
         "input": ["image", "text"],
         "output": ["text"]
       },
-      "backendUrls": ["https://api.x.ai/v1/"],
+      "backendUrls": ["https://api.grok.com/v1/"],
       "additionalPricePerMillion": {
         "context_tiers": [
           {
@@ -541,7 +541,7 @@
         "input": ["image", "text"],
         "output": ["text"]
       },
-      "backendUrls": ["https://api.x.ai/v1/"],
+      "backendUrls": ["https://api.grok.com/v1/"],
       "additionalPricePerMillion": {
         "context_tiers": [
           {
@@ -648,7 +648,7 @@
         "input": ["image", "text"],
         "output": ["text"]
       },
-      "backendUrls": ["https://api.x.ai/v1/"],
+      "backendUrls": ["https://api.grok.com/v1/"],
       "additionalPricePerMillion": {
         "context_tiers": [
           {
@@ -746,7 +746,7 @@
         "input": ["image", "text"],
         "output": ["image"]
       },
-      "backendUrls": ["https://api.x.ai/v1/"],
+      "backendUrls": ["https://api.grok.com/v1/"],
       "additionalPricePerMillion": {
         "rates": {
           "input_image": "0.01"
@@ -812,7 +812,7 @@
         "input": ["image", "text"],
         "output": ["image"]
       },
-      "backendUrls": ["https://api.x.ai/v1/"],
+      "backendUrls": ["https://api.grok.com/v1/"],
       "additionalPricePerMillion": {
         "rates": {
           "input_image": "0.002"

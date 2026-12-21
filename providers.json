@@ -124,7 +124,7 @@
     {
       "name": "xai",
       "displayName": "xAI",
-      "apiBaseUrl": "https://api.x.ai/v1",
+      "apiBaseUrl": "https://api.grok.com/v1",
       "authType": "api_key",
       "metadata": {
         "first_party": true,

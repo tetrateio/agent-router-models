@@ -1,3 +1,15 @@
+*TARS Model Catalog Update — December 21, 2026*
+
+- *Added:* Gemini Helium, the successor to Gemini Hydrogen ($1.50 / $7.50, 1M context). DeepInfra adds DeepSeek-V4.1-Flash-1214 ($0.098 / $0.294 with a 51% promotion, 1M context) and Muse Glimmer 1.5 30B ($0.30 / $1.20, 1M context). Gemini Helium on Google Cloud is added but turned off (verified enterprise customers only).
+- *Retired:* Gemini 4 Argon leaves the Gemini API catalog. Google sends its requests to Gemini Carbon at the same price. DeepInfra Inkling Small retires Dec 24 and is already turned off. Use Inkling 2 Small.
+- *Deprecated:* DeepInfra Phi-4 retires Dec 31 (use Gemma 4 26B A4B), and LingSante 3.1 Air VL retires Jan 10, 2027. GPT-4o, GPT-4o mini, GPT-4.1, and GPT-4.1 mini retire Jan 14, 2027. Use GPT-6 Luna.
+- *Price changes:* The DeepInfra DaisyRose 27B promotion ended: $0.20 / $2.50. The Inkling 2 Small promotion ended: $0.30 / $1.00. On Jan 1, 2027, Gemini 3.8 Flash and 3.6 Flash go to $1.50 / $7.50.
+- *Other updates:* xAI models now use the new API host, `api.grok.com`. xAI added ramp limits (`429 slow_down` on sudden usage spikes). Google renamed Gemini 4 Carbon, Neon, and Hydrogen to Gemini Carbon, Neon, and Hydrogen; model IDs did not change.
+
+Please move off retired models, and check deprecated models before their dates. See the [TARS model catalog](https://router.tetrate.ai/models/) for details.
+
+---
+
 *TARS Model Catalog Update — December 14, 2026*
 
 - *Added:* OpenAI GPT-6.3 Astra, the new OpenAI flagship ($8 / $40, 1M context; $16 / $60 above 272K input tokens). Gemini Nano Banana 3 for image generation and editing ($1.50 input, $30 per 1M image output tokens). Meta Muse Ember 1.1 on Google Cloud, in Preview ($0.07 / $0.35, 1M context). DeepInfra adds Ling 3.2 Flash ($0.30 / $0.90) and Qwen4-35B-A3B ($0.06 / $0.36).
