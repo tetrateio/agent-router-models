@@ -1,3 +1,15 @@
+*TARS Model Catalog Update — December 22, 2026*
+
+- *Added:* Claude Opus 5.6 ($4 / $20, 1M context, 128K max output) and Claude Sonnet 5.6 ($2 / $10, 1M context, 128K max output), on the Claude API and Google Cloud. OpenAI GPT-6.2 Cyber is added but turned off (Daybreak Red and model approval only).
+- *Retired:* No new retirements. DeepInfra Inkling Small retires Dec 24 and is already turned off. Use Inkling 2 Small.
+- *Deprecated:* Claude Opus 4.5 still retires Jan 22, 2027. Anthropic now names Claude Opus 5.6 as the replacement, or Claude Opus 5.5 if your organization cannot use 30-day data retention. DeepInfra Phi-4 retires Dec 31 (use Gemma 4 26B A4B), and LingSante 3.1 Air VL retires Jan 10, 2027. GPT-4o, GPT-4o mini, GPT-4.1, and GPT-4.1 mini retire Jan 14, 2027. Use GPT-6 Luna.
+- *Price changes:* No current prices changed. On Jan 1, 2027, Gemini 3.8 Flash and 3.6 Flash go to $1.50 / $7.50. On Jan 12, 2027, cache writes on Gemini Carbon, Neon, Helium, and Hydrogen cost 1.25 times the input price.
+- *Other updates:* Claude Opus 5.6 needs 30-day data retention. Its fast mode ($8 / $40) is offered only on Google Cloud. Both 5.6 models reject forced tool use, sampling settings, and prefilled replies, so check Anthropic's migration guides before you switch. Claude Opus 5.5 and Sonnet 5.5 are now legacy models, with no retirement date. GPT-6 Cyber no longer needs its own model approval; Daybreak Red is enough.
+
+Please move off retired models, and check deprecated models before their dates. See the [TARS model catalog](https://router.tetrate.ai/models/) for details.
+
+---
+
 *TARS Model Catalog Update — December 21, 2026*
 
 - *Added:* Gemini Helium, the successor to Gemini Hydrogen ($1.50 / $7.50, 1M context). DeepInfra adds DeepSeek-V4.1-Flash-1214 ($0.098 / $0.294 with a 51% promotion, 1M context) and Muse Glimmer 1.5 30B ($0.30 / $1.20, 1M context). Gemini Helium on Google Cloud is added but turned off (verified enterprise customers only).

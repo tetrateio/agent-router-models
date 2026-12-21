@@ -1747,6 +1747,52 @@
       }
     },
     {
+      "model": "gpt-6.2-cyber",
+      "provider": "openai",
+      "mode": "responses",
+      "isEnabled": false,
+      "inputTokensPricePerMillion": "40.0000000000",
+      "outputTokensPricePerMillion": "200.0000000000",
+      "cachedTokensPricePerMillion": "2.0000000000",
+      "cachingTokensPricePerMillion": "50.0000000000",
+      "additionalPricePerMillion": {
+        "rates": {
+          "cache_write_12h": "100"
+        },
+        "context_tiers": [
+          {
+            "threshold": 272000,
+            "comparison": "gt",
+            "rates": {
+              "input": "80",
+              "cached_input": "4",
+              "output": "300",
+              "cache_write": "100",
+              "cache_write_12h": "200"
+            }
+          }
+        ]
+      },
+      "contextWindow": 1050000,
+      "capabilities": ["prompt_caching", "reasoning", "structured_outputs"],
+      "modalities": {
+        "input": ["text"],
+        "output": ["text"]
+      },
+      "backendUrls": ["https://api.openai.com/v1/"],
+      "limits": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      },
+      "metadata": {
+        "source_url": "https://developers.openai.com/api/docs/models/gpt-6.2-cyber",
+        "description": "Investigate vulnerabilities in code and binaries, then verify fixes.",
+        "display_name": "GPT-6.2 Cyber",
+        "release_date": "2026-12-21",
+        "aliases": ["gpt-6.2-cyber"]
+      }
+    },
+    {
       "model": "gpt-6-cyber",
       "provider": "openai",
       "mode": "responses",

@@ -149,6 +149,77 @@
       }
     },
     {
+      "model": "claude-opus-5-6",
+      "provider": "vertexanthropic",
+      "mode": "chat",
+      "isEnabled": true,
+      "inputTokensPricePerMillion": "4.0000000000",
+      "outputTokensPricePerMillion": "20.0000000000",
+      "cachedTokensPricePerMillion": "0.2000000000",
+      "cachingTokensPricePerMillion": "5.0000000000",
+      "additionalPricePerMillion": {
+        "rates": {
+          "cache_write_1h": "8"
+        },
+        "services": {
+          "fast_mode": {
+            "rates": {
+              "input": "8",
+              "output": "40",
+              "cached_input": "0.4",
+              "cache_write": "10",
+              "cache_write_1h": "16"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
+      },
+      "contextWindow": 1000000,
+      "capabilities": [
+        "computer_use",
+        "pdf_support",
+        "prompt_caching",
+        "structured_outputs",
+        "tool_choice",
+        "vision",
+        "web_search"
+      ],
+      "modalities": {
+        "input": [
+          "document",
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "backendUrls": [
+        "https://aiplatform.googleapis.com/v1/"
+      ],
+      "limits": {
+        "max_output_tokens": 128000,
+        "rpm": 4000,
+        "tpm": 40000000
+      },
+      "metadata": {
+        "aliases": [
+          "claude-opus-5-6"
+        ],
+        "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/opus-5-6",
+        "description": "Designed for complex coding, long-running agents, and enterprise workflows.",
+        "display_name": "Claude Opus 5.6 on Google Cloud",
+        "release_date": "2026-12-21",
+        "regions": [
+          "global",
+          "us",
+          "eu"
+        ]
+      }
+    },
+    {
       "model": "claude-opus-5-5",
       "provider": "vertexanthropic",
       "mode": "chat",
@@ -209,7 +280,7 @@
           "claude-opus-5-5"
         ],
         "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/opus-5-5",
-        "description": "Anthropic's most advanced Opus model, powering long-running agents while delivering improvements in coding and professional work.",
+        "description": "A high-intelligence Opus model built for long-running agents, complex coding, and professional work.",
         "display_name": "Claude Opus 5.5 on Google Cloud",
         "release_date": "2026-09-22",
         "regions": [
@@ -283,6 +354,75 @@
         "description": "Anthropic's most advanced Opus model, powering long-running agents while delivering improvements in coding and professional work.",
         "display_name": "Claude Opus 5 on Google Cloud",
         "release_date": "2026-07-24",
+        "regions": [
+          "global",
+          "us",
+          "eu"
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-6",
+      "provider": "vertexanthropic",
+      "mode": "chat",
+      "isEnabled": true,
+      "inputTokensPricePerMillion": "2.0000000000",
+      "outputTokensPricePerMillion": "10.0000000000",
+      "cachedTokensPricePerMillion": "0.1000000000",
+      "cachingTokensPricePerMillion": "2.5000000000",
+      "additionalPricePerMillion": {
+        "rates": {
+          "cache_write_1h": "4"
+        },
+        "services": {
+          "batch": {
+            "rates": {
+              "input": "1",
+              "output": "5",
+              "cache_write_1h": "2",
+              "cached_input": "0.05",
+              "cache_write": "1.25"
+            }
+          }
+        },
+        "tools": {
+          "web_search_per_thousand_calls": "10"
+        }
+      },
+      "contextWindow": 1000000,
+      "capabilities": [
+        "computer_use",
+        "pdf_support",
+        "prompt_caching",
+        "structured_outputs",
+        "tool_choice",
+        "vision",
+        "web_search"
+      ],
+      "modalities": {
+        "input": [
+          "document",
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "backendUrls": [
+        "https://aiplatform.googleapis.com/v1/"
+      ],
+      "limits": {
+        "max_output_tokens": 128000
+      },
+      "metadata": {
+        "aliases": [
+          "claude-sonnet-5-6"
+        ],
+        "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/sonnet-5-6",
+        "description": "A step up for the coding tasks, knowledge work, and agents that teams run every day.",
+        "display_name": "Claude Sonnet 5.6 on Google Cloud",
+        "release_date": "2026-12-21",
         "regions": [
           "global",
           "us",
